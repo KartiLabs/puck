@@ -122,7 +122,9 @@ the bias policy treats as a failure. Records: [projects/01-puck/records](../proj
   as the value. The item itself goes in the BOM as a non-board line and in a design note. Before
   grading `FN`, walk the product's life: what the user touches, replaces, and what the factory loads.
   Lint candidate: a `Battery*` symbol whose value is a cell type and whose footprint is a holder.
-- **Status:** open
+  Rule 7 in [KartiLabs/scott#7](https://github.com/KartiLabs/scott/pull/7) (`2ba9685`). Applied in Puck
+  schematic rev B (`Puck:CoinCell_Holder`).
+- **Status:** open until scott#7 merges
 
 ## L-008: "Optional" belongs in the BOM, not the block title
 
@@ -132,5 +134,6 @@ the bias policy treats as a failure. Records: [projects/01-puck/records](../proj
   optional is wrong for the build that fits it, and the sheet cannot say which build you are holding.
 - **The fix in scott:** `karti-schematic` rule: block titles name the function only. Parts that may
   be left off carry KiCad's DNP attribute (or a `Config` field) so the BOM decides, and the reason
-  goes in a design note.
-- **Status:** open
+  goes in a design note. Rule 8 in [KartiLabs/scott#7](https://github.com/KartiLabs/scott/pull/7)
+  (`2ba9685`). Applied in Puck schematic rev B.
+- **Status:** open until scott#7 merges
