@@ -18,8 +18,9 @@ The worn cell is S1's worst-case usable capacity: 175 mAh, about 70 Ω at 0 °C.
 | Past end of life (240 Ω), advertising | **fails** | **passes** | passes |
 | Past end of life (240 Ω), heater | **fails** | fails | fails |
 
-- **A Schottky diode for reverse protection fails** the 10 mA heater pulse at 0 °C: its 0.25–0.3 V drop
-  uses up the margin. A P-MOSFET (about 0.15 Ω) behaves like no series part at all.
+- **A Schottky diode for reverse protection leaves no margin** on the 10 mA heater pulse at 0 °C: VDD bottoms
+  at 1.799 V against the 1.8 V limit. Its 0.25–0.3 V drop uses up the margin, and the diode model's
+  parameters are generic, so a 1 mV result is no margin either way. A P-MOSFET (about 0.15 Ω) behaves like no series part at all.
 - **The heater cannot run on a cell near the end of its life.** No capacitor carries a 1 s pulse.
 - **At −21 °C a CR2032 cannot run the heater,** which is one more reason for the lithium AA outdoors.
 
