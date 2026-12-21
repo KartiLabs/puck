@@ -13,8 +13,9 @@
   - [x] S6 enclosure mechanics (2026-12-21: detent 8 × 1.0 mm arm at 1.41 % strain; bayonet clearance 0.45 mm; foam gasket on prints; screw hole; confidence 50 → 70 %, [results](../simulation/s6/results.md))
 - [ ] Schematic: ERC clean (or each item explained), `lint_schematic` all zero, every capacitor rated with margin
   - 2026-12-21, rev A: ERC 0 (proven to fire). Lint: overlap 9 and signal_flow 2, all false positives (see the scorecard); every other check 0. With the fixed lint in KartiLabs/scott#6 every check reads 0 (rerun 2026-12-21). Tick when Ty merges scott#6
+  - 2026-12-21, rev B: BT1 drawn as the Keystone 3034 retainer (project symbol `Puck:CoinCell_Holder`), crystal block retitled, notes 2 and 9 added. ERC 0; lint (scott#6) 0 on every check; netlist unchanged from rev A
 - [ ] Schematic graded: agent scorecard (FN, RD, with confidence) in `records/`, then Ty's blind grade
-  - Agent: `records/schematic-rev-a-agent.yml` (FN 3, RD 4). Ty: `records/schematic-rev-a-ty.yml` (FN 2, RD 4.5), both within one point; FN bias +1 (agent too kind), lessons L-007 and L-008. Not fully blind. Rev B to fix the battery holder and the optional-crystal title
+  - Agent: `records/schematic-rev-a-agent.yml` (FN 3, RD 4). Ty: `records/schematic-rev-a-ty.yml` (FN 2, RD 4.5), both within one point; FN bias +1 (agent too kind), lessons L-007 and L-008. Not fully blind. Rev B fixes both (2026-12-21); Ty to look again
 - [ ] Hand-assembly check: every part placeable with hot air or an iron, passives 0603
 - [ ] BOM line count and part availability. Cost is private (Karti Ops); none here
 - [ ] Industrial design concept: `docs/architecture/id-concept.html` (drafted 2026-12-21). **Ty signs off the appearance**: silhouette, colourway, mounting, status light
@@ -33,3 +34,4 @@
 - 2026-12-21: Ty chose the floating wall disc over feet ("Floating disc"). Still open in the ID concept: silhouette, colourway, status light, size.
 - 2026-12-21: S6 run. All five simulations done. Printed O-ring grooves can't hold squeeze, so the prototype uses a foam gasket. Bayonet clearance widened to 0.45 mm.
 - 2026-12-21: Schematic rev A generated (`hardware/tools/gen_schematic.py`), with the block diagram. UART pads added for H-3.
+- 2026-12-21: Schematic rev B after Ty's grade: battery drawn as its holder, no "optional" in block titles (L-007, L-008).

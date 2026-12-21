@@ -129,10 +129,10 @@ Sources:
 - [Zephyr BTHome sample](https://docs.zephyrproject.org/latest/samples/bluetooth/bthome_sensor_template/README.html)
 
 ## Still to choose
-- **Coin-cell holder:** Keystone 3034 SMD footprint in rev A (*reversed-cell behaviour unverified*; Q1
+- **Coin-cell holder:** Keystone 3034 SMD retainer, drawn as BT1 from rev B (`Puck:CoinCell_Holder`; L-007). Its − contact is a bare PCB pad, footprint pad 2. The CR2032 cell is a BOM line with no board placement, fitted by the user (*reversed-cell behaviour unverified*; Q1
   protects the circuit either way).
 - **Bulk capacitor (sized by S2):** C1 47 µF ceramic, X5R, rated 10 V, 1206, plus C2 10 µF at the module (Raytac C11). MPN chosen with its DC-bias curve.
-- **32.768 kHz crystal:** 3215 package, optional. Choose it, then recompute C5/C6 from its CL.
+- **32.768 kHz crystal:** 3215 package. May be fitted or DNP per build (BOM decides, L-008); firmware falls back to the RC clock. Choose it, then recompute C5/C6 from its CL.
 - **Reverse-polarity protection: Q1 DMG2301L P-MOSFET, gate to GND** (schematic rev A). VGS(th) −0.4 to
   −1.2 V, so it is fully on at the 2.0 V end of life. **No Schottky:** its drop fails the 10 mA heater pulse at 0 °C (S2).
 - **Reset button and LEDs:** 0603 LEDs at 1 mA or less.

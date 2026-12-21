@@ -2,13 +2,13 @@
 
 ```mermaid
 flowchart LR
-  BT1["CR2032<br/>BT1"] -->|cell +| Q1["Reverse protection<br/>Q1 P-FET, gate to GND"]
+  BT1["Coin-cell retainer BT1<br/>Keystone 3034, fits CR2032"] -->|cell +| Q1["Reverse protection<br/>Q1 P-FET, gate to GND"]
   Q1 -->|+BATT| JR1["JR1 0R<br/>current-measure link"]
   JR1 -->|VDD 2.0–3.2 V| BULK["C1 47 µF + C2 10 µF<br/>carries radio and heater pulses (S2)"]
   BULK --> U1["MDBT50Q-1MV2<br/>nRF52840, normal-voltage mode"]
   BULK --> U2["SHT45-AD1F<br/>on the isolated tongue"]
   U1 <-->|I2C SCL/SDA, 10k pull-ups| U2
-  Y1["32.768 kHz crystal<br/>optional"] --> U1
+  Y1["32.768 kHz crystal<br/>may be DNP"] --> U1
   U1 -->|LED_TX, LED_FAULT sink| LED["D1 amber, D2 red<br/>1 mA"]
   SW1["SW1 reset"] -->|nRESET| U1
   J1["J1 SWD 2x5 1.27<br/>nRF52840 DK debug out"] <-->|SWDIO, SWDCLK, SWO, nRESET| U1
@@ -43,7 +43,7 @@ directly. The radio's DC/DC (REG1) is inside the module (Raytac spec §8, notes)
 ## Verified against the source
 - MDBT50Q pin numbers: Raytac MDBT50Q-1MV2 spec Ver. K, §6 pin table (pins 1–61 match the KiCad symbol).
 - VDDH tied to VDD and DCCH left open for a supply under 3.6 V: spec §8.3 figure.
-- VBUS to GND and D+/D− open with USB unused; 12 pF crystal capacitors marked optional: spec §8.5 figure.
+- VBUS to GND and D+/D− open with USB unused; 12 pF crystal capacitors that may be left off: spec §8.5 figure.
 - 32 MHz crystal and REG1 DC/DC inductor inside the module; remove X2/C12/C13 to use the RC oscillator: spec §8 notes.
 - DMG2301L: SOT-23 G/S/D = 1/2/3, VGS(th) −0.4 to −1.2 V, VGSS ±8 V, RDS(on) 150 mΩ at −2.5 V
   (Diodes datasheet, electrical characteristics). RDS(on) is not specified below 2.5 V. At 10 mA,

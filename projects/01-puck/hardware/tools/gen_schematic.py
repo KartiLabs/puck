@@ -76,13 +76,16 @@ def _block(text: str, start: int) -> str:
 
 
 _libcache: dict[str, str] = {}
+# Project symbols, listed in hardware/sym-lib-table as well so KiCad finds them.
+PROJECT_LIBS = {"Puck": Path(__file__).resolve().parent.parent / "puck.kicad_sym"}
 
 
 def lib_symbol(lib_id: str) -> str:
     """The library symbol as text, renamed to lib_id and with any `extends` flattened."""
     lib, name = lib_id.split(":")
     if lib not in _libcache:
-        _libcache[lib] = (kicad_share() / f"{lib}.kicad_sym").read_text()
+        src = PROJECT_LIBS.get(lib) or kicad_share() / f"{lib}.kicad_sym"
+        _libcache[lib] = src.read_text()
     text = _libcache[lib]
     m = re.search(r'\n\t\(symbol "%s"\n' % re.escape(name), text)
     if not m:
@@ -180,8 +183,9 @@ def compose() -> Sheet:
 
     # ---- B1 COIN CELL + REVERSE PROTECTION
     s.block("COIN CELL + REVERSE PROTECTION", 14, 16, 92, 74)
-    s.sym("BT1", "Device:Battery_Cell", 25.4, 50.8, value="CR2032",
-          fp="Battery:BatteryHolder_Keystone_3034_1x20mm", fpos=(29.21, 49.53))
+    # BT1 is the part soldered to the board: the retainer. Its - contact is a bare pad under the cell.
+    s.sym("BT1", "Puck:CoinCell_Holder", 25.4, 50.8, value="Keystone 3034",
+          fp="Battery:BatteryHolder_Keystone_3034_1x20mm", fpos=(29.21, 52.07), rating="fits CR2032")
     s.sym("Q1", "Transistor_FET:DMG2301L", 45.72, 40.64, rot=90, value="DMG2301L",
           fp="Package_TO_SOT_SMD:SOT-23", fpos=(48.26, 46.99), rating="20V P-ch")
     s.wire(s.P("BT1.1"), (25.4, 38.1), s.P("Q1.3"))
@@ -194,9 +198,9 @@ def compose() -> Sheet:
     s.power("power:GND", 45.72, 48.26)
     s.wire(s.P("BT1.2"), (25.4, 58.42))
     s.power("power:GND", 25.4, 58.42)
-    s.power("power:PWR_FLAG", 35.56, 55.88, flag=True)
-    s.wire((35.56, 55.88), (35.56, 58.42))
-    s.power("power:GND", 35.56, 58.42)
+    s.power("power:PWR_FLAG", 58.42, 55.88, flag=True)
+    s.wire((58.42, 55.88), (58.42, 58.42))
+    s.power("power:GND", 58.42, 58.42)
 
     # ---- B2 VDD RAIL
     s.block("VDD RAIL + BULK", 14, 80, 92, 132)
@@ -285,7 +289,7 @@ def compose() -> Sheet:
             s.nc(f"U1.{num}")
 
     # ---- B5 32.768 kHz CRYSTAL
-    s.block("32.768 kHz CRYSTAL (OPTIONAL)", 96, 156, 174, 196)
+    s.block("32.768 kHz CRYSTAL", 96, 156, 174, 196)
     s.sym("Y1", "Device:Crystal", 134.62, 172.72, value="32.768kHz", fp="Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
           fpos=(130.81, 163.83), rating="CL 7-9 pF")
     s.wire((106.68, 172.72), (127.0, 172.72), s.P("Y1.1"))
@@ -327,7 +331,7 @@ def compose() -> Sheet:
     s.power("power:GND", g[0], g[1] + 2.54)
 
     # ---- B7 STATUS LEDS
-    s.block("STATUS LEDS", 178, 78, 230, 124)
+    s.block("STATUS LEDS", 178, 78, 230, 120)
     for i, (x, net, colour) in enumerate(((190.5, "LED_TX", "Amber"), (213.36, "LED_FAULT", "Red"))):
         r, d = f"R{3 + i}", f"D{1 + i}"
         s.sym(r, "Device:R", x, 96.52, value="1k", fp=R0603, fpos=(x + 2.54, 95.25))
@@ -340,7 +344,7 @@ def compose() -> Sheet:
         s.label(net, x + 2.54, 116.84)
 
     # ---- B8 RESET
-    s.block("RESET + GND PROBE", 234, 78, 284, 124)
+    s.block("RESET + GND PROBE", 234, 78, 284, 120)
     s.sym("SW1", "Switch:SW_Push", 251.46, 101.6, rot=90, value="RESET",
           fp="Button_Switch_SMD:Panasonic_EVQPUL_EVQPUC", fpos=(254.0, 100.33))
     top, bot = s.P("SW1.2"), s.P("SW1.1")
@@ -355,20 +359,23 @@ def compose() -> Sheet:
     s.power("power:GND", 274.32, 106.68)
 
     # ---- B9 DESIGN NOTES
-    s.block("DESIGN NOTES", 178, 128, 284, 162)
+    s.block("DESIGN NOTES", 178, 124, 284, 164)
     notes = [
         "1. Cell < 3.6 V: VDDH tied to VDD, DCCH open (Raytac spec §8.3).",
         "   USB unused: VBUS to GND, D+/D- open (§8.5).",
         "2. Q1 gate to GND: a reversed cell holds Q1 off. VGS(th) -0.4..-1.2 V.",
+        "   Q1 conducts both ways once on: remove the cell before using a bench supply.",
         "3. Lift JR1 and meter across it for the P-2 sleep-current check.",
         "4. Only VDD, GND, SDA, SCL cross the sensor neck. No copper under U2.",
         "5. Cell voltage read on VDD by the SAADC: no divider.",
-        "6. Y1, C5, C6 optional (Raytac §8): firmware falls back to the RC clock.",
+        "6. Y1, C5, C6 may be DNP; firmware then uses the RC clock (Raytac §8).",
         "7. LEDs sink into the GPIO; about 1 mA at 3 V.",
         "8. UART pads TP7/TP8 for the FTDI cable (H-3), 3 V logic only.",
+        "9. BT1 is the Keystone 3034 retainer; the cell's - contact is PCB pad 2.",
+        "   The CR2032 is fitted by the user: a BOM line, not a board part.",
     ]
     for i, n in enumerate(notes):
-        s.text(n, 180.34, 136.53 + i * 2.921)
+        s.text(n, 180.34, 132.53 + i * 2.54)
     return s
 
 
@@ -414,7 +421,7 @@ def junctions(s: Sheet):
 def render(s: Sheet) -> str:
     out = ["(kicad_sch", "\t(version 20250114)", '\t(generator "karti_gen_schematic")',
            '\t(generator_version "1")', f"\t(uuid {q(ROOT)})", '\t(paper "A4")',
-           "\t(title_block", '\t\t(title "Puck")', '\t\t(rev "A")', '\t\t(company "Karti Labs")',
+           "\t(title_block", '\t\t(title "Puck")', '\t\t(rev "B")', '\t\t(company "Karti Labs")',
            '\t\t(comment 1 "Generated by tools/gen_schematic.py: edit the composition there, not here")',
            '\t\t(comment 2 "CC BY-SA 4.0")', "\t)", "\t(lib_symbols"]
     for lib in s.used_libs:
