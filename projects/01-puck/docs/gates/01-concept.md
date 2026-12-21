@@ -3,7 +3,7 @@
 *Can it be built?* Status: **open**. Ty passes this gate.
 
 - [ ] PRD: `docs/requirements/PRD.md` (drafted; limits marked † await Ty)
-- [ ] Block diagram: `docs/architecture/block-diagram.md`
+- [x] Block diagram: `docs/architecture/block-diagram.md` (2026-12-21)
 - [ ] Key parts with alternates: `docs/architecture/parts.md` (sensor and module drafted; holder, bulk capacitor and reverse protection wait on S2)
 - [ ] Simulations S1–S4 and S6 run, with confidence before and after: `docs/simulation/`
   - [x] S1 battery life (2026-12-21: typ 2.4 y, worst 1.15 y with the heater capped; confidence 55 → 75 %, [results](../simulation/s1/results.md)): ≥ 1 year on a CR2032 at 0 °C, including LED and heater duty; −21 °C case for the outdoor variant
@@ -12,7 +12,9 @@
   - [x] S4 thermal response and self-heating (2026-12-21: self-heat ≤ 0.003 °C; response 2.7 min typ / 24 min worst with a sensor pocket and thin neck, [results](../simulation/s4/results.md))
   - [x] S6 enclosure mechanics (2026-12-21: detent 8 × 1.0 mm arm at 1.41 % strain; bayonet clearance 0.45 mm; foam gasket on prints; screw hole; confidence 50 → 70 %, [results](../simulation/s6/results.md))
 - [ ] Schematic: ERC clean (or each item explained), `lint_schematic` all zero, every capacitor rated with margin
+  - 2026-12-21, rev A: ERC 0 (proven to fire). Lint: overlap 9 and signal_flow 2, all false positives (see the scorecard); every other check 0. Stays open until the lint is fixed and reads 0
 - [ ] Schematic graded: agent scorecard (FN, RD, with confidence) in `records/`, then Ty's blind grade
+  - Agent: `records/schematic-rev-a-agent.yml` (FN 3, RD 4). Ty's blind grade pending
 - [ ] Hand-assembly check: every part placeable with hot air or an iron, passives 0603
 - [ ] BOM line count and part availability. Cost is private (Karti Ops); none here
 - [ ] Industrial design concept: `docs/architecture/id-concept.html` (drafted 2026-12-21). **Ty signs off the appearance**: silhouette, colourway, mounting, status light
@@ -30,3 +32,4 @@
 - 2026-12-21: ID concept sheet drafted: round body with a vented sensor lobe, standoff feet, sealed body, Ember light pipe. Appearance sign-off added to the Concept, EVT and DVT gates (scott#5, karti.co#13).
 - 2026-12-21: Ty chose the floating wall disc over feet ("Floating disc"). Still open in the ID concept: silhouette, colourway, status light, size.
 - 2026-12-21: S6 run. All five simulations done. Printed O-ring grooves can't hold squeeze, so the prototype uses a foam gasket. Bayonet clearance widened to 0.45 mm.
+- 2026-12-21: Schematic rev A generated (`hardware/tools/gen_schematic.py`), with the block diagram. UART pads added for H-3.

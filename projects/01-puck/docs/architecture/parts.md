@@ -124,10 +124,12 @@ Sources:
 - [Zephyr BTHome sample](https://docs.zephyrproject.org/latest/samples/bluetooth/bthome_sensor_template/README.html)
 
 ## Still to choose
-- **Coin-cell holder:** through-hole or SMD; it must take a reversed cell without damage (P-4).
-- **Bulk capacitor (sized by S2):** 47 µF ceramic, X5R, rated 10 V, 1206. MPN chosen with its DC-bias curve.
-- **Reverse-polarity protection (decided by S2):** a P-MOSFET or a holder that only accepts the cell one way
-  round. **No Schottky:** its drop fails the 10 mA heater pulse at 0 °C.
+- **Coin-cell holder:** Keystone 3034 SMD footprint in rev A (*reversed-cell behaviour unverified*; Q1
+  protects the circuit either way).
+- **Bulk capacitor (sized by S2):** C1 47 µF ceramic, X5R, rated 10 V, 1206, plus C2 10 µF at the module (Raytac C11). MPN chosen with its DC-bias curve.
+- **32.768 kHz crystal:** 3215 package, optional. Choose it, then recompute C5/C6 from its CL.
+- **Reverse-polarity protection: Q1 DMG2301L P-MOSFET, gate to GND** (schematic rev A). VGS(th) −0.4 to
+  −1.2 V, so it is fully on at the 2.0 V end of life. **No Schottky:** its drop fails the 10 mA heater pulse at 0 °C (S2).
 - **Reset button and LEDs:** 0603 LEDs at 1 mA or less.
 - **Mechanical (S6):**
   - Ø32 mm VHB-class adhesive pad

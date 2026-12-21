@@ -13,3 +13,6 @@ hardware:
   kicad: "10.0"
 mechanical: mechanical/
 firmware: firmware/
+
+# Rail voltages for the capacitor-rating check (karti-schematic rule 6). CR2032 open circuit is about 3.2 V.
+rails: {"+BATT": 3.3, VDD: 3.3}
