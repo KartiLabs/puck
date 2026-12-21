@@ -111,6 +111,11 @@ ST-Link but brings a weaker Zephyr BLE path and unverified current numbers.
   Its FCC ID differs between sources and is *unverified*.
 - **STM32WB5MMG:** 0.45 mm pitch LGA86 is the hardest hand assembly here, and its dual-core BLE stack
   breaks between Zephyr versions.
+- **u-blox BMD-330 (nRF52810):** raised by Ty for availability (2026-12-21). 192 KB / 24 KB fails R-6
+  and leaves room only for single-slot BLE OTA. +4 dBm with no LE Coded PHY gives about 11 dB less link
+  budget than the nRF52840, which matters for a basement. Lifecycle sources disagree: the u-blox
+  datasheet R07 lists -10/-20 as mass production, while the u-blox product page says no longer available.
+  Ty kept the MDBT50Q-1MV2. Revisit stock before PVT, with the BL54L15 as the fallback.
 
 Sources:
 - [MDBT50Q spec](https://cdn.sparkfun.com/assets/4/7/4/3/8/_nRF52840__MDBT50Q-1MV2___MDBT50Q-P1MV2_Ver.K_spec.pdf)
