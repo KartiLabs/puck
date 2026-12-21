@@ -129,3 +129,8 @@ Sources:
 - **Reverse-polarity protection (decided by S2):** a P-MOSFET or a holder that only accepts the cell one way
   round. **No Schottky:** its drop fails the 10 mA heater pulse at 0 °C.
 - **Reset button and LEDs:** 0603 LEDs at 1 mA or less.
+- **Mechanical (S6):**
+  - Ø32 mm VHB-class adhesive pad
+  - 1.5 mm closed-cell silicone foam gasket for the battery door (prototype)
+  - 1.0 mm O-ring (production)
+  - one M3 or #4 countersunk screw (optional, for masonry)

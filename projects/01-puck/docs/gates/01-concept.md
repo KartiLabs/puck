@@ -10,7 +10,7 @@
   - [x] S2 supply droop (2026-12-21: passes with 47 µF and rules P-7/P-8; no Schottky; confidence 50 → 70 %, [results](../simulation/s2/results.md)): above brown-out during radio and heater pulses, worn cell, 0 °C and −21 °C
   - [x] S3 measurement error budget (2026-12-21: passes on standoff mounts; pipe mounts need SHT45; flat back fails; confidence 50 → 65 %, [results](../simulation/s3/results.md))
   - [x] S4 thermal response and self-heating (2026-12-21: self-heat ≤ 0.003 °C; response 2.7 min typ / 24 min worst with a sensor pocket and thin neck, [results](../simulation/s4/results.md))
-  - [ ] S6 enclosure snap fit and tolerance stack
+  - [x] S6 enclosure mechanics (2026-12-21: detent 8 × 1.0 mm arm at 1.41 % strain; bayonet clearance 0.45 mm; foam gasket on prints; screw hole; confidence 50 → 70 %, [results](../simulation/s6/results.md))
 - [ ] Schematic: ERC clean (or each item explained), `lint_schematic` all zero, every capacitor rated with margin
 - [ ] Schematic graded: agent scorecard (FN, RD, with confidence) in `records/`, then Ty's blind grade
 - [ ] Hand-assembly check: every part placeable with hot air or an iron, passives 0603
@@ -29,3 +29,4 @@
 - 2026-12-21: S3 and S4 run. The sensor gets its own vented pocket and a thin neck. Mounting is on standoff feet only. SHT45 preferred for pipe mounts.
 - 2026-12-21: ID concept sheet drafted: round body with a vented sensor lobe, standoff feet, sealed body, Ember light pipe. Appearance sign-off added to the Concept, EVT and DVT gates (scott#5, karti.co#13).
 - 2026-12-21: Ty chose the floating wall disc over feet ("Floating disc"). Still open in the ID concept: silhouette, colourway, status light, size.
+- 2026-12-21: S6 run. All five simulations done. Printed O-ring grooves can't hold squeeze, so the prototype uses a foam gasket. Bayonet clearance widened to 0.45 mm.
