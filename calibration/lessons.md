@@ -92,3 +92,45 @@ agent grading that way will miss the same defect when it is the only one on the 
   they share a grade. Added to `rubric/schematic.md` grading procedure. *Closed in this repo; no scott
   change needed.*
 - **Status:** closed
+
+---
+
+## Puck schematic rev A (2026-12-21): `FN` and `RD`
+
+| Dim | Agent | Ty | Agent confidence |
+|---|---|---|---|
+| `FN` | 3 | 2 | 55 % |
+| `RD` | 4 | 4.5 | 50 % |
+
+Both within one point. `FN` bias **+1**: the first time the agent graded itself kinder than Ty, which
+the bias policy treats as a failure. Records: [projects/01-puck/records](../projects/01-puck/records/).
+
+## L-007: Draw the part that goes on the board, not the thing the user inserts
+
+- **Seen in:** Puck schematic rev A. Ty (FN 2): "There is no connector or electrode for the battery
+  connection to the board." And: "How will a user use this product? What is field replaceable? How
+  will the product be manufactured?"
+- **What happened:** BT1 was drawn as `Device:Battery_Cell` with value `CR2032`. Its footprint was the
+  Keystone 3034 holder, but nothing on the sheet says so. A reader sees a battery soldered to the
+  board; a BOM built from the sheet orders a coin cell and no holder, and the board cannot take a
+  battery.
+- **Why the agent missed it:** It checked the electrical path (cell → Q1 → VDD) net by net and stopped
+  there. It never asked what a person installs, replaces, or assembles. The holder lived only in
+  `parts.md`.
+- **The fix in scott:** `karti-schematic` rule: a field-replaceable item (cell, fuse, SIM, sensor on a
+  cable) is drawn as the board part that receives it (holder, connector, socket), with that part's MPN
+  as the value. The item itself goes in the BOM as a non-board line and in a design note. Before
+  grading `FN`, walk the product's life: what the user touches, replaces, and what the factory loads.
+  Lint candidate: a `Battery*` symbol whose value is a cell type and whose footprint is a holder.
+- **Status:** open
+
+## L-008: "Optional" belongs in the BOM, not the block title
+
+- **Seen in:** Puck schematic rev A, block `32.768 kHz CRYSTAL (OPTIONAL)`. Ty (RD): leave what is
+  left out to the BOM, or put it in a design note.
+- **What happened:** Fitting is a build decision and changes between builds. A title that says
+  optional is wrong for the build that fits it, and the sheet cannot say which build you are holding.
+- **The fix in scott:** `karti-schematic` rule: block titles name the function only. Parts that may
+  be left off carry KiCad's DNP attribute (or a `Config` field) so the BOM decides, and the reason
+  goes in a design note.
+- **Status:** open

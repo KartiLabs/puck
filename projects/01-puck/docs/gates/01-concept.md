@@ -14,7 +14,7 @@
 - [ ] Schematic: ERC clean (or each item explained), `lint_schematic` all zero, every capacitor rated with margin
   - 2026-12-21, rev A: ERC 0 (proven to fire). Lint: overlap 9 and signal_flow 2, all false positives (see the scorecard); every other check 0. With the fixed lint in KartiLabs/scott#6 every check reads 0 (rerun 2026-12-21). Tick when Ty merges scott#6
 - [ ] Schematic graded: agent scorecard (FN, RD, with confidence) in `records/`, then Ty's blind grade
-  - Agent: `records/schematic-rev-a-agent.yml` (FN 3, RD 4). Ty's blind grade pending
+  - Agent: `records/schematic-rev-a-agent.yml` (FN 3, RD 4). Ty: `records/schematic-rev-a-ty.yml` (FN 2, RD 4.5), both within one point; FN bias +1 (agent too kind), lessons L-007 and L-008. Not fully blind. Rev B to fix the battery holder and the optional-crystal title
 - [ ] Hand-assembly check: every part placeable with hot air or an iron, passives 0603
 - [ ] BOM line count and part availability. Cost is private (Karti Ops); none here
 - [ ] Industrial design concept: `docs/architecture/id-concept.html` (drafted 2026-12-21). **Ty signs off the appearance**: silhouette, colourway, mounting, status light
