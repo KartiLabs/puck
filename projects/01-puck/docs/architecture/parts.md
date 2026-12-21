@@ -125,7 +125,7 @@ Sources:
 
 ## Still to choose
 - **Coin-cell holder:** through-hole or SMD; it must take a reversed cell without damage (P-4).
-- **Bulk capacitor:** sized by S2.
-- **Reverse-polarity protection:** a holder that cannot accept a reversed cell, or a series device. Its drop
-  costs end-of-life margin, which S2 decides.
+- **Bulk capacitor (sized by S2):** 47 µF ceramic, X5R, rated 10 V, 1206. MPN chosen with its DC-bias curve.
+- **Reverse-polarity protection (decided by S2):** a P-MOSFET or a holder that only accepts the cell one way
+  round. **No Schottky:** its drop fails the 10 mA heater pulse at 0 °C.
 - **Reset button and LEDs:** 0603 LEDs at 1 mA or less.

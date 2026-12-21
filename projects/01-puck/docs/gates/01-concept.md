@@ -7,7 +7,7 @@
 - [ ] Key parts with alternates: `docs/architecture/parts.md` (sensor and module drafted; holder, bulk capacitor and reverse protection wait on S2)
 - [ ] Simulations S1–S4 and S6 run, with confidence before and after: `docs/simulation/`
   - [x] S1 battery life (2026-12-21: typ 2.4 y, worst 1.15 y with the heater capped; confidence 55 → 75 %, [results](../simulation/s1/results.md)): ≥ 1 year on a CR2032 at 0 °C, including LED and heater duty; −21 °C case for the outdoor variant
-  - [ ] S2 supply droop: above brown-out during radio and heater pulses, worn cell, 0 °C and −21 °C
+  - [x] S2 supply droop (2026-12-21: passes with 47 µF and rules P-7/P-8; no Schottky; confidence 50 → 70 %, [results](../simulation/s2/results.md)): above brown-out during radio and heater pulses, worn cell, 0 °C and −21 °C
   - [ ] S3 measurement error budget: ±0.5 °C, 95 % of units
   - [ ] S4 thermal response and self-heating
   - [ ] S6 enclosure snap fit and tolerance stack
@@ -24,3 +24,4 @@
   recover a protected nRF52, so the probe is a decision for Ty.
 - 2026-12-21: Ty chose the nRF52840 DK as the debug probe. It also does the range check and the firmware bring-up.
 - 2026-12-21: S1 run. P-2 passes only if the heater is capped at once per 4 h (new P-6). Outdoor needs lithium AA.
+- 2026-12-21: S2 run (ngspice). Heater plus radio together fail at 0 °C, so P-7 and P-8 were added. Bulk 47 µF, no Schottky.

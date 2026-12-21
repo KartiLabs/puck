@@ -33,6 +33,8 @@ Limits marked † were proposed by the agent, not stated by Ty. Confirm or chang
 | P-3 | Brown-out | No reset during radio or heater pulses with a worn cell at 0 °C | S2, B: supply + series resistor emulating the cell |
 | P-4 | Reverse insertion | A reversed cell damages nothing | review, B |
 | P-6 | Heater duty | Firmware caps the heater at one 20 mW, 1 s pulse per 4 h (configurable, never above 1 per hour) | S1, review |
+| P-7 | No radio during heater | Firmware never advertises during a heater pulse | S2, review, B: forced-overlap test build |
+| P-8 | Heater gated on battery | Heater skipped if VDD at the end of an advertising event is < 2.3 V; RH reported as "condensed" | S2, B |
 | P-5 | Measurable | Series jumper in the battery line; test points for supply and ground | review |
 
 ## Hardware, assembly, mechanical
