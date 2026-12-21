@@ -16,7 +16,7 @@
 - [ ] Hand-assembly check: every part placeable with hot air or an iron, passives 0603
 - [ ] BOM line count and part availability. Cost is private (Karti Ops); none here
 - [ ] Industrial design concept: `docs/architecture/id-concept.html` (drafted 2026-12-21). **Ty signs off the appearance**: silhouette, colourway, mounting, status light
-- [ ] Enclosure concept: `docs/architecture/enclosure-concept.md` (standoff feet, zip-tie slots, sensor lobe with two membrane vents, sealed body, twist-lock battery cap)
+- [ ] Enclosure concept: `docs/architecture/enclosure-concept.md` (floating wall disc with zip-tie groove, sensor lobe with two membrane vents, sealed body, coin-slot battery door)
 - [ ] Radio range check: the nRF52840 DK advertising from the basement, RSSI logged on a phone (Ty orders the DK)
 
 ## Changes
@@ -28,3 +28,4 @@
 - 2026-12-21: S2 run (ngspice). Heater plus radio together fail at 0 °C, so P-7 and P-8 were added. Bulk 47 µF, no Schottky.
 - 2026-12-21: S3 and S4 run. The sensor gets its own vented pocket and a thin neck. Mounting is on standoff feet only. SHT45 preferred for pipe mounts.
 - 2026-12-21: ID concept sheet drafted: round body with a vented sensor lobe, standoff feet, sealed body, Ember light pipe. Appearance sign-off added to the Concept, EVT and DVT gates (scott#5, karti.co#13).
+- 2026-12-21: Ty chose the floating wall disc over feet ("Floating disc"). Still open in the ID concept: silhouette, colourway, status light, size.

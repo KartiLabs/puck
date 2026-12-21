@@ -45,7 +45,7 @@ Limits marked † were proposed by the agent, not stated by Ty. Confirm or chang
 | H-3 | Debug | SWD reachable from the nRF52840 DK's debug-out (J-Link); 10-pin 1.27 mm Cortex header or pads; UART pads for the FTDI | B |
 | H-4 | Controls | Internal reset button; LEDs blink on transmit for 5 min after reset, then off (configurable) | B |
 | H-5 | Board | 2-layer, about 30 mm†; sensor on a tongue in its own vented pocket, joined by a neck ≤ 0.5 mW/K (S4) | S4, review |
-| E-1 | Mounting | Body held ≥ 5 mm off the surface with room air behind it: floating wall disc (proposed) or two feet. Adhesive and zip-tie groove on the disc. The disc touches only the shell, never the battery door. Never a flat back, and no sealed air gap (S3) | S3, S4, B |
+| E-1 | Mounting | Body held ≥ 5 mm off the surface with room air behind it, on a floating wall disc (Ty, 2026-12-21). Adhesive and zip-tie groove on the disc. The disc touches only the shell, never the battery door. Never a flat back, and no sealed air gap (S3) | S3, S4, B |
 | E-2 | Vent | Hydrophobic membrane over the sensor, facing away from the mounting surface | review, B |
 | E-3 | Battery access | Body twists off the wall disc, then a coin-slot door; survives 50 openings† | S6, B |
 | E-4 | Environment | 0–40 °C operating, to 100 % RH condensing; no conformal coat | B |
