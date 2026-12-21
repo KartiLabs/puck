@@ -44,8 +44,8 @@ Limits marked † were proposed by the agent, not stated by Ty. Confirm or chang
 | H-2 | Hand assembly | Hot air and iron only; passives 0603 | B: build log |
 | H-3 | Debug | SWD reachable from the nRF52840 DK's debug-out (J-Link); 10-pin 1.27 mm Cortex header or pads; UART pads for the FTDI | B |
 | H-4 | Controls | Internal reset button; LEDs blink on transmit for 5 min after reset, then off (configurable) | B |
-| H-5 | Board | 2-layer, about 30 mm†; sensor on an isolated tongue or slot | review |
-| E-1 | Mounting | Adhesive flat back and zip-tie slots | B |
+| H-5 | Board | 2-layer, about 30 mm†; sensor on a tongue in its own vented pocket, joined by a neck ≤ 0.5 mW/K (S4) | S4, review |
+| E-1 | Mounting | Standoff feet ≥ 5 mm air gap; adhesive pads and zip-tie slots on the feet; never a flat back (S3) | S3, S4, B |
 | E-2 | Vent | Hydrophobic membrane over the sensor, facing away from the mounting surface | review, B |
 | E-3 | Battery access | Door or cover that survives 50 openings† | S6, B |
 | E-4 | Environment | 0–40 °C operating, to 100 % RH condensing; no conformal coat | B |

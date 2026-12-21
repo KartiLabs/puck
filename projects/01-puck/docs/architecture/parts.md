@@ -5,7 +5,7 @@ Each choice cites the datasheet section that justifies it. No prices or distribu
 
 ## Temperature / humidity sensor
 
-**Choice: Sensirion SHT41-AD1F.** Alternate: **TI HDC3022.**
+**Choice: Sensirion SHT45-AD1F if pipe mounts are in scope (S3), otherwise SHT41-AD1F; same footprint.** Alternate: **TI HDC3022.**
 
 | | SHT41-AD1F (choice) | HDC3022 (alternate) | Why it matters for Puck |
 |---|---|---|---|

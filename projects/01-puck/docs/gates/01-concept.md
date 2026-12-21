@@ -8,8 +8,8 @@
 - [ ] Simulations S1–S4 and S6 run, with confidence before and after: `docs/simulation/`
   - [x] S1 battery life (2026-12-21: typ 2.4 y, worst 1.15 y with the heater capped; confidence 55 → 75 %, [results](../simulation/s1/results.md)): ≥ 1 year on a CR2032 at 0 °C, including LED and heater duty; −21 °C case for the outdoor variant
   - [x] S2 supply droop (2026-12-21: passes with 47 µF and rules P-7/P-8; no Schottky; confidence 50 → 70 %, [results](../simulation/s2/results.md)): above brown-out during radio and heater pulses, worn cell, 0 °C and −21 °C
-  - [ ] S3 measurement error budget: ±0.5 °C, 95 % of units
-  - [ ] S4 thermal response and self-heating
+  - [x] S3 measurement error budget (2026-12-21: passes on standoff mounts; pipe mounts need SHT45; flat back fails; confidence 50 → 65 %, [results](../simulation/s3/results.md))
+  - [x] S4 thermal response and self-heating (2026-12-21: self-heat ≤ 0.003 °C; response 2.7 min typ / 24 min worst with a sensor pocket and thin neck, [results](../simulation/s4/results.md))
   - [ ] S6 enclosure snap fit and tolerance stack
 - [ ] Schematic: ERC clean (or each item explained), `lint_schematic` all zero, every capacitor rated with margin
 - [ ] Schematic graded: agent scorecard (FN, RD, with confidence) in `records/`, then Ty's blind grade
@@ -25,3 +25,4 @@
 - 2026-12-21: Ty chose the nRF52840 DK as the debug probe. It also does the range check and the firmware bring-up.
 - 2026-12-21: S1 run. P-2 passes only if the heater is capped at once per 4 h (new P-6). Outdoor needs lithium AA.
 - 2026-12-21: S2 run (ngspice). Heater plus radio together fail at 0 °C, so P-7 and P-8 were added. Bulk 47 µF, no Schottky.
+- 2026-12-21: S3 and S4 run. The sensor gets its own vented pocket and a thin neck. Mounting is on standoff feet only. SHT45 preferred for pipe mounts.
