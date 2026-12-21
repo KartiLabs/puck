@@ -33,8 +33,8 @@ off, which is riskier on a coin cell.
 The heater is the largest single power risk, larger than the sensor itself.
 - A 200 mW, 1 s pulse draws about **60 mA**. Once an hour, that averages **≈ 17 µA**, close to the whole
   20 µA budget. At that peak, the cell's internal resistance makes a reset likely.
-- **Proposed:** the 20 mW setting (6 mA, about **1.7 µA** if run once an hour), and only when dew-point logic
-  says condensation is likely. A bulk capacitor sized by S2 carries the pulse.
+- **Set by S1:** the 20 mW setting (6 mA), only when dew-point logic says condensation is likely, and at most
+  **once per 4 h** (P-6). At once an hour all year, the worst case falls to 0.99 years. A bulk capacitor sized by S2 carries the pulse.
 - Readings are invalid while heating and until the temperature returns to its pre-heat value: about 1–2 min
   at 25 °C, longer when cold (Sensirion app note). Firmware skips those readings.
 
