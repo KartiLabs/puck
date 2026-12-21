@@ -46,7 +46,15 @@ MOUNT = {  # E-W conductance, W/K
     "standoff feet, 5 mm air gap": 0.001,
     "foam tape, 1 mm": 0.012,
     "flat back, direct adhesive": 0.13,
+    "two feet, 5 mm air gap": 0.0007,                 # two PETG feet instead of three
+    # Floating back: the body sits on one hollow central boss, inset >= 10 mm from the edge so it is hidden
+    # from the front. Boss Ø20 mm, 1.2 mm wall, 5 mm tall, PETG k~0.2: 0.2 x 7.5e-5 m2 / 5e-3 m [EST]
+    "floating back, central boss": 0.003,
+    # Sealed air layer inside a flat back: still air 4 mm (0.026 W/mK x 1.5e-3 m2 / 4e-3 m ~0.010),
+    # radiation across it (~5.5 W/m2K x 1.5e-3 ~0.008), and the PETG rim joining the two walls (~0.007)
+    "flat back, sealed internal air gap": 0.025,
     "zip-tied to pipe, standoff": 0.002,
+    "zip-tied to pipe, floating boss": 0.0015,        # pipe touches the boss on a V-notch: line contact
     "zip-tied to pipe, flat back": 0.03,
 }
 P_NORMAL = 25e-6     # S1 typical average: ~8 µA x 3 V

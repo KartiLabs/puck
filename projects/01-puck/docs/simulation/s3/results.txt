@@ -1,20 +1,30 @@
 
 == SHT41 ==
-mount                         sensor typ (2σ)  sensor worst   (95th percentile |error|, °C; limit 0.5)
-shelf / hanging                         0.316         0.480
-wall, standoff feet                     0.318         0.481
-wall, foam tape                         0.405         0.554  FAIL (worst)
-wall, flat back adhesive                0.765         0.865  FAIL
-cold pipe, standoff                     0.362         0.517  FAIL (worst)
-cold pipe, flat back                    1.383         1.441  FAIL
+mount                                   sensor typ (2σ)  sensor worst   (95th percentile |error|, °C; limit 0.5)
+shelf / hanging                                   0.316         0.480
+wall, standoff feet                               0.318         0.481
+wall, two feet                                    0.318         0.481
+wall, floating back (central boss)                0.327         0.489
+wall, flat back + sealed air gap                  0.510         0.640  FAIL
+wall, foam tape                                   0.404         0.554  FAIL (worst)
+wall, flat back adhesive                          0.764         0.858  FAIL
+cold pipe, standoff                               0.361         0.516  FAIL (worst)
+cold pipe, floating boss                          0.341         0.500
+cold pipe, flat back + sealed air gap             1.260         1.314  FAIL
+cold pipe, flat back                              1.390         1.436  FAIL
 
 == SHT45 ==
-mount                         sensor typ (2σ)  sensor worst   (95th percentile |error|, °C; limit 0.5)
-shelf / hanging                         0.269         0.332
-wall, standoff feet                     0.271         0.333
-wall, foam tape                         0.368         0.417
-wall, flat back adhesive                0.746         0.771  FAIL
-cold pipe, standoff                     0.320         0.376
-cold pipe, flat back                    1.378         1.392  FAIL
+mount                                   sensor typ (2σ)  sensor worst   (95th percentile |error|, °C; limit 0.5)
+shelf / hanging                                   0.269         0.331
+wall, standoff feet                               0.271         0.333
+wall, two feet                                    0.271         0.332
+wall, floating back (central boss)                0.280         0.341
+wall, flat back + sealed air gap                  0.480         0.521  FAIL (worst)
+wall, foam tape                                   0.366         0.419
+wall, flat back adhesive                          0.747         0.772  FAIL
+cold pipe, standoff                               0.321         0.374
+cold pipe, floating boss                          0.296         0.354
+cold pipe, flat back + sealed air gap             1.251         1.265  FAIL
+cold pipe, flat back                              1.379         1.389  FAIL
 
 FAIL on a supported mount (SHT41)

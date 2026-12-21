@@ -22,15 +22,21 @@ LIMIT = 0.5
 random.seed(1)
 
 # S4 design case (tongue in a vented pocket, thin neck): fraction of (surface - air) in the reading
-F_MOUNT = {"standoff": 0.004, "foam": 0.030, "flat": 0.081, "pipe_standoff": 0.007, "pipe_flat": 0.052}
+F_MOUNT = {"standoff": 0.004, "foam": 0.030, "flat": 0.081, "pipe_standoff": 0.007, "pipe_flat": 0.052,
+           "two_feet": 0.003, "boss": 0.010, "sealed_gap": 0.047, "pipe_boss": 0.005}
 TAU_MIN = (1.2, 10.5)   # typ, worst
 
 SCENARIOS = {
     "shelf / hanging": (None, 0, 0),
     "wall, standoff feet": ("standoff", -4, 0),
+    "wall, two feet": ("two_feet", -4, 0),
+    "wall, floating back (central boss)": ("boss", -4, 0),
+    "wall, flat back + sealed air gap": ("sealed_gap", -4, 0),
     "wall, foam tape": ("foam", -4, 0),
     "wall, flat back adhesive": ("flat", -4, 0),
     "cold pipe, standoff": ("pipe_standoff", -12, 0),
+    "cold pipe, floating boss": ("pipe_boss", -12, 0),
+    "cold pipe, flat back + sealed air gap": ("sealed_gap", -12, 0),
     "cold pipe, flat back": ("pipe_flat", -12, 0),
 }
 
@@ -72,7 +78,7 @@ def main() -> int:
 
 def run() -> bool:
     ok = True
-    print(f"{'mount':28s} {'sensor typ (2σ)':>16s} {'sensor worst':>13s}   (95th percentile |error|, °C; limit {LIMIT})")
+    print(f"{'mount':38s} {'sensor typ (2σ)':>16s} {'sensor worst':>13s}   (95th percentile |error|, °C; limit {LIMIT})")
     for name, (mount, lo, hi) in SCENARIOS.items():
         r = [p95([sample(m, mount, lo, hi) for _ in range(N)]) for m in ("typ", "worst")]
         flag = "" if r[1] <= LIMIT else "  FAIL (worst)"
@@ -80,7 +86,7 @@ def run() -> bool:
             flag = "  FAIL"
         if name in ("shelf / hanging", "wall, standoff feet", "cold pipe, standoff") and flag:
             ok = False
-        print(f"{name:28s} {r[0]:16.3f} {r[1]:13.3f}{flag}")
+        print(f"{name:38s} {r[0]:16.3f} {r[1]:13.3f}{flag}")
     return ok
 
 

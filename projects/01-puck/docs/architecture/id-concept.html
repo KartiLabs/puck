@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puck design concept</title>
-<meta name="claude:search" content="Industrial design concept sheet for Puck, a coin-cell BLE temperature and humidity sensor. Front, section, back and mounting drawings show how the simulation results shape the enclosure: a vented sensor lobe, a thin neck, standoff feet and a sealed battery cavity. Includes colour and material choices, interaction states and open decisions for review.">
+<meta name="claude:search" content="Industrial design concept sheet for Puck, a coin-cell BLE temperature and humidity sensor. Front, section, back and mounting drawings show how the simulation results shape the enclosure: a vented sensor lobe, a thin neck, a floating wall disc and a sealed battery cavity. Includes colour and material choices, interaction states and open decisions for review.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -57,17 +57,16 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
    <p>The simulations decided the shape. The sensor needs its own air, away from the battery and away from the wall it is stuck to. So Puck has two parts you can see: a sealed body that holds the coin cell and the radio, and a small vented lobe that holds only the sensor.</p>
    <p>One Ridgeline gesture links them. A debossed trace runs from the Ember status light to the lobe's vent, which shows where the measurement happens.</p>
   </div>
-  <svg viewBox="0 0 560 380" role="img" aria-label="Three-quarter view of Puck: a pale round body with a lobe on the right, a debossed trace from an orange status dot to the lobe's vent, and three standoff feet underneath">
+  <svg viewBox="0 0 560 380" role="img" aria-label="Three-quarter view of Puck: a pale round body with a lobe on the right, a debossed trace from an orange status dot to the lobe's vent, floating on one hidden wall disc">
    <defs>
     <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF8F3"/><stop offset="1" stop-color="#E6E0D4"/></linearGradient>
     <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D2C4"/><stop offset="1" stop-color="#BFB7A8"/></linearGradient>
    </defs>
    <!-- shadow -->
    <ellipse cx="270" cy="318" rx="210" ry="34" fill="#1F3529" opacity=".55"/>
-   <!-- feet -->
-   <rect x="150" y="262" width="26" height="40" rx="8" fill="#B4AC9C"/>
-   <rect x="352" y="262" width="26" height="40" rx="8" fill="#B4AC9C"/>
-   <rect x="252" y="276" width="26" height="36" rx="8" fill="#A8A091"/>
+   <!-- hidden wall disc -->
+   <ellipse cx="225" cy="292" rx="70" ry="22" fill="#9E9686"/>
+   <rect x="155" y="262" width="140" height="30" fill="#9E9686"/>
    <!-- body side wall (extrusion) -->
    <path d="M70 190 A150 70 0 0 0 370 190 L 470 190 A 42 34 0 0 0 470 222 L 370 222 A150 70 0 0 1 70 222 Z" fill="url(#side)"/>
    <path d="M70 190 L70 222 A150 70 0 0 0 370 222 L370 190" fill="url(#side)"/>
@@ -103,7 +102,7 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
     <line x1="196" y1="64" x2="196" y2="184" stroke="#F2EEE6" stroke-width="1"/>
     <text x="540" y="110" text-anchor="end">Sensor lobe: vented pocket</text>
     <line x1="470" y1="116" x2="470" y2="192" stroke="#F2EEE6" stroke-width="1"/>
-    <text x="24" y="356">Standoff feet: 5 mm of air behind it</text>
+    <text x="24" y="356">Floating back: one hidden wall disc, 5 mm of room air behind the body</text>
    </g>
   </svg>
  </div>
@@ -116,9 +115,9 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
   <div class="why">
    <div><b>The lobe</b><span>S4: a sensor in the battery's cavity takes 32 min to settle. In its own vented pocket on a thin neck it takes 2.7 min. <em>H-5, M-5</em></span></div>
    <div><b>Two vents, on the side and end</b><span>Air in and out. They face away from the mounting surface and drips, as TI's placement note advises. Each vent has one membrane. <em>E-2</em></span></div>
-   <div><b>Standoff feet, not a flat back</b><span>S3: a flat back on a cold basement wall reads 0.8 °C off. On 5 mm feet the wall's pull drops to 0.4 %. <em>E-1, M-1</em></span></div>
+   <div><b>A floating back, not feet</b><span>S3: a flat back on a cold wall reads 0.8 °C off, and even a sealed air layer inside a flat back is 0.5 °C off. A hidden wall disc holds the body 5 mm off the wall with room air behind it, so the wall's pull is 1 %. <em>E-1, M-1</em></span></div>
    <div><b>Sealed body</b><span>Condensation is the use case, and there is no conformal coat. The battery and radio stay dry behind an O-ring, and only the sensor sees humid air. <em>E-4</em></span></div>
-   <div><b>Twist-lock battery cap</b><span>A coin-slot quarter turn with an O-ring. The reset button sits under it, so it can't be pressed by accident. <em>P-1, H-4</em></span></div>
+   <div><b>Twist-on wall disc</b><span>The disc stays stuck to the wall or tied to the pipe. The body twists off it in a quarter turn, then the battery door opens with a coin. Reset sits under the door. <em>P-1, H-4, E-3</em></span></div>
    <div><b>One Ember light pipe</b><span>Blinks on each transmission for 5 min after a reset, so you can see it working while installing it, then goes dark to save battery. <em>H-4, S1</em></span></div>
   </div>
  </div>
@@ -147,42 +146,38 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
   </figure>
 
   <figure>
-   <svg viewBox="0 0 330 250" role="img" aria-label="Back view: twist-lock battery cap in the centre, three standoff feet at 120 degrees, two with zip-tie slots and V-notches">
+   <svg viewBox="0 0 330 250" role="img" aria-label="Back view: battery door in the centre, ringed by the wall disc with three bayonet tabs and a zip-tie groove">
     <g fill="none" stroke="currentColor" stroke-width="1.6">
      <circle cx="120" cy="125" r="88"/>
      <path d="M196 80 L250 80 L272 98 Q300 98 300 125 Q300 152 272 152 L196 170"/>
      <circle cx="120" cy="125" r="34"/>
      <line x1="104" y1="125" x2="136" y2="125" stroke-width="4" stroke-linecap="round"/>
     </g>
-    <g fill="currentColor" opacity=".18">
-     <circle cx="120" cy="52" r="13"/><circle cx="57" cy="161" r="13"/><circle cx="183" cy="161" r="13"/>
-    </g>
-    <g fill="none" stroke="currentColor" stroke-width="1.4">
-     <circle cx="120" cy="52" r="13"/><circle cx="57" cy="161" r="13"/><circle cx="183" cy="161" r="13"/>
-     <rect x="47" y="157" width="20" height="8" rx="2"/><rect x="173" y="157" width="20" height="8" rx="2"/>
-    </g>
-    <path d="M57 161 L183 161" stroke="#C2602C" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <circle cx="120" cy="125" r="64" fill="currentColor" opacity=".10"/>
+    <circle cx="120" cy="125" r="64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <g fill="currentColor" opacity=".45"><rect x="114" y="57" width="12" height="8"/><rect x="58" y="153" width="12" height="8" transform="rotate(-60 64 157)"/><rect x="170" y="153" width="12" height="8" transform="rotate(60 176 157)"/></g>
+    <path d="M56 125 L184 125" stroke="#C2602C" stroke-width="1.6" stroke-dasharray="5 4"/>
     <g font-size="12" fill="currentColor" font-family="Figtree,sans-serif">
-     <text x="236" y="200">CR2032 cap</text>
-     <line x1="232" y1="196" x2="148" y2="140" stroke="currentColor" stroke-width="1"/>
-     <text x="140" y="30">foot</text>
-     <line x1="138" y1="30" x2="126" y2="40" stroke="currentColor" stroke-width="1"/>
-     <text x="10" y="238">zip-tie path through two feet</text>
-     <line x1="60" y1="226" x2="80" y2="164" stroke="currentColor" stroke-width="1"/>
+     <text x="214" y="214">battery door</text>
+     <line x1="236" y1="204" x2="146" y2="146" stroke="currentColor" stroke-width="1"/>
+     <text x="150" y="30">wall disc, Ø32, dashed</text>
+     <line x1="150" y1="34" x2="132" y2="62" stroke="currentColor" stroke-width="1"/>
+     <text x="10" y="238">zip-tie groove and V-notch across the disc</text>
+     <line x1="60" y1="226" x2="70" y2="128" stroke="currentColor" stroke-width="1"/>
     </g>
    </svg>
-   <figcaption>Back. Three feet stand on uneven walls without rocking. Each takes an adhesive pad. The two lower feet have zip-tie slots and V-notches that sit on a pipe. The battery cap turns a quarter with a coin.</figcaption>
+   <figcaption>Back. The wall disc (dashed) holds the body on three bayonet tabs and touches nothing else, so its 6 mm inset hides it from the front. Its back takes one adhesive pad, and a groove with a V-notch takes a zip-tie and sits on a pipe. Inside the ring, the battery door opens with a coin.</figcaption>
   </figure>
  </div>
 
  <div class="wrap" style="margin-top:28px">
   <figure>
-   <svg viewBox="0 0 640 240" role="img" aria-label="Section through Puck: sealed main cavity with CR2032, board and module; a partition with a gasket where the thin neck passes; the sensor on its tongue in a vented pocket; feet holding the body 5 mm off the wall">
+   <svg viewBox="0 0 680 240" role="img" aria-label="Section through Puck: sealed main cavity with CR2032, board and module; a partition with a gasket where the thin neck passes; the sensor on its tongue in a vented pocket; a wall disc holding the body 5 mm off the wall">
     <!-- wall -->
     <rect x="0" y="196" width="640" height="16" fill="currentColor" opacity=".12"/>
     <text x="8" y="228" font-size="12" fill="currentColor" font-family="Figtree,sans-serif">mounting surface (cold wall)</text>
     <!-- feet -->
-    <g fill="currentColor" opacity=".35"><rect x="96" y="172" width="22" height="24" rx="3"/><rect x="330" y="172" width="22" height="24" rx="3"/></g>
+    <g fill="currentColor" opacity=".35"><rect x="132" y="190" width="176" height="6"/><rect x="132" y="172" width="10" height="18"/><rect x="298" y="172" width="10" height="18"/></g>
     <!-- shell -->
     <path d="M40 172 L40 84 Q40 60 64 60 L420 60 L452 84 L560 84 Q596 84 596 120 L596 150 Q596 172 572 172 Z" fill="none" stroke="currentColor" stroke-width="2"/>
     <!-- partition -->
@@ -213,18 +208,18 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
      <text x="130" y="82">nRF52840 module</text>
      <text x="300" y="106">board</text>
      <text x="186" y="136">CR2032</text>
-     <text x="150" y="190">twist cap + O-ring</text>
+     <text x="160" y="186">battery door + O-ring</text>
      <text x="356" y="48">partition + gasket</text>
      <line x1="420" y1="54" x2="420" y2="108" stroke="currentColor"/>
      <text x="440" y="140">thin neck ≤ 0.5 mW/K</text>
      <text x="534" y="34">vent in</text>
-     <text x="636" y="114" text-anchor="end">vent out</text>
+     <text x="606" y="124">vent out</text>
      <text x="506" y="96">SHT45</text>
      <text x="70" y="40">sealed, dry cavity</text>
-     <text x="330" y="232">5 mm air gap</text>
+     <text x="330" y="232">wall disc: tabs only, room air round it</text>
     </g>
    </svg>
-   <figcaption>Section through the lobe's axis. The board's neck passes through a gasketed partition, so humid air reaches only the sensor. Body about 12 mm thick plus 5 mm feet.</figcaption>
+   <figcaption>Section through the lobe's axis. The board's neck passes through a gasketed partition, so humid air reaches only the sensor. The wall disc grips the body by its tabs and never touches the battery door. Body about 12 mm thick, plus 5 mm for the disc.</figcaption>
   </figure>
  </div>
 </section>
@@ -232,32 +227,50 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
 <section>
  <div class="wrap grid2">
   <figure>
-   <svg viewBox="0 0 330 200" role="img" aria-label="Puck on a basement wall on three feet, air flowing behind it">
+   <svg viewBox="0 0 330 200" role="img" aria-label="Puck on a basement wall on its hidden disc, air flowing behind it">
     <rect x="20" y="10" width="26" height="180" fill="currentColor" opacity=".15"/>
-    <rect x="46" y="70" width="10" height="12" rx="2" fill="currentColor" opacity=".4"/><rect x="46" y="120" width="10" height="12" rx="2" fill="currentColor" opacity=".4"/>
+    <rect x="46" y="78" width="10" height="48" rx="2" fill="currentColor" opacity=".4"/>
     <path d="M56 56 L56 148 L104 148 L104 56 Z" fill="none" stroke="currentColor" stroke-width="2"/>
     <path d="M56 148 L56 190 Q56 196 66 196 L94 196 Q104 196 104 188 L104 148" fill="none" stroke="currentColor" stroke-width="2"/>
     <line x1="104" y1="170" x2="104" y2="186" stroke="#C2602C" stroke-width="3"/>
     <g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"><path d="M50 40 L50 60"/><path d="M50 100 L50 116"/></g>
-    <text x="130" y="90" font-size="13" fill="currentColor" font-family="Figtree,sans-serif">Wall, on feet</text>
+    <text x="130" y="90" font-size="13" fill="currentColor" font-family="Figtree,sans-serif">Wall, on the disc</text>
     <text x="130" y="110" font-size="12" fill="currentColor" opacity=".7" font-family="Figtree,sans-serif">lobe down: vents shed drips</text>
-    <text x="130" y="128" font-size="12" fill="currentColor" opacity=".7" font-family="Figtree,sans-serif">S3: 0.27 °C typ, 0.33 worst</text>
+    <text x="130" y="128" font-size="12" fill="currentColor" opacity=".7" font-family="Figtree,sans-serif">S3: 0.28 °C typ, 0.34 worst</text>
    </svg>
    <figcaption>On a wall. Mount it with the lobe pointing down so drips run off the vents, not into them.</figcaption>
   </figure>
   <figure>
-   <svg viewBox="0 0 330 200" role="img" aria-label="Puck zip-tied to a cold pipe, feet in V-notches holding it off the pipe">
+   <svg viewBox="0 0 330 200" role="img" aria-label="Puck zip-tied to a cold pipe, the disc's V-notch holding it off the pipe">
     <circle cx="80" cy="100" r="40" fill="currentColor" opacity=".15" stroke="currentColor"/>
     <text x="62" y="104" font-size="12" fill="currentColor" font-family="Figtree,sans-serif">pipe</text>
     <path d="M118 78 L130 82 L130 118 L118 122" fill="none" stroke="currentColor" stroke-width="2"/>
     <rect x="130" y="60" width="44" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
     <path d="M152 100 m-80 0 a80 62 0 1 0 0 0.1" fill="none" stroke="#C2602C" stroke-width="1.6" stroke-dasharray="5 4"/>
     <text x="196" y="90" font-size="13" fill="currentColor" font-family="Figtree,sans-serif">Pipe, zip-tied</text>
-    <text x="196" y="110" font-size="12" fill="currentColor" opacity=".7" font-family="Figtree,sans-serif">V-notch feet, air gap</text>
+    <text x="196" y="110" font-size="12" fill="currentColor" opacity=".7" font-family="Figtree,sans-serif">V-notch on the disc, air gap</text>
     <text x="196" y="128" font-size="12" fill="currentColor" opacity=".7" font-family="Figtree,sans-serif">S3: needs SHT45</text>
    </svg>
-   <figcaption>On a cold pipe. It reads the air beside the pipe, not the pipe itself. This mount is why S3 points to the SHT45.</figcaption>
+   <figcaption>On a cold pipe. It reads the air beside the pipe, not the pipe itself. With the SHT41 this mount sits exactly on the 0.5 °C limit, so S3 points to the SHT45.</figcaption>
   </figure>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Why the gap has to open to the room</h2>
+  <p>You asked whether the air gap could live inside the body, so the back can stay clean. A sealed gap doesn't work: still air, radiation across the gap and the rim that joins the two walls carry about 25 mW/K, roughly a quarter of what a flat back does. That still pulls the reading 0.5 °C toward a cold wall. What works is a gap that room air can reach. The floating disc gives that, and it stays hidden behind the body.</p>
+  <table class="stack">
+   <thead><tr><th>Back</th><th>Wall pull (S4)</th><th>Wall error, SHT45 worst (S3)</th><th>Cold pipe, SHT45 worst</th><th>Looks</th></tr></thead>
+   <tbody>
+    <tr><td>Three feet</td><td>0.4 %</td><td>0.33 °C</td><td>0.37 °C</td><td>Feet visible</td></tr>
+    <tr><td>Two feet</td><td>0.3 %</td><td>0.33 °C</td><td>about 0.37 °C</td><td>Fewer, still visible</td></tr>
+    <tr><td><b>Floating wall disc</b></td><td><b>1.0 %</b></td><td><b>0.34 °C</b></td><td><b>0.35 °C</b></td><td><b>Clean; body floats</b></td></tr>
+    <tr><td>Flat back, sealed air gap inside</td><td>4.7 %</td><td>0.52 °C, fails</td><td>1.27 °C, fails</td><td>Clean</td></tr>
+    <tr><td>Flat back, adhesive</td><td>8.1 %</td><td>0.77 °C, fails</td><td>1.39 °C, fails</td><td>Clean</td></tr>
+   </tbody>
+  </table>
+  <p class="note" style="margin-top:10px">Wall 0–4 °C colder than the air, pipe 0–12 °C colder. 95th-percentile error against the 0.5 °C limit. Conductances are estimates, so EVT measures the disc mount against the reference sensor.</p>
  </div>
 </section>
 
@@ -269,9 +282,9 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
     <thead><tr><th>Part</th><th>Prototype</th><th>Production intent</th></tr></thead>
     <tbody>
      <tr><td>Body and lobe</td><td><span class="sw" style="background:#F2EEE6"></span>Mist PETG, matte</td><td>Mist PC/ABS, light matte, molded-in colour</td></tr>
-     <tr><td>Battery cap</td><td><span class="sw" style="background:#F2EEE6"></span>Mist PETG</td><td>same, coin slot</td></tr>
+     <tr><td>Wall disc</td><td><span class="sw" style="background:#F2EEE6"></span>Mist PETG</td><td>Mist PC/ABS, bayonet tabs</td></tr><tr><td>Battery door</td><td><span class="sw" style="background:#F2EEE6"></span>Mist PETG, O-ring</td><td>same, coin slot</td></tr>
      <tr><td>Status light pipe</td><td><span class="sw" style="background:#C2602C"></span>Ember, the one accent</td><td>Ember-tinted PC</td></tr>
-     <tr><td>Feet pads</td><td>3M VHB-class adhesive discs</td><td>same</td></tr>
+     <tr><td>Adhesive</td><td>One VHB-class disc on the wall disc</td><td>same</td></tr>
      <tr><td>Vent membranes</td><td>Adhesive ePTFE vent discs</td><td>same</td></tr>
      <tr><td>Logo and trace</td><td>Debossed 0.3 mm</td><td>Debossed, molded in</td></tr>
     </tbody>
@@ -286,7 +299,7 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
      <tr><td>Insert cell</td><td>Ember light breathes twice: it's alive</td></tr>
      <tr><td>First 5 min</td><td>Short blink on each transmission (every 3 s)</td></tr>
      <tr><td>After 5 min</td><td>Dark. Nothing visible in normal use</td></tr>
-     <tr><td>Reset</td><td>Under the battery cap; press to restart the 5 min window</td></tr>
+     <tr><td>Change battery</td><td>Twist the body off the wall disc, open the door with a coin. The disc stays on the wall</td></tr><tr><td>Reset</td><td>Under the battery door; press to restart the 5 min window</td></tr>
      <tr><td>Low battery</td><td>Reported in the app, not with the light</td></tr>
      <tr><td>App</td><td>Optional. Home Assistant sees it with no setup</td></tr>
     </tbody>
@@ -302,7 +315,8 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
    <li><b>The silhouette:</b> a round body with a lobe, or a stadium shape (pill) with the sensor at one end? The pill is easier to print and pack, but the lobe makes the sensor visible as a feature.</li>
    <li><b>Colourway</b> for the prototype print: Mist, Forest or Night.</li>
    <li><b>Status light:</b> one Ember light pipe on the front, as the house style asks, rather than bare LEDs that only show inside. This changes H-4 from internal LEDs to one visible light.</li>
-   <li><b>Size:</b> about 58 × 44 × 17 mm with feet. Smaller needs a smaller board than the 30 mm assumed.</li>
+   <li><b>Back:</b> the floating wall disc (recommended), or two feet if the disc proves hard to print. Two feet read the same as three (S3), so the choice is about looks and printing.</li>
+   <li><b>Size:</b> about 58 × 44 × 17 mm with the disc. Smaller needs a smaller board than the 30 mm assumed.</li>
   </ol>
   <p class="note">Concept sketch, not CAD. The proportions follow the parts (30 mm board, CR2032, module 15.5 × 10.5 mm). The 3D form comes from Fusion once the concept is chosen, at the house camera angles.</p>
  </div>

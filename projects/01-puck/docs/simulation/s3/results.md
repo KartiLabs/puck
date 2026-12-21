@@ -58,3 +58,23 @@ off the plot) and ±0.2 °C for the SHT45 (*unverified*).
 | Before S3 | 50 % | Sensor ±0.2 °C typical, everything else unknown |
 | **After S3** | **65 %** | Passes with margin on the supported mounts with the SHT45. The mounting and lag terms rest on S4's estimated conductances |
 | After EVT | n/a | 24 h beside the reference: hanging, on wall feet and on a pipe. Compare each with this table |
+
+## Addendum, 2026-12-21: mounting options for a cleaner back
+
+Ty asked for two feet instead of three, or an air gap built into the body. Rerun with three more mounts:
+
+| Mount | SHT41 typ / worst | SHT45 typ / worst |
+|---|---|---|
+| Wall, two feet | 0.32 / 0.48 | 0.27 / 0.33 |
+| **Wall, floating wall disc** | 0.33 / 0.49 | **0.28 / 0.34** |
+| Wall, flat back with a sealed air gap inside | **0.51 / 0.64** | 0.48 / **0.52** |
+| **Cold pipe, floating wall disc** | 0.34 / 0.50 | **0.30 / 0.35** |
+| Cold pipe, flat back with a sealed air gap | **1.26 / 1.31** | **1.25 / 1.27** |
+
+- **Two feet read the same as three.** The choice between them is only about looks.
+- **A sealed air gap inside a flat back fails.** Still air, radiation across the gap and the rim joining the
+  walls conduct about 25 mW/K.
+- **The floating wall disc passes** with the SHT45: a ring stuck to the wall that holds the body by three
+  tabs, inset 6 mm so it is hidden from the front, with room air around it.
+- If the disc pressed on the battery door, the wall pull would rise from 1.0 % to 2.3 %. The disc must touch
+  only the shell.
