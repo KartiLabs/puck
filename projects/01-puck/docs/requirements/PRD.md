@@ -39,7 +39,7 @@ Limits marked † were proposed by the agent, not stated by Ty. Confirm or chang
 |---|---|---|---|
 | H-1 | Module | Regulatory-certified BLE module, integrated antenna | review |
 | H-2 | Hand assembly | Hot air and iron only; passives 0603 | B: build log |
-| H-3 | Debug | SWD reachable with the ST-Link (or the probe chosen at gate 01); UART pads for the FTDI | B |
+| H-3 | Debug | SWD reachable from the nRF52840 DK's debug-out (J-Link); 10-pin 1.27 mm Cortex header or pads; UART pads for the FTDI | B |
 | H-4 | Controls | Internal reset button; LEDs blink on transmit for 5 min after reset, then off (configurable) | B |
 | H-5 | Board | 2-layer, about 30 mm†; sensor on an isolated tongue or slot | review |
 | E-1 | Mounting | Adhesive flat back and zip-tie slots | B |

@@ -16,9 +16,10 @@
 - [ ] Hand-assembly check: every part placeable with hot air or an iron, passives 0603
 - [ ] BOM line count and part availability. Cost is private (Karti Ops); none here
 - [ ] Enclosure concept: `docs/architecture/enclosure-concept.md` (stick-on back, zip-tie slots, membrane vent, battery door)
-- [ ] Radio range check: the module's dev kit advertising from the basement, RSSI logged on a phone
+- [ ] Radio range check: the nRF52840 DK advertising from the basement, RSSI logged on a phone (Ty orders the DK)
 
 ## Changes
 - 2026-12-04: gate 00 passed. Concept started: module and sensor research.
 - 2026-12-04: PRD drafted. Sensor: SHT41-AD1F (alt HDC3022). Module: MDBT50Q-1MV2 (alt BL54L15). The ST-Link cannot
   recover a protected nRF52, so the probe is a decision for Ty.
+- 2026-12-21: Ty chose the nRF52840 DK as the debug probe. It also does the range check and the firmware bring-up.

@@ -66,7 +66,7 @@ Sources:
 ## BLE module
 
 **Choice: Raytac MDBT50Q-1MV2 (nRF52840).** Alternate: **Ezurio BL54L15, MPN 453-00001 (nRF54L15).**
-**ST option, if the ST-Link has to stay the only probe:** STM32WBA5MMG. Ty decides.
+The ST option (STM32WBA5MMG) is no longer needed: Ty chose the nRF52840 DK as the probe.
 
 | | MDBT50Q-1MV2 (choice) | BL54L15 (alternate) | STM32WBA5MMG (ST option) | Why it matters |
 |---|---|---|---|---|
@@ -95,7 +95,9 @@ ST-Link but brings a weaker Zephyr BLE path and unverified current numbers.
   'nrf52_recover' command will not work."
 - Recent ST-Link firmware reportedly refuses non-ST targets altogether (pyOCD probe docs; OpenOCD
   ticket 275, ST-Link V3).
-- **Options, Ty's call:**
+- **Decided (Ty, 2026-12-21): nRF52840 DK.** Its J-Link programs Puck through the DK's debug-out
+  header, and the DK is also the range-check and firmware board. Buying it is Ty's step.
+- Options that were considered:
   - **A Nordic nRF52840 DK.** It carries a J-Link that can also program external boards (its debug-out
     header). It doubles as the gate 01 radio-range check (advertise from the basement before layout) and as
     the firmware dev board. This is the agent's recommendation: one purchase covers three gate items.
