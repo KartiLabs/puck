@@ -15,7 +15,8 @@
 - [ ] Schematic graded: agent scorecard (FN, RD, with confidence) in `records/`, then Ty's blind grade
 - [ ] Hand-assembly check: every part placeable with hot air or an iron, passives 0603
 - [ ] BOM line count and part availability. Cost is private (Karti Ops); none here
-- [ ] Enclosure concept: `docs/architecture/enclosure-concept.md` (stick-on back, zip-tie slots, membrane vent, battery door)
+- [ ] Industrial design concept: `docs/architecture/id-concept.html` (drafted 2026-12-21). **Ty signs off the appearance**: silhouette, colourway, mounting, status light
+- [ ] Enclosure concept: `docs/architecture/enclosure-concept.md` (standoff feet, zip-tie slots, sensor lobe with two membrane vents, sealed body, twist-lock battery cap)
 - [ ] Radio range check: the nRF52840 DK advertising from the basement, RSSI logged on a phone (Ty orders the DK)
 
 ## Changes
@@ -26,3 +27,4 @@
 - 2026-12-21: S1 run. P-2 passes only if the heater is capped at once per 4 h (new P-6). Outdoor needs lithium AA.
 - 2026-12-21: S2 run (ngspice). Heater plus radio together fail at 0 °C, so P-7 and P-8 were added. Bulk 47 µF, no Schottky.
 - 2026-12-21: S3 and S4 run. The sensor gets its own vented pocket and a thin neck. Mounting is on standoff feet only. SHT45 preferred for pipe mounts.
+- 2026-12-21: ID concept sheet drafted: round body with a vented sensor lobe, standoff feet, sealed body, Ember light pipe. Appearance sign-off added to the Concept, EVT and DVT gates (scott#5, karti.co#13).
