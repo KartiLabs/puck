@@ -22,8 +22,16 @@
 - [x] Industrial design concept: `docs/architecture/id-concept.html` (drafted 2026-12-21; second version 2026-12-22: three shapes at real size, drop recommended). **Ty signed off the appearance** (2026-12-22): drop, 53 × 40 × 12 mm, Mist, floating wall disc, hidden glow
 - [ ] Enclosure concept: `docs/architecture/enclosure-concept.md` (drafted 2026-12-22 with a Fusion model, exports and fit check; Ty accepted the back cap 2026-12-22, and the board floorplan fits it. Tick when Ty has looked at both)
 - [ ] Radio range check: the nRF52840 DK advertising from the basement at +4 dBm (the new module's maximum), RSSI logged on a phone (Ty orders the DK). Estimate: likely through a wood floor, doubtful through concrete ([paper checks](../architecture/paper-checks.md))
+- [ ] Release package, asked for by Ty (2026-12-22): [what to order, print and build](../architecture/release-rev-a.md)
+  - [x] Board fab files: Gerbers, drills, netlist (2026-12-22: ERC 0, DRC 0, 0 unrouted; file checks pass)
+  - [x] Board assembly files: drawing, board BOM, positions, STEP
+  - [x] Mechanical files: STEP and STL per printed part, assembly STEP, cutting templates
+  - [x] Full hardware BOM: 19 board lines and 22 others, with quantities for 5 ([list](../../bom/README.md))
+  - [ ] One printed set checked by hand with `board_dummy`
+  - [ ] Ty confirms the membrane and its tape; stock checked on the lines marked so in the BOM
 
 ## Changes
+- 2026-12-22: Release package made at Ty's request. Insert holes in the case 3.6 → 3.7 mm, to suit real M2.5 inserts. Foam gasket drawn. Board title block no longer says "not routed"; ENIG finish set. Copper, parts and nets unchanged.
 - 2026-12-22: **Module changed to the MDBT42Q-512KV2 (nRF52832)** at Ty's request, so it can be soldered with an iron ([why](../architecture/parts.md)). Board redone: DRC 0 errors and 0 warnings (was 2), ERC 0, 0 unrouted. S1, S2, S7 and the enclosure fit rerun: P-2 worst case 1.15 → 1.07 y, new rule P-9 (transmit power), 0.36 mm over the module. R-6 flash limit eased from 1 MB to 512 KB. `lint_schematic` 0.
 - 2026-12-22: Part checks before ordering. L2 was a discontinued part: replaced. The debug header can be 5.13 mm tall in a 4.84 mm space: 0.6 mm pocket added to the cap. DC-bias curves of C1 and C2 read: pass (S2). C2, C4, C5, C6 and C7 were being retired by Murata: replaced, same values and sizes.
 - 2026-12-22: Board routed at Ty's request, ahead of this gate ([layout](../architecture/stack-up.md)). 60 unrouted → 0, DRC 0 errors, ERC 0. LED and UART TX pins moved. Not ordered; the gate stays open.

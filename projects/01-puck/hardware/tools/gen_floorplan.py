@@ -98,8 +98,8 @@ board = pcbnew.CreateEmptyBoard()
 board.SetCopperLayerCount(2)
 board.GetDesignSettings().SetBoardThickness(mm(1.6))
 tb = board.GetTitleBlock()
-tb.SetTitle("Puck floorplan")
-tb.SetRevision("A (floorplan, not routed)")
+tb.SetTitle("Puck")
+tb.SetRevision("A")
 tb.SetCompany("Karti Labs")
 
 
@@ -310,4 +310,20 @@ for x in (-7.0, 13.0):                                       # path of the cell 
     line((x, -3), (x, -17), pcbnew.Cmts_User, 0.1)
 
 pcbnew.SaveBoard(str(OUT), board)
+# KiCad's Python cannot set the stackup, so it goes in as text: gold (ENIG) finish, because the cell presses on a bare pad
+STACKUP = """		(stackup
+			(layer "F.SilkS" (type "Top Silk Screen") (color "White"))
+			(layer "F.Paste" (type "Top Solder Paste"))
+			(layer "F.Mask" (type "Top Solder Mask") (color "Green") (thickness 0.01))
+			(layer "F.Cu" (type "copper") (thickness 0.035))
+			(layer "dielectric 1" (type "core") (thickness 1.51) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+			(layer "B.Cu" (type "copper") (thickness 0.035))
+			(layer "B.Mask" (type "Bottom Solder Mask") (color "Green") (thickness 0.01))
+			(layer "B.Paste" (type "Bottom Solder Paste"))
+			(layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))
+			(copper_finish "ENIG")
+			(dielectric_constraints no)
+		)
+"""
+OUT.write_text(OUT.read_text().replace("\t(setup\n", "\t(setup\n" + STACKUP, 1))
 print(f"{OUT.name}: {len(PLACE)} parts, {len(HOLES)} mouse bites, {len(items)} nets")

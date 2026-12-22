@@ -161,6 +161,6 @@ Sources:
 - Reasons and open checks: [paper-checks.md](paper-checks.md).
 - **Mechanical (S6):**
   - Ø32 mm VHB-class adhesive pad
-  - 1.5 mm closed-cell silicone foam gasket for the battery door (prototype)
+  - 1.6 mm closed-cell silicone foam gasket for the battery door (prototype)
   - 1.0 mm O-ring (production)
-  - one M3 or #4 countersunk screw (optional, for masonry)
+  - one M3 or #4 pan-head screw (optional, for masonry; the hole has no countersink)

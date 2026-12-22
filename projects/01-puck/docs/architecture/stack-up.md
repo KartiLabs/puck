@@ -93,6 +93,8 @@ The sensor and module are missing from the board model, so the fit check uses si
 4. Stitch the front ground to the back along the board edge, and with at least two vias beside each module ground pad. No exceptions now.
 
 ## Before ordering
+Order files and settings: [release-rev-a.md](release-rev-a.md).
+
 1. ~~Header drawing.~~ Done: the footprint suits it. It can be 5.13 mm tall, so the cap got a pocket.
 2. ~~DC-bias curves of C1 and C2.~~ Done: about 37 µF left at 3 V and 0 °C, 31 µF at the low end of tolerance; 29 needed ([S2](../simulation/s2/results.md)).
 3. Buy the module early (MDBT42Q-512KV2): most listings found were out of stock. L2, L3 and C8 are checked; L2 was discontinued and is replaced.

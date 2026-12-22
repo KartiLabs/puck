@@ -65,7 +65,7 @@ and extra sleep current, then inspect the joints for corrosion.
 | Joint | How |
 |---|---|
 | Body to disc | 3-lug bayonet, 0.45 mm clearance a side (S6), about a 45° turn, detent arm 1.0 mm thick |
-| Cap to shell | Hook at the antenna end, two M2.5 × 8 countersunk screws into heat-set inserts. No metal near the antenna |
+| Cap to shell | Hook at the antenna end, two M2.5 × 8 countersunk screws into heat-set inserts (4.0 mm wide type, 3.7 mm hole). No metal near the antenna |
 | Weather seal | 1.5 mm closed-cell foam, squeezed to 1.0 mm (33 %, S6 asks for 20 to 50 %) |
 | Sensor pocket | Partition with foam above and below the neck. Nothing hard touches the neck or tongue (S7b) |
 | Board | Four pairs of posts, 0.2 mm loose, 0.4 mm side play |
@@ -107,7 +107,7 @@ tabs 3.7 mm.** That still meets Raytac's keep-out, but metal this close can cost
 - **Range** with the cell at 5.4 mm: unknown until measured on a real board. The DK check covers the basement, not this antenna.
 - **Header clearance 0.37 mm** is about one print tolerance. Leave J1 off sealed units, or use pads.
 - Seal around the two screws: they sit on the partition, so they need foam or a washer.
-- Membrane: film not chosen. The narrowest glue margin is 1.1 mm; check it against the supplier's minimum.
+- Membrane: Pall Emflon PTF045LH0P with 3M 468MP tape proposed, not tested. The narrowest glue margin is 1.1 mm; check it against the supplier's minimum.
 - Tip down is a rule the wall disc doesn't enforce: it locks in three positions, 120° apart.
 - Detent ramps (S6: 30° and 45°) are not modelled; the bump is round for now.
 - Wall tabs went from 1.5 to 1.2 mm to fit the clearance. Scaling S6's stress gives about 14 MPa against 40.
@@ -119,4 +119,5 @@ clip is a library model, and the foam and the hook are the least certain parts.
 
 ## Rebuild
 Run `build_enclosure.py`, `check_enclosure.py`, then `render_export.py` in `mechanical/tools/` through the KartiFusion
-bridge (about 8 s). Exports are in `mechanical/export/`: assembly STEP, Fusion archive, and a 3MF per printed part.
+bridge (about 8 s). Exports are in `mechanical/export/`: assembly STEP, Fusion archive, and a STEP and 3MF per printed part.
+Then run `print_files.py` with ordinary Python for the print-ready STLs and cutting templates. How to print and order: [release-rev-a.md](release-rev-a.md).

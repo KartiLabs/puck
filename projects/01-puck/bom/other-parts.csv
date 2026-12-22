@@ -1,0 +1,23 @@
+Group,Ref,Description,Qty per Puck,Buy for 5,Maker,Part number,Status,Notes
+Boards,PCB,"Puck rev A bare board, 2 layers, 1.6 mm, ENIG",1,5,your board maker,hardware/fab/puck-rev-a-gerbers.zip,Hold: range test,Order settings are in the package guide
+Printed parts,front_shell,"Front shell, PETG, warm white",1,5,print,mechanical/export/stl/front_shell.stl,Print one set first,Outside face down
+Printed parts,back_cap,"Back cap, PETG, warm white",1,5,print,mechanical/export/stl/back_cap.stl,Print one set first,Needs supports under the outside face
+Printed parts,wall_disc,"Wall disc, PETG, warm white",1,5,print,mechanical/export/stl/wall_disc.stl,Print one set first,Flat side down
+Printed parts,board_dummy,Plastic stand-in for the board,0,1,print,mechanical/export/stl/board_dummy.stl,Print with the first set,For the fit check before ordering boards
+Case hardware,Insert,"Heat-set insert, brass, M2.5 x 0.45, 4.0 mm across the knurl, 4 mm long",2,15,any,M2.5 x 4 x 4.0 mm,Ready to buy,"The case hole is 3.7 mm. Do not buy the 4.6 mm wide type (SPIROL and PEM M2.5, for example): it needs a 4.0 mm hole and could split the boss"
+Case hardware,Screw,"Flat-head machine screw, M2.5 x 8, stainless A2, Phillips no. 1",2,15,any,ISO 7046-1 M2.5 x 8 A2,Ready to buy,90 degree head
+Case hardware,Foam,"Silicone foam sheet, closed cell, 1.6 mm, adhesive on one side, about 200 x 150 mm",1 set,1,Rogers,BISCO HT-800 0.062 in with adhesive,Confirm with seller,Maker allows 1.09 to 2.11 mm. Use pieces that measure 1.25 to 2.0 mm. Cut with cutting-templates.pdf
+Case hardware,Membrane,"PTFE vent membrane on polyester, 0.45 um, 0.20 to 0.27 mm, 8 x 10 in sheet",1,1,Cytiva (Pall),PTF045LH0P-SAMP,Proposed: Ty to confirm,One sheet makes far more than 5. Has no adhesive of its own
+Case hardware,Membrane tape,"Adhesive transfer tape, 0.13 mm",1,1 roll,3M,468MP,Proposed: Ty to confirm,"Ring 1.1 mm wide round the membrane. Grip on the membrane and on PETG is untested"
+Mounting,Wall pad,"Double-sided foam tape, 1.1 mm, cut to a 32 mm disc",1,1 roll,3M,VHB 5952,Ready to buy,"At least 32 mm wide, or use two strips"
+Mounting,Wall screw,"Pan-head screw, M3 or #4, head no taller than 2.5 mm, plus a wall plug",0 or 1,as needed,any,-,Optional,Only for masonry or poor paint. The hole is 3.4 mm with no countersink
+Mounting,Zip tie,"Zip tie, up to 4.8 mm wide",0 or 1,as needed,any,-,Optional,For pipes. Slots are 5.5 x 2.0 mm
+Battery,Cell,"CR2032 lithium coin cell, 3 V",1,7,Energizer or Panasonic,CR2032,Ready to buy,The battery-life estimate used these makers' data. Not a rechargeable LIR2032
+Bench,Debug board,Nordic nRF52840 DK,-,1,Nordic,nRF52840-DK,Ordered by Ty,Programs Puck and runs the range test
+Bench,Debug cable,"Ribbon cable, 2 x 5 sockets, 1.27 mm pitch, 150 mm",-,1,Samtec,FFSD-05-D-06.00-01-N,Check: not confirmed ordered,"If pin 7 is plugged, cut J1 pin 7"
+Bench,Serial resistor,"1 kOhm, through-hole, 1/4 W",-,1,any,-,Check your bench,In series with the FTDI's TXD lead
+Bench,FTDI adapter,3.3 V logic,-,1,-,-,Ty has one,Never 5 V
+Bench,Flux and solder,"No-clean flux, solder paste and thin solder wire",-,1 each,any,-,Check your bench,No board wash: it harms the sensor
+Bench,Flush cutters and fine file,For the breakaway frame,-,1 each,any,-,Check your bench,Cut the tip first
+Bench,Insert tip,"Soldering-iron tip for M2.5 inserts",-,1,any,-,Optional,A clean conical tip also works
+Bench,Paste stencil,"Laser-cut stencil, front only",-,1,your board maker,hardware/fab/gerbers/puck-F_Paste.gtp,Optional,Helps most with the sensor. Dabbing paste by hand also works

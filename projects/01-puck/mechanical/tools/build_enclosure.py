@@ -179,7 +179,7 @@ for p in SUPPORT:
 ext(fs, circle(*LED, 4.5), "pcb_back + pcb_t + 1 mm", "body_t - wall - pcb_back - pcb_t - 1 mm", JOIN, front)   # light well
 ext(fs, circle(*LED, 3.5), "pcb_back + pcb_t + 1 mm", "body_t - light_skin - pcb_back - pcb_t - 1 mm", CUT, front)
 for b in BOSS:
-    ext(fs, circle(*b, 1.8), "3 mm", "6 mm", CUT, front)
+    ext(fs, circle(*b, 1.85), "3 mm", "6 mm", CUT, front)          # 3.7 mm hole for an M2.5 insert, 4.0 mm across, up to 5.5 long
 ext(fs, poly(pocket(19.0, 1.3)), "body_t - wall - 0.6 mm", "0.6 mm", JOIN, front)              # flat pad: glue face for the membrane
 for w, a, c in VENTS:                                                                  # ridge vents
     for y in (1, -1):
@@ -229,6 +229,26 @@ ext(bc, box(J1[0], J1[1], 7.6, 3.6), "wall - 0.6 mm", "0.6 mm", CUT, cap)       
 for a in (0, 120, 240):                                                                   # bayonet lugs
     ext(bc, sector(10.5, 12.55, a - 18, a + 18), "-3.05 mm", "3.15 mm", JOIN, cap)
     ext(bc, sector(12.5, 14.15, a - 18, a + 18), "-3.05 mm", "1.1 mm", JOIN, cap)
+
+# ---------------------------------------------------------------- foam, drawn squeezed to foam_gap. Cut from 1.6 mm sheet.
+def without_bosses(comp, body, z, h):
+    for b in BOSS:
+        ext(comp, circle(*b, 3.3), z, h, CUT, body)
+
+
+fo = component("foam_ring")                          # on the cap's rim, with a stub each side along the partition
+ring = ext(fo, drop(1.0), "split_z - foam_gap", "foam_gap", NEW)
+ext(fo, drop(2.5), "split_z - foam_gap", "foam_gap", CUT, ring)
+for y in (1, -1):
+    ext(fo, box(18.7, y * 10.6, 1.4, 1.6), "split_z - foam_gap", "foam_gap", JOIN, ring)
+without_bosses(fo, ring, "split_z - foam_gap", "foam_gap")
+ext(fo, box(-16.9, 0, 1.6, 5.6), "split_z - foam_gap", "foam_gap", CUT, ring)               # clear of the cap's hook
+fl = component("foam_neck_lower")                    # cap side of the neck, between the bosses
+lower = ext(fl, box(18.7, 0, 1.4, 8.0), "pcb_back - foam_gap + 0.16 mm", "foam_gap - 0.16 mm", NEW)
+ext(fl, box(18.7, 0, 1.4, 4.0), "pcb_back - foam_gap", "0.16 mm", JOIN, lower)
+without_bosses(fl, lower, "pcb_back - foam_gap", "foam_gap")
+fu = component("foam_neck_upper")                    # shell side of the neck
+ext(fu, box(18.7, 0, 1.4, 4.0), "pcb_back + pcb_t", "foam_gap", NEW)
 
 # ---------------------------------------------------------------- wall disc
 wd = component("wall_disc")
