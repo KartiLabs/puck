@@ -34,6 +34,7 @@
 - 2026-12-21: Ty chose the floating wall disc over feet ("Floating disc"). Still open in the ID concept: silhouette, colourway, status light, size.
 - 2026-12-21: S6 run. All five simulations done. Printed O-ring grooves can't hold squeeze, so the prototype uses a foam gasket. Bayonet clearance widened to 0.45 mm.
 - 2026-12-21: Schematic rev A generated (`hardware/tools/gen_schematic.py`), with the block diagram. UART pads added for H-3.
+- 2026-12-22: Silkscreen revised after Ty's review: brand and board name on the front, function names on the test points and switch, 0.8 mm labels.
 - 2026-12-22: Board floorplan placed in KiCad, not routed ([decisions](../architecture/stack-up.md)). DRC clean apart from unrouted nets; the real board model fits the enclosure. LEDs and light well moved 1.5 mm, tongue 0.6 mm longer. Test points taken off the BOM in the schematic (netlist unchanged).
 - 2026-12-22: Ty accepted the two-screw back cap and asked about moisture at the vents. Added a membrane behind the front vents; the tip stays open as a drain, so Puck mounts tip down (E-2). Estimated typical settling 11.7 → 13 min.
 - 2026-12-22: Enclosure concept modelled in Fusion. The cell loads sideways, so the whole back cap comes off instead of a coin-slot door. Cell, header and reset switch moved.

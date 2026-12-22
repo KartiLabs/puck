@@ -57,13 +57,16 @@ PLACE = {
     # back
     "BT1": (3.0, -3.0, 0, "B", (3.0, -14.2)),              # open side towards -y
     "J1": (0.0, 11.5, 0, "B", (5.4, 13.2)),
-    "SW1": (-8.4, 7.6, 0, "B", (-8.0, 4.5)),              # side push: the plunger faces the board edge
+    "SW1": (-8.4, 7.6, 0, "B", (-7.6, 4.5)),              # side push: the plunger faces the board edge
     # back: test points clear of the cell's exit path (x > -7)
-    "TP1": (-11.0, 3.40, 0, "B", (-13.8, 3.4)), "TP2": (-11.0, 0.86, 0, "B", (-13.8, 0.86)),
+    "TP1": (-11.0, 3.40, 0, "B", (-14.1, 3.4)), "TP2": (-11.0, 0.86, 0, "B", (-13.8, 0.86)),
     "TP3": (-11.0, -1.68, 0, "B", (-13.8, -1.68)), "TP4": (-11.0, -4.22, 0, "B", (-13.8, -4.22)),
     "TP5": (-11.0, -6.76, 0, "B", (-13.8, -6.76)), "TP6": (-11.0, -9.30, 0, "B", (-8.7, -11.0)),
     "TP7": (8.0, 10.2, 0, "B", (8.0, 8.4)), "TP8": (11.2, 8.2, 0, "B", (11.5, 6.4)),    # UART, beside the header
 }
+
+TEXT = 0.8                    # label height, mm (exception to the 1.0 mm house rule: see puck.kicad_dru)
+LABEL = {"SW1": "RESET"}      # what it does, printed instead of the designator; test points take theirs from the net
 
 mm = pcbnew.FromMM
 V = lambda x, y: pcbnew.VECTOR2I(mm(OX + x), mm(OY - y))
@@ -214,6 +217,44 @@ for a in (50, 130, 230, 300):                               # enclosure posts, b
     x, y = 16.2 * math.cos(math.radians(a)), 16.2 * math.sin(math.radians(a))
     keepout(f"POST {a}", [(x + 1.5 * math.cos(t * math.pi / 8), y + 1.5 * math.sin(t * math.pi / 8)) for t in range(16)])
 
+
+
+def silk(txt, x, y, h, w, back=False, left=False):
+    t = pcbnew.PCB_TEXT(board)
+    t.SetText(txt)
+    t.SetLayer(pcbnew.B_SilkS if back else pcbnew.F_SilkS)
+    t.SetMirrored(back)
+    t.SetTextSize(pcbnew.VECTOR2I(mm(h), mm(h)))
+    t.SetTextThickness(mm(w))
+    if left:
+        t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
+    t.SetPosition(V(x, y))
+    board.Add(t)
+
+
+# ---------------------------------------------------------------- brand and board name, front
+def mark(cx, cy, width):
+    """The Karti Labs mark (karti.co public/brand/karti-labs-mark.svg) in one colour."""
+    k = width / 56.4
+    at = lambda x, y: (cx + (x - 32) * k, cy - (y - 32.6) * k)
+    ridge = [(8, 43), (12, 43), (24, 31), (30, 37), (42, 25), (48, 31), (56, 31)]
+    for i, (a, c) in enumerate(zip(ridge, ridge[1:])):
+        a = (a[0] + 4.2, a[1]) if i == 0 else a             # stop at the end rings, keep their centres open
+        c = (c[0] - 4.2, c[1]) if i == len(ridge) - 2 else c
+        if a != c:
+            if a[0] < c[0]:
+                line(at(*a), at(*c), pcbnew.F_SilkS, 4 * k)
+    for x, y, r, w, fill in ((30, 24, 6, 0, True), (8, 43, 2.95, 2.5, False), (56, 31, 2.95, 2.5, False)):
+        s = shape(pcbnew.SHAPE_T_CIRCLE, pcbnew.F_SilkS, w * k)
+        s.SetCenter(V(*at(x, y)))
+        s.SetEnd(V(*at(x + r, y)))
+        s.SetFilled(fill)
+
+
+mark(-5.6, -10.3, 7.2)
+silk("KartiLabs", -1.0, -9.4, 1.5, 0.22, left=True)
+silk("Puck rev A", -1.0, -11.7, 1.1, 0.17, left=True)
+
 # ---------------------------------------------------------------- parts
 comps, nets = netlist()
 missing = set(comps) ^ set(PLACE)
@@ -239,10 +280,16 @@ for ref, (x, y, rot, side, text) in PLACE.items():
     for pad in f.Pads():
         if (ref, pad.GetNumber()) in nets:
             pad.SetNet(items[nets[ref, pad.GetNumber()]])
-    f.Reference().SetTextSize(pcbnew.VECTOR2I(mm(1), mm(1)))
+    f.Reference().SetTextSize(pcbnew.VECTOR2I(mm(TEXT), mm(TEXT)))
     f.Reference().SetTextThickness(mm(0.15))
     f.Reference().SetPosition(V(*text))
     f.Reference().SetTextAngleDegrees(0)
+    if ref.startswith("TP"):
+        LABEL[ref] = nets[ref, "1"].lstrip("/").replace("UART_", "")
+    if ref in LABEL:                                        # the designator stays on the Fab layer for assembly
+        silk(LABEL[ref], *text, TEXT, 0.15, back=side == "B")
+        f.Reference().SetLayer(pcbnew.B_Fab if side == "B" else pcbnew.F_Fab)
+        f.Reference().SetPosition(V(x, y))
     for k, v in c["fields"].items():
         if k not in ("Reference", "Value", "Footprint", "Datasheet", "Description"):
             f.SetField(k, v)

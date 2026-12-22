@@ -137,3 +137,30 @@ the bias policy treats as a failure. Records: [projects/01-puck/records](../proj
   goes in a design note. Rule 8 in [KartiLabs/scott#7](https://github.com/KartiLabs/scott/pull/7)
   (`2ba9685`). Applied in Puck schematic rev B.
 - **Status:** open until scott#7 merges
+
+---
+
+## Puck floorplan (2026-12-22): silkscreen review
+
+Ty: "I love it"; "the layout looks great". No grades given yet, so there is no calibration point.
+
+## L-009: Label a test point or control with what it is, not its designator
+
+- **Seen in:** Puck floorplan. Ty: test points and the switch "should have labels as to what they are rather
+  than TPX designators".
+- **What happened:** The silkscreen said TP1 to TP8 and SW1. Someone holding a probe would need the schematic
+  open to find ground.
+- **The fix in scott:** `karti-pcb-dfm` rule: test points, switches and jumpers print their net or function.
+  The designator goes on the Fab layer. Check that the label nearest each test point is its own net
+  (`check_floorplan.py` does this for Puck).
+- **Status:** open, not yet in scott
+
+## L-010: Every board carries its name, revision and brand, and labels are sized to the board
+
+- **Seen in:** Puck floorplan. Ty asked for a board label and a KartiLabs brand label on the same side, and
+  smaller designators, to make it "less overwhelming".
+- **What happened:** `karti-pcb-dfm` already asks for a board name and revision, and the agent missed it. It
+  doesn't mention the brand. The agent used the house 1.0 mm text on a 34 mm board, where it dominated.
+- **The fix in scott:** make board name, revision and brand a checked item, not a line in a list. Allow 0.8 mm
+  text with a 0.15 mm stroke on small boards, confirmed with the fab.
+- **Status:** open, not yet in scott

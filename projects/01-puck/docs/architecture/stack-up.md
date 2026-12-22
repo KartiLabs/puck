@@ -30,6 +30,13 @@ the case. KiCad has no 3D model for the sensor (U2), so only its pads show.
 - **Test points** are all on the back, away from the cell's exit path. The cell's underside is bare metal at battery −, so
   a bare +BATT or VDD pad there could short as the cell slides past.
 
+## Silkscreen (Ty, 2026-12-22)
+- **Brand and board name** on the front: the KartiLabs mark, "KartiLabs" and "Puck rev A".
+- **Test points and the switch say what they do:** +BATT, VDD, GND, SCL, SDA, TX, RX and RESET. TX is Puck's output.
+  Their designators stay on the Fab layer, for the assembly drawing.
+- **Labels are 0.8 mm tall, not the house 1.0 mm.** The stroke stays at 0.15 mm. JLCPCB calls 0.8 mm its high-precision
+  minimum, so confirm it when ordering. The exception is in `puck.kicad_dru`.
+
 ## The breakaway frame
 Two 2.5 mm rails and a tip bar, joined to the board by 0.5 mm holes: four at each rail, three at the tongue's tip.
 Solder everything first, then cut with flush cutters at the holes, **tip first**, so the neck never carries the frame.
@@ -49,7 +56,7 @@ The neck's fillets are 1.5 mm at the board and 1.0 mm at the tongue. S7b asked f
 |---|---|
 | DRC, house rules, all severities | 0 errors apart from the 60 unrouted connections. 2 warnings: the module's outline ink runs off the edge, by design |
 | Schematic against board | 0 differences |
-| `check_floorplan.py` (what DRC can't see) | 8 of 8 pass |
+| `check_floorplan.py` (what DRC can't see) | 9 of 9 pass |
 | Real board model in the Fusion enclosure (`check_board.py`) | 0 collisions, cell slides out clear. Proven to fail when the board is shifted 0.6 mm either way |
 
 The sensor is missing from the board model, so the fit check uses a simple block for it.

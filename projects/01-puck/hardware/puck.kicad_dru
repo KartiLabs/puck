@@ -30,7 +30,9 @@
 (rule "Karti copper to edge"
   (constraint edge_clearance (min 0.5mm)))
 
+# Puck exception (Ty, 2026-12-22): 0.8 mm labels, because 1.0 mm crowds a 34 mm board. The stroke stays at the
+# standard 0.15 mm. JLCPCB lists 0.8 mm as its high-precision minimum and 1.0 mm as standard, so ask at the order.
 (rule "Karti silkscreen text"
   (layer "?.Silkscreen")
-  (constraint text_height (min 1.0mm))
+  (constraint text_height (min 0.8mm))
   (constraint text_thickness (min 0.15mm)))

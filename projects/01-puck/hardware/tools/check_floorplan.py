@@ -55,4 +55,15 @@ check("bare pads in the cell's exit path (limit 0)", len(lane), not lane, "pads"
 well = [f.GetReference() for f in b.GetFootprints() if f.GetReference() in ("D1", "D2")
         and math.hypot(mm(f.GetPosition().x) - 107.5, mm(f.GetPosition().y) - 100) + 0.8 > 3.5]
 check("LEDs outside the light well (limit 0)", len(well), not well, "LEDs")
+texts = [(t.GetText(), mm(t.GetPosition().x) - 100, 100 - mm(t.GetPosition().y), t.GetLayer()) for t in b.GetDrawings()
+         if t.GetClass() == "PCB_TEXT"]
+wrong = []
+for f in b.GetFootprints():
+    if f.GetReference().startswith("TP"):
+        want = f.Pads()[0].GetNetname().lstrip("/").replace("UART_", "")
+        x, y = mm(f.GetPosition().x) - 100, 100 - mm(f.GetPosition().y)
+        near = min((t for t in texts if t[3] == pcbnew.B_SilkS), key=lambda t: math.hypot(t[1] - x, t[2] - y))
+        if near[0] != want:
+            wrong.append(f.GetReference())
+check(f"test points whose nearest label is not their net {wrong} (limit 0)", len(wrong), not wrong, "labels")
 sys.exit(bool(fails))
