@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puck design concept</title>
-<meta name="claude:search" content="Industrial design concept sheet for Puck, a coin-cell BLE temperature and humidity sensor. Front, section, back and mounting drawings show how the simulation results shape the enclosure: a vented sensor lobe, a thin neck, a floating wall disc and a sealed battery cavity. Includes colour and material choices, interaction states and open decisions for review.">
+<meta name="claude:search" content="Industrial design concept sheet for Puck, a coin-cell BLE temperature and humidity sensor. A 3D viewer turns three body shapes drawn at real size (drop, round with a lobe, pill) and switches colour and status light. Below it are the part-fit drawing, section, back, mounting views, materials, interaction and the open decisions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -44,6 +44,20 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
 .note{font-size:13px;color:var(--soft)}
 @media(max-width:820px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+.view{position:relative}
+#scene{display:block;width:100%;height:clamp(340px,56vh,540px);border-radius:14px;touch-action:pan-y;cursor:grab;background:#A3A69D}
+.ctl{display:grid;gap:10px;margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>span{flex:0 0 58px;font-size:14px;color:#D8E0D9}
+.row button{min-height:44px;padding:0 16px;font:600 15px Figtree,system-ui,sans-serif;color:var(--mist);background:transparent;border:1px solid #6C8A77;border-radius:10px;cursor:pointer}
+.row button[aria-pressed=true]{background:var(--mist);color:var(--night);border-color:var(--mist)}
+.row button:focus-visible,#scene:focus-visible{outline:3px solid #F2B48E;outline-offset:2px}
+#say{min-height:3.1em;margin:10px 0 0;font-size:15px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.three h3{margin-top:12px}.three p{font-size:15px;margin:0 0 .6em}
+.big{font-size:22px;font-weight:800;display:block;margin-bottom:6px}
+.pick{border:2px solid var(--ember)}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}.three figure svg{max-width:240px;margin:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -53,174 +67,114 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
  <div class="wrap">
   <div>
    <span class="tag">Puck · gate 01 concept · for review</span>
-   <h1>A round puck with a sensor lobe that breathes on its own</h1>
-   <p>The simulations decided the shape. The sensor needs its own air, away from the battery and away from the wall it is stuck to. So Puck has two parts you can see: a sealed body that holds the coin cell and the radio, and a small vented lobe that holds only the sensor.</p>
-   <p>One Ridgeline gesture links them. A debossed trace runs from the Ember status light to the lobe's vent, which shows where the measurement happens.</p>
+   <h1>A drop that points the way it should hang</h1>
+   <p>Puck's real parts now set its size: 53 × 40 mm and 12 mm thick, smaller and thinner than the first sketch. The question left is the shape.</p>
+   <p>The recommendation is the drop. Its narrow end holds the sensor in its own vented pocket, water runs off the point, and nobody needs instructions to know which way is down.</p>
+   <p>Turn the model, try the other two shapes, then settle the decisions at the end of the page.</p>
   </div>
-  <svg viewBox="0 0 560 380" role="img" aria-label="Three-quarter view of Puck: a pale round body with a lobe on the right, a debossed trace from an orange status dot to the lobe's vent, floating on one hidden wall disc">
-   <defs>
-    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF8F3"/><stop offset="1" stop-color="#E6E0D4"/></linearGradient>
-    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D2C4"/><stop offset="1" stop-color="#BFB7A8"/></linearGradient>
-   </defs>
-   <!-- shadow -->
-   <ellipse cx="270" cy="318" rx="210" ry="34" fill="#1F3529" opacity=".55"/>
-   <!-- hidden wall disc -->
-   <ellipse cx="225" cy="292" rx="70" ry="22" fill="#9E9686"/>
-   <rect x="155" y="262" width="140" height="30" fill="#9E9686"/>
-   <!-- body side wall (extrusion) -->
-   <path d="M70 190 A150 70 0 0 0 370 190 L 470 190 A 42 34 0 0 0 470 222 L 370 222 A150 70 0 0 1 70 222 Z" fill="url(#side)"/>
-   <path d="M70 190 L70 222 A150 70 0 0 0 370 222 L370 190" fill="url(#side)"/>
-   <path d="M370 190 L470 190 A 42 34 0 0 1 512 206 L512 238 A42 34 0 0 1 470 254 L360 254" fill="none"/>
-   <!-- lobe side -->
-   <path d="M360 214 L462 214 Q512 214 512 236 L512 252 Q512 272 462 272 L352 272 Z" fill="url(#side)"/>
-   <!-- main body side -->
-   <path d="M70 190 L70 224 A150 70 0 0 0 370 224 L370 190 Z" fill="url(#side)"/>
-   <!-- body top -->
-   <ellipse cx="220" cy="190" rx="150" ry="70" fill="url(#top)"/>
-   <!-- lobe top with 45-degree facet -->
-   <path d="M330 150 L420 150 L452 176 Q512 176 512 214 Q512 242 462 242 L340 242 Q368 214 360 190 Z" fill="url(#top)"/>
-   <path d="M330 150 L420 150 L452 176" fill="none" stroke="#CFC7B8" stroke-width="2"/>
-   <!-- ridge trace -->
-   <path d="M196 196 L300 196 L332 170 L430 170 L458 196" fill="none" stroke="#B9B0A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-   <!-- ember light pipe -->
-   <circle cx="196" cy="196" r="9" fill="#C2602C"/>
-   <circle cx="196" cy="196" r="4" fill="#F2B48E"/>
-   <!-- vent on lobe -->
-   <ellipse cx="470" cy="208" rx="24" ry="14" fill="#2F4A3A" opacity=".85"/>
-   <g stroke="#9DB3A5" stroke-width="1.4" opacity=".8">
-    <line x1="452" y1="204" x2="488" y2="204"/><line x1="450" y1="209" x2="490" y2="209"/><line x1="452" y1="214" x2="488" y2="214"/>
-   </g>
-   <!-- end vent slots -->
-   <g fill="#2F4A3A" opacity=".7">
-    <rect x="503" y="226" width="5" height="18" rx="2.5"/><rect x="495" y="232" width="5" height="22" rx="2.5"/>
-   </g>
-   <!-- logo -->
-   <path d="M118 202 l14 -14 l14 14" fill="none" stroke="#C9C1B2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-   <!-- labels -->
-   <g font-family="Figtree,sans-serif" font-size="14" fill="#F2EEE6">
-    <text x="150" y="58">Ember status light</text>
-    <line x1="196" y1="64" x2="196" y2="184" stroke="#F2EEE6" stroke-width="1"/>
-    <text x="540" y="110" text-anchor="end">Sensor lobe: vented pocket</text>
-    <line x1="470" y1="116" x2="470" y2="192" stroke="#F2EEE6" stroke-width="1"/>
-    <text x="24" y="356">Floating back: one hidden wall disc, 5 mm of room air behind the body</text>
-   </g>
-  </svg>
+  <div class="view">
+   <canvas id="scene" tabindex="0" role="img" aria-label="3D model of Puck on a wall. Drag or use the arrow keys to turn it."></canvas>
+   <div class="ctl">
+    <div class="row" data-k="shape"><span>Shape</span><button id="s-drop" data-v="drop">Drop</button><button id="s-lobe" data-v="lobe">Round + lobe</button><button id="s-pill" data-v="pill">Pill</button></div>
+    <div class="row" data-k="col"><span>Colour</span><button id="c-mist" data-v="mist">Mist</button><button id="c-forest" data-v="forest">Forest</button><button id="c-night" data-v="night">Night</button></div>
+    <div class="row" data-k="light"><span>Light</span><button id="l-glow" data-v="glow">Hidden glow</button><button id="l-pipe" data-v="pipe">Ember dot</button></div>
+    <div class="row" data-k="cam"><span>View</span><button id="v-angle" data-v="angle">Angle</button><button id="v-front" data-v="front">Front</button><button id="v-side" data-v="side">Side</button><button id="v-back" data-v="back">Back</button></div>
+   </div>
+   <p id="say" aria-live="polite"></p>
+  </div>
  </div>
 </header>
 
 <section>
  <div class="wrap">
-  <h2>Every visible feature comes from a requirement</h2>
-  <p>This is what the simulations mean for the shape, as the user will see it. Each card names the requirement and the result behind it.</p>
-  <div class="why">
-   <div><b>The lobe</b><span>S4: a sensor in the battery's cavity takes 32 min to settle. In its own vented pocket on a thin neck it takes 2.7 min. <em>H-5, M-5</em></span></div>
-   <div><b>Two vents, on the side and end</b><span>Air in and out. They face away from the mounting surface and drips, as TI's placement note advises. Each vent has one membrane. <em>E-2</em></span></div>
-   <div><b>A floating back, not feet</b><span>S3: a flat back on a cold wall reads 0.8 °C off, and even a sealed air layer inside a flat back is 0.5 °C off. A hidden wall disc holds the body 5 mm off the wall with room air behind it, so the wall's pull is 1 %. <em>E-1, M-1</em></span></div>
-   <div><b>Sealed body</b><span>Condensation is the use case, and there is no conformal coat. The battery and radio stay dry behind an O-ring, and only the sensor sees humid air. <em>E-4</em></span></div>
-   <div><b>Twist-on wall disc</b><span>The disc stays stuck to the wall or tied to the pipe. The body twists off it in a quarter turn, then the battery door opens with a coin. Reset sits under the door. <em>P-1, H-4, E-3</em></span></div>
-   <div><b>One Ember light pipe</b><span>Blinks on each transmission for 5 min after a reset, so you can see it working while installing it, then goes dark to save battery. <em>H-4, S1</em></span></div>
+  <h2>Three shapes, same parts, same scale</h2>
+  <p>Each outline is drawn around the same board, cell, module and sensor neck. The dashed circle is a CR2032 cell, 20 mm across, for scale.</p>
+  <div class="three">
+   <figure class="pick">
+    <svg viewBox="-23 -22 46 58" role="img" aria-label="Drop: 40 by 53 millimetres"><g fill="none" stroke="currentColor" stroke-width=".5"><path d="M-17.78 9.17A20 20 0 1 1 17.78 9.17L8 28.12A9 9 0 0 1-8 28.12Z"/><circle r="10" stroke-dasharray="1.4 1" opacity=".45"/><g stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-4.2 23.4l4.2-4.2 4.2 4.2M-3.1 25.8l3.1-3.1 3.1 3.1M-2 28.2l2-2 2 2"/></g></g></svg>
+    <h3>Drop (recommended)</h3><span class="big">53 × 40 mm</span>
+    <p>Points down, so it shows how to mount it. Drips leave from the tip. Smooth sides, one print, no inside corners. The wall disc can centre on the cell and stay hidden.</p>
+    <p>Against: a raindrop is a familiar sign for a leak detector.</p>
+   </figure>
+   <figure>
+    <svg viewBox="-23 -22 46 58" role="img" aria-label="Round with a lobe: 40 by 53 millimetres"><g fill="none" stroke="currentColor" stroke-width=".5"><path d="M-9 17.86A20 20 0 1 1 9 17.86L9 24A9 9 0 0 1-9 24Z"/><circle r="10" stroke-dasharray="1.4 1" opacity=".45"/><g stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-4.2 23.4l4.2-4.2 4.2 4.2M-3.1 25.8l3.1-3.1 3.1 3.1M-2 28.2l2-2 2 2"/></g></g></svg>
+    <h3>Round + lobe</h3><span class="big">53 × 40 mm</span>
+    <p>The first concept, at its corrected size. It shows most plainly that the sensor is a separate part.</p>
+    <p>Against: two inside corners that hold water and dust, and a disc centred on the cell would show beside the lobe. Avoiding that needs a bigger board or less antenna clearance.</p>
+   </figure>
+   <figure>
+    <svg viewBox="-23 -22 46 58" role="img" aria-label="Pill: 30 by 52 millimetres"><g fill="none" stroke="currentColor" stroke-width=".5"><path d="M-15-4A15 15 0 0 1 15-4L15 18A15 15 0 0 1-15 18Z"/><circle cy="1" r="10" stroke-dasharray="1.4 1" opacity=".45"/><g stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-4.2 22.4l4.2-4.2 4.2 4.2M-3.1 24.8l3.1-3.1 3.1 3.1M-2 27.2l2-2 2 2"/></g></g></svg>
+    <h3>Pill</h3><span class="big">52 × 30 mm</span>
+    <p>The narrowest, and the neatest on a pipe.</p>
+    <p>Against: the wall disc shrinks from 32 to about 24 mm, which leaves roughly half the adhesive, and the detents need sizing again. Both ends look alike, so it can go up the wrong way.</p>
+   </figure>
   </div>
  </div>
 </section>
 
 <section>
  <div class="wrap grid2">
+  <div>
+   <h2>The parts set the size</h2>
+   <p>The first sketch assumed a 30 mm board. A packing check with the real part outlines (S7) shows a 30 mm board can't hold the cell, the reset button and the debug header on its back. 32 mm is the smallest that can. This concept uses 34 mm, to leave room for routing.</p>
+   <p>The top 3.8 mm of the board must stay free of metal on every layer, because the module's antenna is there. The cell is the largest piece of metal in Puck, so it sits low, 8 mm clear of that strip. The wall disc is centred on the cell, not on the body, so that the battery door fits inside its ring. The drop is wide enough there to hide it.</p>
+   <p>Putting the debug header on the back, beside the cell, keeps the body at 12 mm. On the front it would need 14 mm.</p>
+   <p class="note">Packing check only: the final placement comes with the floorplan. The effect of the cell on radio range is not simulated, so it gets measured at EVT.</p>
+  </div>
   <figure>
-   <svg viewBox="0 0 330 250" role="img" aria-label="Front view: round body 44 mm across, lobe extending 14 mm to the right, ridge trace from status light to vent">
-    <g fill="none" stroke="currentColor" stroke-width="1.6">
-     <circle cx="120" cy="125" r="88"/>
-     <path d="M196 80 L250 80 L272 98 Q300 98 300 125 Q300 152 272 152 L196 170"/>
-    </g>
-    <path d="M110 125 L182 125 L202 105 L262 105 L280 120" fill="none" stroke="currentColor" stroke-width="3" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="110" cy="125" r="6" fill="#C2602C"/>
-    <ellipse cx="270" cy="125" rx="14" ry="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
-    <g stroke="currentColor" stroke-width="1" opacity=".6"><line x1="260" y1="122" x2="280" y2="122"/><line x1="258" y1="126" x2="282" y2="126"/><line x1="260" y1="130" x2="280" y2="130"/></g>
-    <g font-size="12" fill="currentColor" font-family="Figtree,sans-serif">
-     <line x1="32" y1="230" x2="208" y2="230" stroke="currentColor"/><text x="104" y="246">Ø44 mm</text>
-     <line x1="208" y1="222" x2="300" y2="222" stroke="currentColor" opacity=".6"/><text x="236" y="216">+14 mm lobe</text>
-     <text x="72" y="114">status</text>
-     <text x="246" y="72">vent</text>
-    </g>
+   <svg viewBox="-30 -23 72 59" role="img" aria-label="Part fit: round 34 mm board inside the drop outline, module at the top with its antenna strip, coin cell low, header and reset button on the back, a thin neck to the sensor at the tip">
+    <path d="M-17.78 9.17A20 20 0 1 1 17.78 9.17L8 28.12A9 9 0 0 1-8 28.12Z" fill="none" stroke="currentColor" stroke-width=".5"/>
+    <path d="M-5.25-16.17A17 17 0 1 0 5.25-16.17Z" fill="#2F4A3A" opacity=".3"/>
+    <rect x="-1" y="16.5" width="2" height="11" fill="#2F4A3A" opacity=".6"/><rect x="-2.5" y="27" width="5" height="3.6" fill="#2F4A3A" opacity=".6"/>
+    <rect x="-1" y="28" width="2" height="1.6" fill="currentColor"/>
+    <path d="M-5.25-16.17L5.25-16.17A17 17 0 0 1 11.6-12.37L-11.6-12.37A17 17 0 0 1-5.25-16.17Z" fill="#C2602C" opacity=".45"/>
+    <rect x="-5.25" y="-16.17" width="10.5" height="15.5" rx=".6" fill="none" stroke="currentColor" stroke-width=".4"/>
+    <g fill="none" stroke="currentColor" stroke-width=".35" stroke-dasharray="1.2 .8"><circle cx="0" cy="5.63" r="10"/><rect x="2.21" y="-12.05" width="8.58" height="7.36"/><rect x="-10.75" y="-12.3" width="5.5" height="7.8"/></g>
+    <circle cy="5.63" r="16" fill="none" stroke="#C2602C" stroke-width=".35"/><g font-size="2" fill="currentColor" font-family="Figtree,sans-serif"><text x="22" y="-14">Antenna strip,</text><text x="22" y="-11.4">no metal</text><text x="22" y="-5">Debug header</text><text x="22" y="-2.4">(back)</text><text x="22" y="7">CR2032 (back)</text><text x="22" y="15.5">Wall disc</text><text x="22" y="22">Thin neck, 10 mm</text><text x="22" y="29.5">Sensor</text><text x="-29" y="-14">Module</text><text x="-29" y="-6">Reset</text><text x="-29" y="-3.4">(back)</text></g>
+    <g stroke="currentColor" stroke-width=".2"><path d="M21.4-14.7L9-14.2M21.4-5.7L10.8-7M21.4 6.3L10 6M21.4 14.8L13.3 14.5M21.4 21.3L1 21.3M21.4 28.8L1 28.8M-21-14.7L-5.25-13M-23-6.7L-10.75-7.5" fill="none"/></g>
    </svg>
-   <figcaption>Front. A plain round body, 44 mm across, sized from the 30 mm board plus clearance and wall. The lobe adds 14 mm. Overall about 58 × 44 mm.</figcaption>
-  </figure>
-
-  <figure>
-   <svg viewBox="0 0 330 250" role="img" aria-label="Back view: battery door in the centre, ringed by the wall disc with three bayonet tabs and a zip-tie groove">
-    <g fill="none" stroke="currentColor" stroke-width="1.6">
-     <circle cx="120" cy="125" r="88"/>
-     <path d="M196 80 L250 80 L272 98 Q300 98 300 125 Q300 152 272 152 L196 170"/>
-     <circle cx="120" cy="125" r="34"/>
-     <line x1="104" y1="125" x2="136" y2="125" stroke-width="4" stroke-linecap="round"/>
-    </g>
-    <circle cx="120" cy="125" r="64" fill="currentColor" opacity=".10"/>
-    <circle cx="120" cy="125" r="64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/>
-    <g fill="currentColor" opacity=".45"><rect x="114" y="57" width="12" height="8"/><rect x="58" y="153" width="12" height="8" transform="rotate(-60 64 157)"/><rect x="170" y="153" width="12" height="8" transform="rotate(60 176 157)"/></g>
-    <path d="M56 125 L184 125" stroke="#C2602C" stroke-width="1.6" stroke-dasharray="5 4"/>
-    <g font-size="12" fill="currentColor" font-family="Figtree,sans-serif">
-     <text x="214" y="214">battery door</text>
-     <line x1="236" y1="204" x2="146" y2="146" stroke="currentColor" stroke-width="1"/>
-     <text x="150" y="30">wall disc, Ø32, dashed</text>
-     <line x1="150" y1="34" x2="132" y2="62" stroke="currentColor" stroke-width="1"/>
-     <text x="10" y="238">zip-tie groove and V-notch across the disc</text>
-     <line x1="60" y1="226" x2="70" y2="128" stroke="currentColor" stroke-width="1"/>
-    </g>
-   </svg>
-   <figcaption>Back. The wall disc (dashed) holds the body on three bayonet tabs and touches nothing else, so its 6 mm inset hides it from the front. Its back takes one adhesive pad or a screw for masonry, and a groove with a V-notch takes a zip-tie and sits on a pipe. Inside the ring, the battery door opens with a coin.</figcaption>
+   <figcaption>Seen through the front. Solid outlines are on the front of the board and dashed ones are on the back.</figcaption>
   </figure>
  </div>
+</section>
 
- <div class="wrap" style="margin-top:28px">
+<section>
+ <div class="wrap">
+  <h2>Every visible feature comes from a requirement</h2>
+  <p>This is what the simulations mean for the shape, as the user will see it. Each card names the requirement and the result behind it.</p>
+  <div class="why">
+   <div><b>The narrow end</b><span>S4: a sensor in the battery's cavity takes 32 min to settle. In its own vented pocket on a thin neck it takes 2.7 min. <em>H-5, M-5</em></span></div>
+   <div><b>Two vents, front and tip</b><span>Air in and out. The front vent is three ridge-shaped slots, taken from the Karti mark: the one decorative gesture, and it does a job. Neither vent faces the wall, and each has one membrane. <em>E-2</em></span></div>
+   <div><b>A floating back, not feet</b><span>S3: a flat back on a cold wall reads 0.8 °C off, and even a sealed air layer inside a flat back is 0.5 °C off. A hidden wall disc holds the body 5 mm off the wall with room air behind it, so the wall's pull is 1 %. <em>E-1, M-1</em></span></div>
+   <div><b>Sealed body</b><span>Condensation is the use case, and there is no conformal coat. The battery and radio stay dry behind a gasket, and only the sensor sees humid air. <em>E-4</em></span></div>
+   <div><b>Twist-on wall disc</b><span>The disc stays stuck to the wall or tied to the pipe. The body twists off it in a quarter turn, then the battery door opens with a coin. <em>P-1, H-4, E-3</em></span></div>
+   <div><b>A light you only see when it's on</b><span>The LED shines through a thinned patch of the wall, so there is no hole to seal. It blinks on each transmission for 5 min after a reset, then stays dark to save the battery. <em>H-4, S1</em></span></div>
+  </div>
+ </div>
+</section>
+
+<section>
+<div class="wrap">
+  <h2>How it goes together</h2>
   <figure>
-   <svg viewBox="0 0 680 240" role="img" aria-label="Section through Puck: sealed main cavity with CR2032, board and module; a partition with a gasket where the thin neck passes; the sensor on its tongue in a vented pocket; a wall disc holding the body 5 mm off the wall">
-    <!-- wall -->
-    <rect x="0" y="196" width="640" height="16" fill="currentColor" opacity=".12"/>
-    <text x="8" y="228" font-size="12" fill="currentColor" font-family="Figtree,sans-serif">mounting surface (cold wall)</text>
-    <!-- feet -->
-    <g fill="currentColor" opacity=".35"><rect x="132" y="190" width="176" height="6"/><rect x="132" y="172" width="10" height="18"/><rect x="298" y="172" width="10" height="18"/></g>
-    <!-- shell -->
-    <path d="M40 172 L40 84 Q40 60 64 60 L420 60 L452 84 L560 84 Q596 84 596 120 L596 150 Q596 172 572 172 Z" fill="none" stroke="currentColor" stroke-width="2"/>
-    <!-- partition -->
-    <rect x="416" y="62" width="8" height="108" fill="currentColor" opacity=".55"/>
-    <rect x="412" y="112" width="16" height="12" fill="#C2602C" opacity=".85"/>
-    <!-- battery cap + oring -->
-    <rect x="150" y="160" width="140" height="12" fill="currentColor" opacity=".25"/>
-    <circle cx="154" cy="166" r="4" fill="none" stroke="#C2602C" stroke-width="2"/><circle cx="286" cy="166" r="4" fill="none" stroke="#C2602C" stroke-width="2"/>
-    <!-- battery -->
-    <rect x="160" y="140" width="120" height="18" rx="3" fill="currentColor" opacity=".45"/>
-    <!-- board -->
-    <rect x="70" y="112" width="346" height="10" fill="#2F4A3A"/>
-    <!-- module -->
-    <rect x="120" y="88" width="90" height="24" rx="2" fill="currentColor" opacity=".55"/>
-    <!-- neck and tongue -->
-    <rect x="416" y="114" width="80" height="6" fill="#2F4A3A"/>
-    <rect x="496" y="110" width="44" height="14" fill="#2F4A3A"/>
-    <rect x="508" y="100" width="20" height="10" fill="currentColor"/>
-    <!-- vents -->
-    <g stroke="#C2602C" stroke-width="3"><line x1="500" y1="84" x2="536" y2="84"/><line x1="596" y1="122" x2="596" y2="146"/></g>
-    <!-- air arrows -->
-    <g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#a)">
-     <path d="M518 40 L518 78"/><path d="M600 134 L630 134"/>
-     <path d="M200 206 L320 206" opacity=".6"/>
-    </g>
-    <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
-    <g font-size="12" fill="currentColor" font-family="Figtree,sans-serif">
-     <text x="130" y="82">nRF52840 module</text>
-     <text x="300" y="106">board</text>
-     <text x="186" y="136">CR2032</text>
-     <text x="160" y="186">battery door + O-ring</text>
-     <text x="356" y="48">partition + gasket</text>
-     <line x1="420" y1="54" x2="420" y2="108" stroke="currentColor"/>
-     <text x="440" y="140">thin neck ≤ 0.5 mW/K</text>
-     <text x="534" y="34">vent in</text>
-     <text x="606" y="124">vent out</text>
-     <text x="506" y="96">SHT45</text>
-     <text x="70" y="40">sealed, dry cavity</text>
-     <text x="330" y="232">wall disc: tabs only, room air round it</text>
-    </g>
-   </svg>
-   <figcaption>Section through the lobe's axis. The board's neck passes through a gasketed partition, so humid air reaches only the sensor. The wall disc grips the body by its tabs and never touches the battery door. Body about 12 mm thick, plus 5 mm for the disc.</figcaption>
+   <div style="overflow-x:auto"><svg style="min-width:560px" viewBox="0 0 680 290" role="img" aria-label="Section through Puck from antenna end to sensor tip: module and board above the coin cell, a gasketed partition, the thin neck, and the sensor in its vented pocket, with a wall disc holding the body 5 mm off the wall">
+    <rect x="20" y="230" width="640" height="14" fill="currentColor" opacity=".14"/>
+    <path d="M40 90Q40 60 70 60L540 60Q570 60 570 90L570 172Q570 180 562 180L48 180Q40 180 40 172Z" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M52 94Q52 75 71 75L539 75Q555 75 555 91L555 165L52 165Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+    <rect x="425" y="75" width="15" height="90" fill="currentColor" opacity=".35"/><rect x="421" y="97" width="23" height="22" fill="#C2602C"/>
+    <rect x="78" y="100" width="334" height="16" fill="#2F4A3A"/><rect x="410" y="103" width="102" height="8" fill="#2F4A3A"/><rect x="508" y="100" width="38" height="16" fill="#2F4A3A"/>
+    <rect x="78" y="80" width="155" height="20" fill="currentColor" opacity=".55"/><rect x="78" y="80" width="38" height="36" fill="#C2602C" opacity=".6"/>
+    <rect x="515" y="91" width="16" height="9" fill="currentColor"/>
+    <rect x="196" y="120" width="200" height="32" rx="4" fill="currentColor" opacity=".4"/>
+    <rect x="125" y="116" width="66" height="44" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+    <rect x="171" y="166" width="250" height="13" fill="currentColor" opacity=".22"/><g fill="#C2602C"><rect x="171" y="159" width="9" height="7"/><rect x="412" y="159" width="9" height="7"/></g>
+    <g stroke="#C2602C" stroke-width="5"><path d="M492 67.5L540 67.5M562.5 95L562.5 140"/></g>
+    <g fill="currentColor" opacity=".4"><rect x="136" y="216" width="320" height="14"/><rect x="136" y="180" width="14" height="36"/><rect x="442" y="180" width="14" height="36"/></g>
+    <g font-size="14" fill="currentColor" font-family="Figtree,sans-serif"><text x="40" y="34">Antenna end</text><path d="M96 40L96 78" stroke="currentColor"/><text x="180" y="34">Module</text><path d="M200 40L200 78" stroke="currentColor"/><text x="320" y="34">Gasketed partition</text><path d="M432 40L432 95" stroke="currentColor"/><text x="486" y="34">Vent</text><path d="M512 40L512 63" stroke="currentColor"/><text x="586" y="112">Tip vent</text><text x="262" y="141">CR2032</text><text x="134" y="142">Header</text><text x="456" y="146">Neck, sensor</text><text x="470" y="212">Room air, 5 mm</text><text x="236" y="209">Wall disc, 32 mm</text><text x="20" y="266">Wall</text></g>
+   </svg></div>
+   <figcaption>To scale along the axis: body 53 × 12 mm, plus the 5 mm gap. Orange marks the antenna strip, the seals and the vents. Humid air reaches the sensor only. The battery door sits inside the ring of the wall disc, so taking Puck off the wall uncovers it.</figcaption>
   </figure>
+  <p style="margin-top:22px"><b>Not settled: how the cell goes in.</b> The Keystone 3034 is a clip that the cell slides under from one side, so a round door barely larger than the cell may not leave room to load it. The enclosure concept has to show the cell going in. The fallbacks are a wider door or a holder that loads from the top. Neither changes the front.</p>
  </div>
 </section>
 
@@ -229,27 +183,23 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
   <figure>
    <svg viewBox="0 0 330 200" role="img" aria-label="Puck on a basement wall on its hidden disc, air flowing behind it">
     <rect x="20" y="10" width="26" height="180" fill="currentColor" opacity=".15"/>
-    <rect x="46" y="78" width="10" height="48" rx="2" fill="currentColor" opacity=".4"/>
-    <path d="M56 56 L56 148 L104 148 L104 56 Z" fill="none" stroke="currentColor" stroke-width="2"/>
-    <path d="M56 148 L56 190 Q56 196 66 196 L94 196 Q104 196 104 188 L104 148" fill="none" stroke="currentColor" stroke-width="2"/>
-    <line x1="104" y1="170" x2="104" y2="186" stroke="#C2602C" stroke-width="3"/>
-    <g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"><path d="M50 40 L50 60"/><path d="M50 100 L50 116"/></g>
+    <rect x="46" y="42" width="15" height="86" rx="2" fill="currentColor" opacity=".4"/>
+    <path d="M61 24H89Q97 24 97 32V166Q97 174 89 174H61Z" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M97 142V160M70 174H88" stroke="#C2602C" stroke-width="4"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"><path d="M53 14V34M53 136V160"/></g>
     <text x="130" y="90" font-size="13" fill="currentColor" font-family="Figtree,sans-serif">Wall, on the disc</text>
-    <text x="130" y="110" font-size="12" fill="currentColor" opacity=".7" font-family="Figtree,sans-serif">lobe down: vents shed drips</text>
+    <text x="130" y="110" font-size="12" fill="currentColor" opacity=".7" font-family="Figtree,sans-serif">tip down: drips fall clear</text>
     <text x="130" y="128" font-size="12" fill="currentColor" opacity=".7" font-family="Figtree,sans-serif">S3: 0.28 °C typ, 0.34 worst</text>
    </svg>
-   <figcaption>On a wall. Mount it with the lobe pointing down so drips run off the vents, not into them.</figcaption>
+   <figcaption>On a wall. The point goes down, so drips run off the tip.</figcaption>
   </figure>
   <figure>
-   <svg viewBox="0 0 330 200" role="img" aria-label="Puck zip-tied to a cold pipe, the disc's V-notch holding it off the pipe">
-    <circle cx="80" cy="100" r="40" fill="currentColor" opacity=".15" stroke="currentColor"/>
-    <text x="62" y="104" font-size="12" fill="currentColor" font-family="Figtree,sans-serif">pipe</text>
-    <path d="M118 78 L130 82 L130 118 L118 122" fill="none" stroke="currentColor" stroke-width="2"/>
-    <rect x="130" y="60" width="44" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
-    <path d="M152 100 m-80 0 a80 62 0 1 0 0 0.1" fill="none" stroke="#C2602C" stroke-width="1.6" stroke-dasharray="5 4"/>
-    <text x="196" y="90" font-size="13" fill="currentColor" font-family="Figtree,sans-serif">Pipe, zip-tied</text>
-    <text x="196" y="110" font-size="12" fill="currentColor" opacity=".7" font-family="Figtree,sans-serif">V-notch on the disc, air gap</text>
-    <text x="196" y="128" font-size="12" fill="currentColor" opacity=".7" font-family="Figtree,sans-serif">S3: needs SHT45</text>
+   <svg viewBox="0 0 330 200" role="img" aria-label="Seen along the pipe: a zip-tie holds the wall disc to a cold pipe, its V-notch resting on the pipe, with Puck in front of it">
+    <circle cx="62" cy="100" r="36" fill="currentColor" opacity=".15"/>
+    <path d="M88 52H106V148H88V130L104 100L88 70Z" fill="currentColor" opacity=".4"/>
+    <path d="M100 58H62A42 42 0 0 0 62 142H100" fill="none" stroke="#C2602C" stroke-width="2.5"/>
+    <path d="M106 40H132Q142 40 142 50V150Q142 160 132 160H106Z" fill="none" stroke="currentColor" stroke-width="2"/>
+    <g fill="currentColor" font-family="Figtree,sans-serif"><text x="48" y="105" font-size="13">Pipe</text><text x="164" y="88" font-size="13">Pipe, zip-tied</text><g font-size="12" opacity=".75"><text x="164" y="108">V-notch rests on it</text><text x="164" y="126">S3: needs the SHT45</text></g></g>
    </svg>
    <figcaption>On a cold pipe. It reads the air beside the pipe, not the pipe itself. With the SHT41 this mount sits exactly on the 0.5 °C limit, so S3 points to the SHT45.</figcaption>
   </figure>
@@ -281,25 +231,25 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
    <table class="stack">
     <thead><tr><th>Part</th><th>Prototype</th><th>Production intent</th></tr></thead>
     <tbody>
-     <tr><td>Body and lobe</td><td><span class="sw" style="background:#F2EEE6"></span>Mist PETG, matte</td><td>Mist PC/ABS, light matte, molded-in colour</td></tr>
+     <tr><td>Body</td><td><span class="sw" style="background:#F2EEE6"></span>Mist PETG, matte</td><td>Mist PC/ABS, light matte, molded-in colour</td></tr>
      <tr><td>Wall disc</td><td><span class="sw" style="background:#F2EEE6"></span>Mist PETG</td><td>Mist PC/ABS, bayonet tabs</td></tr><tr><td>Battery door</td><td><span class="sw" style="background:#F2EEE6"></span>Mist PETG, foam gasket</td><td>same, coin slot, O-ring</td></tr>
-     <tr><td>Status light pipe</td><td><span class="sw" style="background:#C2602C"></span>Ember, the one accent</td><td>Ember-tinted PC</td></tr>
+     <tr><td>Status light</td><td><span class="sw" style="background:#C2602C"></span>Amber glow through a wall thinned to about 0.6 mm</td><td>same, tuned in the mold</td></tr>
      <tr><td>Adhesive</td><td>One VHB-class disc on the wall disc</td><td>same</td></tr>
      <tr><td>Vent membranes</td><td>Adhesive ePTFE vent discs</td><td>same</td></tr>
-     <tr><td>Logo and trace</td><td>Debossed 0.3 mm</td><td>Debossed, molded in</td></tr>
+     <tr><td>Vent slots</td><td>Three ridges, 1.2 mm wide</td><td>same</td></tr><tr><td>Logo</td><td>On the back, debossed 0.3 mm</td><td>same, molded in</td></tr>
     </tbody>
    </table>
-   <p class="note" style="margin-top:10px">Mist suits pale basement walls and pipes. Forest and Night are the alternate colourways from the house palette.</p>
+   <p class="note" style="margin-top:10px">Mist suits pale walls and lets the hidden light through. Forest and Night plastic would block it, so those colours need the Ember dot, which is one more part and one more seal.</p>
   </div>
   <div>
    <h2>Interaction</h2>
    <table class="stack">
     <thead><tr><th>Element</th><th>Behaviour</th></tr></thead>
     <tbody>
-     <tr><td>Insert cell</td><td>Ember light breathes twice: it's alive</td></tr>
+     <tr><td>Insert cell</td><td>Light breathes twice: it's alive</td></tr>
      <tr><td>First 5 min</td><td>Short blink on each transmission (every 3 s)</td></tr>
      <tr><td>After 5 min</td><td>Dark. Nothing visible in normal use</td></tr>
-     <tr><td>Change battery</td><td>Twist the body off the wall disc, open the door with a coin. The disc stays on the wall</td></tr><tr><td>Reset</td><td>Under the battery door; press to restart the 5 min window</td></tr>
+     <tr><td>Change battery</td><td>Twist the body off the wall disc, open the door with a coin. The disc stays on the wall</td></tr><tr><td>Reset</td><td>Take the cell out and put it back: the 5 min window restarts. The button on the board is for bench work and is not reachable from outside</td></tr>
      <tr><td>Low battery</td><td>Reported in the app, not with the light</td></tr>
      <tr><td>App</td><td>Optional. Home Assistant sees it with no setup</td></tr>
     </tbody>
@@ -312,15 +262,106 @@ ol{padding-left:1.2em;max-width:72ch}ol li{margin-bottom:.6em}
  <div class="wrap">
   <h2>For Ty to decide</h2>
   <ol>
-   <li><b>The silhouette:</b> a round body with a lobe, or a stadium shape (pill) with the sensor at one end? The pill is easier to print and pack, but the lobe makes the sensor visible as a feature.</li>
-   <li><b>Colourway</b> for the prototype print: Mist, Forest or Night.</li>
-   <li><b>Status light:</b> one Ember light pipe on the front, as the house style asks, rather than bare LEDs that only show inside. This changes H-4 from internal LEDs to one visible light.</li>
-   <li><b>Back: decided.</b> The floating wall disc (Ty, 2026-12-21).</li>
-   <li><b>Size:</b> about 58 × 44 × 17 mm with the disc. Smaller needs a smaller board than the 30 mm assumed.</li>
+   <li><b>Shape:</b> drop, round with a lobe, or pill. Recommended: the drop.</li>
+   <li><b>Size:</b> 53 × 40 × 12 mm, or 17 mm deep on its wall disc. Recommended: accept it, since going smaller would leave almost no room for routing.</li>
+   <li><b>Colour of the first prints:</b> Mist, Forest or Night. Recommended: Mist.</li>
+   <li><b>Status light:</b> a hidden glow or a visible Ember dot. Recommended: the hidden glow. Either one changes requirement H-4, which asked for LEDs inside only.</li>
   </ol>
-  <p class="note">Concept sketch, not CAD. The proportions follow the parts (30 mm board, CR2032, module 15.5 × 10.5 mm). The 3D form comes from Fusion once the concept is chosen, at the house camera angles.</p>
+  <p>Already decided: the floating wall disc (Ty, 2026-12-21).</p>
+  <p class="note">Concept model, not CAD. The outlines and thickness are to size, while the edge radii and vent details are intent. A printed 0.6 mm sample should confirm that the glow is bright enough at 1 mA. The thermal and mounting results come from the earlier 44 mm concept and have not been rerun at 40 mm. The wall disc and sensor neck they depend on are unchanged.</p>
  </div>
 </section>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('scene'),say=$('say');
+const S={shape:'drop',col:'mist',light:'glow',cam:'angle'};
+const COL={mist:0xF2EEE6,forest:0x2F4A3A,night:0x1A2029};
+const SAY={drop:'Drop, 53 × 40 mm. ',lobe:'Round with a lobe, 53 × 40 mm. ',pill:'Pill, 52 × 30 mm, on a smaller 24 mm wall disc. '};
+const CAM={angle:[-.62,.34],front:[0,0],side:[-1.5,.08],back:[Math.PI-.45,.25]};
+function words(){
+ const dark=S.col!=='mist';
+ say.textContent=SAY[S.shape]+(S.light==='glow'?(dark?'Dark plastic would block a hidden light, so this colour needs the Ember dot.':'The light shows through the wall only when it blinks.'):'The Ember dot is always visible, and needs its own seal.');
+}
+function press(){document.querySelectorAll('.row button').forEach(b=>b.setAttribute('aria-pressed',S[b.parentNode.dataset.k]===b.dataset.v))}
+let apply=()=>{};
+document.querySelectorAll('.row button').forEach(b=>b.addEventListener('click',()=>{S[b.parentNode.dataset.k]=b.dataset.v;press();words();apply(b.parentNode.dataset.k)}));
+press();words();
+try{
+ const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(24,1,10,1000);sc.background=new T.Color(0xA9AA9D);
+ sc.add(new T.HemisphereLight(0xffffff,0x8a8f88,.62));
+ const sun=new T.DirectionalLight(0xfff4e4,.72);sun.position.set(-70,95,105);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:20,far:320});sun.shadow.radius=5;sun.shadow.bias=-.0006;sun.shadow.normalBias=.15;sc.add(sun);
+ const back=new T.DirectionalLight(0xffffff,.45);back.position.set(50,40,-120);sc.add(back);
+ const lin=h=>new T.Color(h).convertSRGBToLinear(),mat=(h,o)=>new T.MeshStandardMaterial(Object.assign({color:lin(h),roughness:.72,metalness:0},o));
+ const wall=new T.Mesh(new T.PlaneGeometry(900,900),mat(0xB4B6AD,{roughness:1}));wall.position.z=-5;wall.receiveShadow=true;sc.add(wall);
+ // 2D outlines in mm, tip towards -y; negative inside
+ const len=Math.hypot,cap=(x,y,a,b,r)=>len(x,y-Math.max(b,Math.min(a,y)))-r;
+ const hull=(x,y,r1,r2,h)=>{x=Math.abs(x);y=-y;const b=(r1-r2)/h,a=Math.sqrt(1-b*b),k=-b*x+a*y;return k<0?len(x,y)-r1:k>a*h?len(x,y-h)-r2:x*a+y*b-r1};
+ const smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k/4};
+ const F={drop:(x,y)=>hull(x,y,20,9,24),lobe:(x,y)=>smin(len(x,y)-20,cap(x,y,0,-24,9),4),pill:(x,y)=>cap(x,y,4,-18,15)};
+ const mid={drop:-6.5,lobe:-6.5,pill:-7};
+ const N=480;
+ function body(f,c){
+  const prof=[],b=3.2,k=1,D=12;
+  for(const q of[1e-4,.2,.4,.6,.75,.88])prof.push([-1,q,D]);          // cap rings, scaled
+  for(let i=0;i<=12;i++){const a=i/12*Math.PI/2;prof.push([b*(1-Math.sin(a)),1,D-b*(1-Math.cos(a))])}
+  for(let i=0;i<=5;i++){const a=i/5*Math.PI/2;prof.push([k*(1-Math.cos(a)),1,k*(1-Math.sin(a))])}
+  for(const q of[.88,.6,.3,1e-4])prof.push([-2,q,0]);
+  const ray=(t,ins)=>{let lo=0,hi=60;const X=Math.cos(t),Y=Math.sin(t);for(let i=0;i<26;i++){const m=(lo+hi)/2;f(X*m,c+Y*m)<-ins?lo=m:hi=m}return lo};
+  const memo={},rad=(j,ins)=>(memo[ins]||(memo[ins]=Array.from({length:N},(_,i)=>ray(i/N*2*Math.PI,ins))))[j];
+  const P=[],I=[];
+  for(const[ins,q,z]of prof)for(let j=0;j<N;j++){const t=j/N*2*Math.PI,r=rad(j,ins===-1?b:ins===-2?k:ins)*q;P.push(Math.cos(t)*r,c+Math.sin(t)*r,z)}
+  for(let i=0;i<prof.length-1;i++)for(let j=0;j<N;j++){const a=i*N+j,d=i*N+(j+1)%N;I.push(a,a+N,d,d,a+N,d+N)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();return g}
+ const bodyM=mat(COL.mist),slotM=mat(0x20261f,{roughness:1}),discM=mat(COL.mist),lineM=mat(0x6d6a62);
+ const puck=new T.Group();sc.add(puck);
+ const add=(g,m,x,y,z,sh)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=!!sh;o.receiveShadow=true;puck.add(o);return o};
+ function bar(x1,y1,x2,y2,w,z,m){const L=len(x2-x1,y2-y1),g=new T.PlaneGeometry(L,w),o=add(g,m,(x1+x2)/2,(y1+y2)/2,z);o.rotation.z=Math.atan2(y2-y1,x2-x1);for(const[x,y]of[[x1,y1],[x2,y2]])add(new T.CircleGeometry(w/2,20),m,x,y,z)}
+ const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,214,150,1)');r.addColorStop(.25,'rgba(240,140,60,.85)');r.addColorStop(1,'rgba(220,100,40,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
+ const glowM=new T.MeshBasicMaterial({map:tex,transparent:true,opacity:0,depthWrite:false}),dotM=mat(0xC2602C,{emissive:lin(0xE8894A),emissiveIntensity:0});
+ function build(){
+  while(puck.children.length){const o=puck.children.pop();o.geometry.dispose()}
+  const c=mid[S.shape];add(body(F[S.shape],c),bodyM,0,0,0,true);
+  bodyM.color=lin(COL[S.col]);discM.color=lin(COL[S.col]);slotM.color=lin(S.col==='mist'?0x2c332d:S.col==='forest'?0x0f1a14:0x05070a);lineM.color=lin(S.col==='mist'?0x8c877b:0x7f8a86);
+  const y0=S.shape==='pill'?1:0,z=12.03;
+  [[4.2,-23.4,-19.2],[3.1,-25.8,-22.7],[2,-28.2,-26.2]].forEach(([w,a,b])=>{bar(-w,a+y0,0,b+y0,1.2,z,slotM);bar(0,b+y0,w,a+y0,1.2,z,slotM)});
+  const ly=S.shape==='pill'?-4:-6;
+  add(new T.CircleGeometry(5.5,40),glowM,0,ly,z+.04);
+  if(S.light==='pipe')add(new T.CylinderGeometry(1.5,1.5,.5,32).rotateX(Math.PI/2),dotM,0,ly,12.1);
+  const r=S.shape==='pill'?12:16,dy=S.shape==='drop'?-5.63:S.shape==='pill'?-7:0;
+  add(new T.CylinderGeometry(r,r,1.5,96).rotateX(Math.PI/2),discM,0,dy,-4.2,true).userData.disc=1;
+  add(new T.CylinderGeometry(r,r,3.6,96,1,true).rotateX(Math.PI/2),Object.assign(discM,{side:T.DoubleSide}),0,dy,-1.7,true).userData.disc=1;
+  const door=S.shape==='pill'?10.5:12.5;add(new T.RingGeometry(door-.25,door,72).rotateY(Math.PI),lineM,0,dy,-.03);bar(-4,dy,4,dy,1.4,-.04,lineM);
+  puck.children.slice(-3).forEach(o=>o.material=Object.assign(o.material,{side:T.DoubleSide}));
+ }
+ let az=CAM.angle[0],el=CAM.angle[1],goal=null,W=0,H=0;
+ function draw(){
+  const d=Math.max(178,178*.95/Math.min(1,W/H*1)),bk=Math.cos(az)<.02;
+  wall.visible=!bk;puck.children.forEach(o=>{if(o.userData.disc)o.visible=!bk});sun.position.set(-70,95,105);
+  const cy=-6.5;cam.position.set(Math.sin(az)*Math.cos(el)*d,cy+Math.sin(el)*d,4+Math.cos(az)*Math.cos(el)*d);cam.lookAt(0,cy,4);R.render(sc,cam)}
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||w===W&&h===H)return;W=w;H=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()}
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ apply=k=>{if(k==='cam'){goal=CAM[S.cam].slice();if(still){[az,el]=goal;goal=null}}else build();draw()};
+ let on=0;
+ function tick(t){let dirty=false;
+  if(goal){az+=(goal[0]-az)*.16;el+=(goal[1]-el)*.16;if(Math.abs(goal[0]-az)+Math.abs(goal[1]-el)<.004)goal=null;dirty=true}
+  const ph=t/1000%3,v=still?1:ph<.8?Math.sin(ph/.8*Math.PI):0,ok=S.light==='pipe'||S.col==='mist';
+  if(Math.abs(v-on)>.01||v===0&&on){on=v;dirty=true}
+  glowM.opacity=ok?v*(S.light==='pipe'?.55:.95):0;dotM.emissiveIntensity=v;
+  if(dirty)draw();requestAnimationFrame(tick)}
+ let p=null;
+ const free=()=>{goal=null;S.cam='';press()};
+ cv.addEventListener('pointerdown',e=>{p=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!p)return;free();az-=(e.clientX-p[0])*.009;el=Math.max(-.9,Math.min(1.1,el+(e.clientY-p[1])*.007));p=[e.clientX,e.clientY];draw()});
+ for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>p=null);
+ cv.addEventListener('keydown',e=>{const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!m)return;e.preventDefault();free();az+=m[0];el=Math.max(-.9,Math.min(1.1,el+m[1]));draw()});
+ build();const ro=new ResizeObserver(size);ro.observe(cv);size();requestAnimationFrame(tick);
+}catch(e){cv.style.display='none';say.textContent='The 3D view needs WebGL, which this browser has turned off. The outlines below show all three shapes at scale.'}
+}
+</script>
 </body>
 </html>

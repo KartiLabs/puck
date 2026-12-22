@@ -27,6 +27,7 @@ Simulations run at gate 01 (Concept), after the parts are chosen, and are rerun 
 | S4 | **Thermal response** ([results](s4/results.md)) | Time to settle within the accuracy target after the temperature changes, and board self-heating in °C | Python lumped thermal RC network (board, sensor, enclosure, air); Fusion FEA only if the lumped model leaves doubt | Decides the slot or cut-out that isolates the sensor and the vent area in the enclosure. |
 | S5 | **RF feed** *(bare chip only)* | Feed line impedance 50 Ω ± 10 % on the chosen stack-up; matching network lands in the antenna's specified range | Analytic coplanar-waveguide impedance (Wadell); matching network in ngspice or scikit-rf with the antenna vendor's S-parameters | Skipped if Ty picks a certified module: the module's layout guide replaces it. Full EM (openEMS) only as a stretch. |
 | S6 | **Enclosure** ([results](s6/results.md)) | Snap-fit strain below the material limit (PLA/PETG); battery door survives 50 openings; tolerance stack closes | Analytic snap-fit strain and tolerance stack, then a printed coupon | Cheap to print, but a coupon still costs a day. The calculation picks the first coupon. |
+| S7 | **Part fit** ([results](s7/results.md): 34 mm board, 53 × 40 × 12 mm body) | Real part outlines pack on the board with the antenna strip free of metal; the wall disc stays hidden | Python packing search on KiCad courtyards | The silhouette is only worth choosing at a size the parts can meet. |
 
 ## What simulation cannot cover here, and the cheap test that does
 
