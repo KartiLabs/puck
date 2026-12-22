@@ -50,8 +50,8 @@ Part status comes from web searches on 2026-12-22, not live quotes. No prices: t
 | Insert | Heat-set insert, brass, M2.5 x 0.45, 4.0 mm across the knurl, 4 mm long | 2 | 15 | any | M2.5 x 4 x 4.0 mm | Ready to buy | The case hole is 3.7 mm. Do not buy the 4.6 mm wide type (SPIROL and PEM M2.5, for example): it needs a 4.0 mm hole and could split the boss |
 | Screw | Flat-head machine screw, M2.5 x 8, stainless A2, Phillips no. 1 | 2 | 15 | any | ISO 7046-1 M2.5 x 8 A2 | Ready to buy | 90 degree head |
 | Foam | Silicone foam sheet, closed cell, 1.6 mm, adhesive on one side, about 200 x 150 mm | 1 set | 1 | Rogers | BISCO HT-800 0.062 in with adhesive | Confirm with seller | Maker allows 1.09 to 2.11 mm. Use pieces that measure 1.25 to 2.0 mm. Cut with cutting-templates.pdf |
-| Membrane | PTFE vent membrane on polyester, 0.45 um, 0.20 to 0.27 mm, 8 x 10 in sheet | 1 | 1 | Cytiva (Pall) | PTF045LH0P-SAMP | Proposed: Ty to confirm | One sheet makes far more than 5. Has no adhesive of its own |
-| Membrane tape | Adhesive transfer tape, 0.13 mm | 1 | 1 roll | 3M | 468MP | Proposed: Ty to confirm | Ring 1.1 mm wide round the membrane. Grip on the membrane and on PETG is untested |
+| Membrane | PTFE vent membrane on polyester, 0.45 um, 0.20 to 0.27 mm, 8 x 10 in sheet | 1 | 1 | Cytiva (Pall) | PTF045LH0P-SAMP | Chosen by Ty 2026-12-22. Stock not checked | One sheet makes far more than 5. Has no adhesive of its own |
+| Membrane tape | Adhesive transfer tape, 0.13 mm | 1 | 1 roll | 3M | 468MP | Chosen by Ty 2026-12-22. Stock not checked | Ring 1.1 mm wide round the membrane. Grip on the membrane and on PETG is untested |
 
 ## Mounting
 

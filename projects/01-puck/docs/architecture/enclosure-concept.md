@@ -107,7 +107,7 @@ tabs 3.7 mm.** That still meets Raytac's keep-out, but metal this close can cost
 - **Range** with the cell at 5.4 mm: unknown until measured on a real board. The DK check covers the basement, not this antenna.
 - **Header clearance 0.37 mm** is about one print tolerance. Leave J1 off sealed units, or use pads.
 - Seal around the two screws: they sit on the partition, so they need foam or a washer.
-- Membrane: Pall Emflon PTF045LH0P with 3M 468MP tape proposed, not tested. The narrowest glue margin is 1.1 mm; check it against the supplier's minimum.
+- Membrane: Pall Emflon PTF045LH0P with 3M 468MP tape (Ty, 2026-12-22), not tested. The narrowest glue margin is 1.1 mm; check it against the supplier's minimum.
 - Tip down is a rule the wall disc doesn't enforce: it locks in three positions, 120° apart.
 - Detent ramps (S6: 30° and 45°) are not modelled; the bump is round for now.
 - Wall tabs went from 1.5 to 1.2 mm to fit the clearance. Scaling S6's stress gives about 14 MPa against 40.

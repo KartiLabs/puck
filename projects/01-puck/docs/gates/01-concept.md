@@ -28,7 +28,8 @@
   - [x] Mechanical files: STEP and STL per printed part, assembly STEP, cutting templates
   - [x] Full hardware BOM: 19 board lines and 22 others, with quantities for 5 ([list](../../bom/README.md))
   - [ ] One printed set checked by hand with `board_dummy`
-  - [ ] Ty confirms the membrane and its tape; stock checked on the lines marked so in the BOM
+  - [x] Vent membrane and tape: Pall Emflon PTF045LH0P with 3M 468MP (Ty, 2026-12-22). Grip is untested
+  - [ ] Stock checked on the lines marked so in the BOM
 
 ## Changes
 - 2026-12-22: Release package made at Ty's request. Insert holes in the case 3.6 → 3.7 mm, to suit real M2.5 inserts. Foam gasket drawn. Board title block no longer says "not routed"; ENIG finish set. Copper, parts and nets unchanged.
