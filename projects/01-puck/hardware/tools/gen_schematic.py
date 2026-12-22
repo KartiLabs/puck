@@ -127,7 +127,7 @@ MPN = {
     "SW1": ("Panasonic", "EVQPUL02K"), "D1": ("Vishay", "TLMO1000-GS15"), "D2": ("Vishay", "TLMS1000-GS15"),
     "C1": ("Murata", "GRM31CR61A476KE15L"), "C2": ("Murata", "GRM21BR61A106KE19L"),
     **dict.fromkeys(("C4", "C7"), ("Murata", "GRM188R71C104KA01D")),
-    "C8": ("Murata", "GRM188R61C105KA12D"), "L2": ("Murata", "LQM18FN100M00D"), "L3": ("Murata", "LQG18HN15NJ00D"),
+    "C8": ("Murata", "GRM188R61C105KA12D"), "L2": ("Murata", "LQM18DN100M70L"), "L3": ("Murata", "LQG18HN15NJ00D"),
     **dict.fromkeys(("C5", "C6"), ("Murata", "GRM1885C1H120JA01D")),
     **dict.fromkeys(("R1", "R2"), ("Yageo", "RC0603FR-0710KL")),
     **dict.fromkeys(("R3", "R4"), ("Yageo", "RC0603FR-071KL")), "JR1": ("Yageo", "RC0603JR-070RL"),
@@ -276,7 +276,7 @@ def compose() -> Sheet:
     s.power("power:GND", 149.86, 43.18)
     # DC-DC parts from Raytac's reference circuit: DCC -> 10 uH -> 15 nH -> DEC4
     dcc, dec4 = s.P("U1.10"), s.P("U1.9")
-    for ref, x, val, rating in (("L2", 125.73, "10µH", "50 mA"), ("L3", 113.03, "15nH", "RF")):
+    for ref, x, val, rating in (("L2", 125.73, "10µH", "100 mA"), ("L3", 113.03, "15nH", "RF")):
         s.sym(ref, "Device:L", x, 43.18, rot=90, value=val, fp="Inductor_SMD:L_0603_1608Metric", fpos=(x - 2.54, 34.29), rating=rating)
     s.wire(dcc, (dcc[0], 43.18), s.P("L2.2"))
     s.wire(s.P("L2.1"), s.P("L3.2"))

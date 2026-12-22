@@ -213,7 +213,7 @@
 				)
 			)
 		)
-		(property "Rating" "50 mA"
+		(property "Rating" "100 mA"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -237,7 +237,7 @@
 				)
 			)
 		)
-		(property "MPN" "LQM18FN100M00D"
+		(property "MPN" "LQM18DN100M70L"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

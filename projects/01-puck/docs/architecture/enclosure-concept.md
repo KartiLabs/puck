@@ -29,7 +29,7 @@ The cost: two small screws and a screwdriver at each battery change, about every
 |---|---|
 | Wall disc and air gap | 5.0 |
 | Cap wall | 1.5 |
-| Space behind the board: clip 4.0, header 4.5 | 4.84 |
+| Space behind the board: clip 4.0, header 4.68 ± 0.45 | 4.84, plus a 0.6 pocket over the header |
 | Board | 1.6 |
 | Module 2.2 at most, clearance 0.36 | 2.56 |
 | Front wall (0.6 over the status light) | 1.5 |
@@ -81,7 +81,7 @@ and extra sleep current, then inspect the joints for corrosion.
 | Cap tilts out on its hook | Clear to 12° |
 | Bayonet | Goes on 60° off, turns home, holds when pulled |
 | Outline | Nothing crosses the signed-off drop |
-| Tightest gaps | Header to cap 0.37 mm, switch to cap 0.36 mm, module to shell 0.36 mm |
+| Tightest gaps | Header to cap 0.31 mm with the tallest header Harwin allows (0.76 nominal), switch to cap 0.36 mm, module to shell 0.36 mm |
 
 It caught six faults on the way: the switch under the clip's folded corner, a post on the clip's tab, a straight
 hook in a curved wall, the partition poking through the side wall, 0.1 mm at the tongue's corners, and 0.23 mm
@@ -94,7 +94,7 @@ Origin at the centre of the 34 mm board, x towards the sensor, seen from the fro
 |---|---|
 | Module, front side | antenna edge on the flat at x = −16.17 |
 | Coin cell and clip, back side | centre (3, −3), open side towards −y |
-| Debug header J1, back side | centre (1.4, 11.8), long side along x; at most 4.5 mm tall (Harwin M50-3600542) |
+| Debug header J1, back side | centre (1.4, 11.8), long side along x; 4.68 ± 0.45 mm tall (Harwin M50-3600542 drawing), under a 7.6 × 3.6 × 0.6 mm pocket in the cap |
 | Reset SW1, back side | centre (−8.4, 8.1), long side along x, plunger towards the edge |
 | Status LEDs, front side | around (7.5, 0), under the light well |
 | Neck and tongue | 3 mm wide; tongue 5 × 3.5 mm, ends at x = 29.4; sensor at (27.65, 0.75) |

@@ -7,7 +7,7 @@ Numbers: [`calc.py`](../simulation/paper-checks/calc.py), [`reversed.py`](../sim
 |---|---|---|
 | Debug cable pinout | Pass: matches the DK's P19 pin for pin | none |
 | Debug cable fit | **Failed, fixed:** the plug sat over the edge of the cell | J1 turned 90° and moved to (1.4, 11.8); 2.4 mm clear |
-| Debug header height | **Failed, fixed:** the usual Samtec FTSH-105-01 is 5.6 mm tall and the case has 4.84 mm | J1 is now a Harwin M50-3600542, about 4 mm |
+| Debug header height | **Failed, fixed:** the usual Samtec FTSH-105-01 is 5.6 mm tall and the case has 4.84 mm | J1 is now a Harwin M50-3600542: 4.68 ± 0.45 mm. The tallest would press on the cap by 0.29 mm, so the cap has a 0.6 mm pocket |
 | Crystal | Pass: 12 pF is Raytac's value. The 10× start-up margin was measured on an nRF52840, not the nRF52832 | Y1 is a Seiko SC-32S, 9 pF |
 | Reversed cell | Board safe on paper. The cell may short in the clip | "CR2032 + UP" printed beside it |
 | LEDs | Pass at 1 mA with typical parts; faint on a worn cell | Low-current LEDs chosen |
@@ -80,14 +80,14 @@ Checked by web search, not a live quote.
 
 | Part | Status |
 |---|---|
-| Module MDBT42Q-512KV2 | Listed active with stock on a parts site, undated. Confirm before ordering. The PCB-antenna version, MDBT42Q-P512KV2, has the same pads and size with less range |
-| L2, L3, C8 (DC-DC) | L2 is rated 50 mA. L3 and C8 not checked against a datasheet |
+| Module MDBT42Q-512KV2 | **Thin.** Undated listings: one seller had it, about two weeks out; several others had none. Buy it before the boards. The PCB-antenna version, MDBT42Q-P512KV2, has the same pads and size with less range |
+| L2, L3, C8 (DC-DC) | All in production on Murata's site. L2 is LQM18DN100M70L (100 mA before the inductance drops, 1.37 Ω at most): my first pick, LQM18FN100M00D, ended production in September 2025. L3: 15 nH, 600 mA. C8: 1 µF, 16 V, X5R |
 | Sensor, crystal, Q1 | Active and in stock at several sellers |
 | Switch, header, LEDs, clip, C1, C5/C6 | Not checked for stock |
 
 ## Confidence
 | | Before | After | Why |
 |---|---|---|---|
-| Board can be programmed and debugged | 60 % | 85 % | Pinout confirmed, plug and header now fit; header drawing not seen |
+| Board can be programmed and debugged | 60 % | 85 % | Pinout confirmed, plug and header fit; header pads checked against Harwin's drawing (2.62 × 0.80 mm pads there, 2.40 × 0.74 in KiCad, same spacing within 0.01 mm) |
 | P-4 reversed cell | 60 % | 75 % | Board side simulated; clip behaviour unknown |
 | R-4 range | not set | 60 % | Wood floor likely; the house is unknown |

@@ -93,9 +93,9 @@ The sensor and module are missing from the board model, so the fit check uses si
 4. Stitch the front ground to the back along the board edge, and with at least two vias beside each module ground pad. No exceptions now.
 
 ## Before ordering
-1. Compare the Harwin M50-3600542 drawing (height and pads) with the KiCad footprint.
-2. Check C1's DC-bias curve: at least 29 µF left in total at 3 V (C1 + C2; it was 23 with the old module).
-3. Confirm module stock (MDBT42Q-512KV2), and check L2, L3 and C8: their part numbers were chosen without reading full datasheets.
+1. ~~Header drawing.~~ Done: the footprint suits it. It can be 5.13 mm tall, so the cap got a pocket.
+2. Read the DC-bias curves of C1 and C2 (Murata SimSurfing, which has a licence to accept): at least 29 µF left in total at 3 V (C1 + C2; it was 23 with the old module).
+3. Buy the module early (MDBT42Q-512KV2): most listings found were out of stock. L2, L3 and C8 are checked; L2 was discontinued and is replaced.
 4. Print the board outline and enclosure, and try the fit by hand.
 5. Ask the fab about the 0.8 mm labels and the breakaway frame.
 6. Do the basement range test at +4 dBm, this module's maximum.

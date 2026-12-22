@@ -13,7 +13,7 @@ assumption, and it is too small once the reset button and debug header share the
 | Smallest round board: cell only / + reset / + reset and header | 28 / 31 / 32 mm |
 | Chosen board | 34 mm, for routing room |
 | Cell to antenna strip | 8.0 mm, with the cell 5.6 mm below the board centre |
-| Thickness with the header on the front / on the back / left off | 14.1 / 12.3 / 11.8 mm |
+| Thickness with the header on the front / on the back / left off | 14.3 / 12.5 / 11.8 mm (nominal header, no cap pocket) |
 | 32 mm wall disc centred on the cell | Hidden behind the drop (1.4 mm inset); shows by 0.7 mm beside the round + lobe |
 
 Body width is the board plus 3 mm a side: 0.5 clearance, 1.5 wall and 1.0 for the seal and joint (estimate).

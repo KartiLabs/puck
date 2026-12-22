@@ -10,6 +10,7 @@ metrics:
   drc_unrouted: 0
   drc_warnings: 0              # was 2
   schematic_parity: 0
+  lint_schematic: 0            # all 10 checks, scott main 2473b6b
   floorplan_checks_failed: 0   # check_floorplan.py, 16 checks
   routing_checks_failed: 0     # check_routing.py, 20 checks
   neck_heat_mw_per_k: 1.08     # limit 1.2
@@ -29,7 +30,7 @@ grades:
     grade: 3
     confidence: 50
     evidence: 'House rules pass with no errors or warnings.'
-    worst: 'No printed fit check, header footprint not checked against its drawing, L3 and C8 chosen without a datasheet.'
+    worst: 'No printed fit check. My first L2 was a discontinued part and I modelled the header 0.2 mm too short; both were found and fixed afterwards.'
 
 notes: >
   Confidence is uncalibrated. No layout grade from Ty yet.

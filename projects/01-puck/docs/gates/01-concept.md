@@ -11,7 +11,7 @@
   - [x] S3 measurement error budget (2026-12-21: passes on standoff mounts; pipe mounts need SHT45; flat back fails; confidence 50 → 65 %, [results](../simulation/s3/results.md))
   - [x] S4 thermal response and self-heating (2026-12-21: self-heat ≤ 0.003 °C; response 2.7 min typ / 24 min worst with a sensor pocket and thin neck, [results](../simulation/s4/results.md))
   - [x] S6 enclosure mechanics (2026-12-21: detent 8 × 1.0 mm arm at 1.41 % strain; bayonet clearance 0.45 mm; foam gasket on prints; screw hole; confidence 50 → 70 %, [results](../simulation/s6/results.md))
-- [ ] Schematic, reopened for rev C (lint not rerun): ERC clean (or each item explained), `lint_schematic` all zero, every capacitor rated with margin
+- [x] Schematic, rev C (`lint_schematic` 0): ERC clean (or each item explained), `lint_schematic` all zero, every capacitor rated with margin
   - 2026-12-21, rev A: ERC 0 (proven to fire). Lint: overlap 9 and signal_flow 2, all false positives (see the scorecard); every other check 0. With the fixed lint in KartiLabs/scott#6 every check reads 0 (rerun 2026-12-21). Ticked 2026-12-22: scott#6 is merged
   - 2026-12-21, rev B: BT1 drawn as the Keystone 3034 retainer (project symbol `Puck:CoinCell_Holder`), crystal block retitled, notes 2 and 9 added. ERC 0; lint (scott#6) 0 on every check; netlist unchanged from rev A
 - [ ] Schematic graded: agent scorecard (FN, RD, with confidence) in `records/`, then Ty's blind grade
@@ -24,7 +24,8 @@
 - [ ] Radio range check: the nRF52840 DK advertising from the basement at +4 dBm (the new module's maximum), RSSI logged on a phone (Ty orders the DK). Estimate: likely through a wood floor, doubtful through concrete ([paper checks](../architecture/paper-checks.md))
 
 ## Changes
-- 2026-12-22: **Module changed to the MDBT42Q-512KV2 (nRF52832)** at Ty's request, so it can be soldered with an iron ([why](../architecture/parts.md)). Board redone: DRC 0 errors and 0 warnings (was 2), ERC 0, 0 unrouted. S1, S2, S7 and the enclosure fit rerun: P-2 worst case 1.15 → 1.07 y, new rule P-9 (transmit power), 0.36 mm over the module. R-6 flash limit eased from 1 MB to 512 KB. `lint_schematic` not rerun.
+- 2026-12-22: **Module changed to the MDBT42Q-512KV2 (nRF52832)** at Ty's request, so it can be soldered with an iron ([why](../architecture/parts.md)). Board redone: DRC 0 errors and 0 warnings (was 2), ERC 0, 0 unrouted. S1, S2, S7 and the enclosure fit rerun: P-2 worst case 1.15 → 1.07 y, new rule P-9 (transmit power), 0.36 mm over the module. R-6 flash limit eased from 1 MB to 512 KB. `lint_schematic` 0.
+- 2026-12-22: Part checks before ordering. L2 was a discontinued part: replaced. The debug header can be 5.13 mm tall in a 4.84 mm space: 0.6 mm pocket added to the cap. Still unread: DC-bias curves of C1 and C2.
 - 2026-12-22: Board routed at Ty's request, ahead of this gate ([layout](../architecture/stack-up.md)). 60 unrouted → 0, DRC 0 errors, ERC 0. LED and UART TX pins moved. Not ordered; the gate stays open.
 - 2026-12-04: gate 00 passed. Concept started: module and sensor research.
 - 2026-12-04: PRD drafted. Sensor: SHT41-AD1F (alt HDC3022). Module: MDBT50Q-1MV2 (alt BL54L15). The ST-Link cannot

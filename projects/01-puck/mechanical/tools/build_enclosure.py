@@ -25,7 +25,7 @@ PARAMS = [  # name, value, comment
     ("gap", "5 mm", "Room air behind the body (E-1)"),
 ]
 CELL = (3.0, -3.0)
-J1, SW1 = (1.4, 11.8, 7.36, 8.58, 4.47), (-8.4, 8.1, 7.8, 5.5, 1.65)     # x, y, dx, dy, height off the back
+J1, SW1 = (1.4, 11.8, 7.36, 8.58, 5.13), (-8.4, 8.1, 7.8, 5.5, 1.65)     # x, y, dx, dy, height off the back. J1: Harwin drawing 4.68 +/- 0.45, tallest
 BOSS = [(19.9, 6.6), (19.9, -6.6)]
 SUPPORT = [(16.2 * math.cos(math.radians(a)), 16.2 * math.sin(math.radians(a))) for a in (50, 130, 230, 300)]   # 300: clear of the clip's tab
 LED = (7.5, 0.0)
@@ -225,6 +225,7 @@ for p in SUPPORT:
     ext(bc, circle(*p, 1.2), "wall", "pcb_back - wall - 0.2 mm", JOIN, cap)
 ext(bc, box(-17.075, 0, 0.75, 5.0), "wall", "split_z + rim_h + 1.1 mm - wall", JOIN, cap)     # hook, inside the seal
 ext(bc, box(-17.45, 0, 1.5, 5.0), "split_z + rim_h + 0.1 mm", "1 mm", JOIN, cap)
+ext(bc, box(J1[0], J1[1], 7.6, 3.6), "wall - 0.6 mm", "0.6 mm", CUT, cap)                  # pocket over J1's pins: 0.9 mm wall left
 for a in (0, 120, 240):                                                                   # bayonet lugs
     ext(bc, sector(10.5, 12.55, a - 18, a + 18), "-3.05 mm", "3.15 mm", JOIN, cap)
     ext(bc, sector(12.5, 14.15, a - 18, a + 18), "-3.05 mm", "1.1 mm", JOIN, cap)
@@ -270,8 +271,9 @@ TOP = "pcb_back + pcb_t"
 ext(pc, box(xe + 8.0, 0, 16.0, 10.0), TOP, "2.2 mm", NEW, name="module")       # MDBT42Q-512KV2, tallest per its spec
 ext(pc, box(27.65, 0.75, 1.5, 1.5), TOP, "0.55 mm", NEW, name="sensor")
 ext(pc, box(*LED, 1.6, 2.6), TOP, "0.7 mm", NEW, name="led")
-for n, (x, y, dx, dy, h) in (("header", J1), ("reset", SW1)):
-    ext(pc, box(x, y, dx if n == "reset" else 6.4, dy if n == "reset" else 5.7), f"pcb_back - {h} mm", f"{h} mm", NEW, name=n)
+ext(pc, box(*SW1[:4]), f"pcb_back - {SW1[4]} mm", f"{SW1[4]} mm", NEW, name="reset")
+hd = ext(pc, box(*J1[:2], 6.85, 5.8), "pcb_back - 1.93 mm", "1.93 mm", NEW, name="header")            # body and tails, largest
+ext(pc, box(*J1[:2], 5.7, 1.7), f"pcb_back - {J1[4]} mm", f"{J1[4]} mm - 1.93 mm", JOIN, hd)          # pins
 ext(pc, circle(*CELL, 10.0), "pcb_back - 3.4 mm", "3.2 mm", NEW, name="cell")
 app.importManager.importToTarget(app.importManager.createSTEPImportOptions(HOLDER), root)
 hold = root.occurrences.item(root.occurrences.count - 1)

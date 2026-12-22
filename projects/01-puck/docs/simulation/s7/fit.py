@@ -14,7 +14,7 @@ SW1 = (7.80, 5.50)
 MODULE = (16.0, 10.0)           # length along x, width
 STRIP = 3.8
 EDGE = 0.5                      # courtyard to board edge
-H = dict(holder=4.0, header=4.47, module=2.2, c1206=1.6, pcb=1.6)
+H = dict(holder=4.0, header=4.68, module=2.2, c1206=1.6, pcb=1.6)
 WALL, GAP = 1.5, 0.5            # printed wall, clearance above and below
 SIDE = 1.5 + 0.5                # wall + board-to-wall clearance, each side
 STEP = 0.5
