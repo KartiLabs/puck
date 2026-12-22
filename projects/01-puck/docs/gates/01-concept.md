@@ -32,6 +32,7 @@
   - [ ] Stock checked on the lines marked so in the BOM
 
 ## Changes
+- 2026-12-22: **Ty is ordering the rev A boards** before the range test and the printed fit check: "we can always build a gateway for the sensor if it isn't strong connectivity - and additionally we can iterate on the fit up while we wait for the parts". Both checks stay open above; neither holds the order now. The gate itself is still open.
 - 2026-12-22: Release package made at Ty's request. Insert holes in the case 3.6 → 3.7 mm, to suit real M2.5 inserts. Foam gasket drawn. Board title block no longer says "not routed"; ENIG finish set. Copper, parts and nets unchanged.
 - 2026-12-22: **Module changed to the MDBT42Q-512KV2 (nRF52832)** at Ty's request, so it can be soldered with an iron ([why](../architecture/parts.md)). Board redone: DRC 0 errors and 0 warnings (was 2), ERC 0, 0 unrouted. S1, S2, S7 and the enclosure fit rerun: P-2 worst case 1.15 → 1.07 y, new rule P-9 (transmit power), 0.36 mm over the module. R-6 flash limit eased from 1 MB to 512 KB. `lint_schematic` 0.
 - 2026-12-22: Part checks before ordering. L2 was a discontinued part: replaced. The debug header can be 5.13 mm tall in a 4.84 mm space: 0.6 mm pocket added to the cap. DC-bias curves of C1 and C2 read: pass (S2). C2, C4, C5, C6 and C7 were being retired by Murata: replaced, same values and sizes.

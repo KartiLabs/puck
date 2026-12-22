@@ -16,7 +16,7 @@ with (HERE / "other-parts.csv").open(encoding="utf-8") as f:
     other = list(r)
 
 STATUS = {   # what was checked by web search on 2026-12-22, from docs/architecture/paper-checks.md
-    "U1": ("Hold: range test. Stock is thin", "One seller about two weeks out, others had none"),
+    "U1": ("Order first. Stock is thin", "One seller about two weeks out, others had none"),
     "U2": ("Listed in stock", "Hot air only. Keep dry until use"),
     "Y1": ("Listed in stock", ""), "Q1": ("Listed in stock", ""),
     "L2": ("In production", ""), "L3": ("In production", ""), "C8": ("In production", ""),

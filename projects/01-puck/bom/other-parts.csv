@@ -1,5 +1,5 @@
 Group,Ref,Description,Qty per Puck,Buy for 5,Maker,Part number,Status,Notes
-Boards,PCB,"Puck rev A bare board, 2 layers, 1.6 mm, ENIG",1,5,your board maker,hardware/fab/puck-rev-a-gerbers.zip,Hold: range test,Order settings are in the package guide
+Boards,PCB,"Puck rev A bare board, 2 layers, 1.6 mm, ENIG",1,5,your board maker,hardware/fab/puck-rev-a-gerbers.zip,Ty is ordering (2026-12-22),Order settings are in the package guide
 Printed parts,front_shell,"Front shell, PETG, warm white",1,5,print,mechanical/export/stl/front_shell.stl,Print one set first,Outside face down
 Printed parts,back_cap,"Back cap, PETG, warm white",1,5,print,mechanical/export/stl/back_cap.stl,Print one set first,Needs supports under the outside face
 Printed parts,wall_disc,"Wall disc, PETG, warm white",1,5,print,mechanical/export/stl/wall_disc.stl,Print one set first,Flat side down

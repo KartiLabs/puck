@@ -24,7 +24,7 @@ Part status comes from web searches on 2026-12-22, not live quotes. No prices: t
 | R1,R2 | Resistor, 10k, 0603 | 2 | 20 | Yageo | RC0603FR-0710KL | Common part, stock not checked |  |
 | R3,R4 | Resistor, 1k, 0603 | 2 | 20 | Yageo | RC0603FR-071KL | Common part, stock not checked |  |
 | SW1 | Reset switch | 1 | 7 | Panasonic | EVQPUL02K | Stock not checked |  |
-| U1 | BLE module, MDBT42Q-512KV2, nRF52832, 512 KB | 1 | 6 | Raytac | MDBT42Q-512KV2 | Hold: range test. Stock is thin | One seller about two weeks out, others had none |
+| U1 | BLE module, MDBT42Q-512KV2, nRF52832, 512 KB | 1 | 6 | Raytac | MDBT42Q-512KV2 | Order first. Stock is thin | One seller about two weeks out, others had none |
 | U2 | Temperature and humidity sensor, SHT45-AD1F, I2C 0x44 | 1 | 7 | Sensirion | SHT45-AD1F-R2 | Listed in stock | Hot air only. Keep dry until use |
 | Y1 | Crystal, 32.768kHz, CL 9 pF, 3.2 x 1.5 mm | 1 | 7 | Seiko Instruments | SC32S-9PF20PPM | Listed in stock |  |
 
@@ -32,7 +32,7 @@ Part status comes from web searches on 2026-12-22, not live quotes. No prices: t
 
 | Ref | What | Per Puck | Buy | Maker | Part number | Status | Notes |
 |---|---|---|---|---|---|---|---|
-| PCB | Puck rev A bare board, 2 layers, 1.6 mm, ENIG | 1 | 5 | your board maker | [puck-rev-a-gerbers.zip](../hardware/fab/puck-rev-a-gerbers.zip) | Hold: range test | Order settings are in the package guide |
+| PCB | Puck rev A bare board, 2 layers, 1.6 mm, ENIG | 1 | 5 | your board maker | [puck-rev-a-gerbers.zip](../hardware/fab/puck-rev-a-gerbers.zip) | Ty is ordering (2026-12-22) | Order settings are in the package guide |
 
 ## Printed parts
 

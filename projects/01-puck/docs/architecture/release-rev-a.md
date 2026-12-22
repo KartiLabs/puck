@@ -1,6 +1,6 @@
 # Puck rev A: what to order, print and build
 
-*2026-12-22. Files are ready; **nothing is ordered**. The boards wait for the basement range test and gate 01.*
+*2026-12-22. Files are ready, and **Ty decided to order the boards** without waiting for the range test or the printed fit check.*
 
 | For | File |
 |---|---|
@@ -15,8 +15,10 @@
 
 ## Order in this sequence
 1. **Now:** print one front shell, back cap, wall disc and `board_dummy`. Buy the inserts and screws. Check the fit by hand.
-2. **When the DK arrives:** basement range test at +4 dBm. If it is marginal, stop: the module, and so the board, changes.
-3. **After it passes and Ty passes gate 01:** order the module first, since stock is thin, then the boards and the rest.
+2. **Now too (Ty, 2026-12-22):** order the module first, since stock is thin, then the boards and the rest.
+3. **When the DK arrives:** basement range test at +4 dBm. If it is marginal, the answer is a gateway near the basement, not a new board.
+
+**The risk taken:** the case can still change while parts ship, but the board outline, the neck and the part positions cannot.
 
 ## Board order settings
 | Setting | Value |
