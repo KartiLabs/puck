@@ -33,12 +33,15 @@ LED = (7.5, 0.0)              # centre of the light well
 # ref: x, y, angle (KiCad, counter-clockwise), side, label position
 PLACE = {
     # front: module on the flat, antenna out
-    "U1": (FLAT + 7.75, 0, 90, "F", (-11.4, 7.2)),
-    "C4": (0.75, 2.82, 90, "F", (0.6, 5.2)),            # 100 nF, VDD pad level with pins 28 and 30
-    "C2": (2.75, 4.65, 90, "F", (4.95, 3.9)),
-    "Y1": (1.25, -2.9, 270, "F", (3.7, -2.9)),            # next to pins 17 and 18
-    "C5": (1.45, -5.9, 0, "F", (4.2, -5.9)),
-    "C6": (1.45, 0.0, 0, "F", (4.3, 0)),
+    "U1": (FLAT + 8.0, 0, 90, "F", (-11.4, 7.2)),
+    "C4": (-1.8, -7.4, 270, "F", (-1.8, -9.45)),         # 100 nF then 10 uF, below VDD pin 11
+    "C2": (0.05, -7.6, 270, "F", (1.9, -8.6)),
+    "L2": (-3.4, -7.4, 90, "F", (-3.4, -9.45)),          # DC-DC loop below pins 9 and 10
+    "L3": (-4.96, -7.4, 270, "F", (-4.96, -9.45)),
+    "C8": (-6.52, -7.4, 270, "F", (-6.52, -9.45)),
+    "Y1": (1.65, -3.15, 270, "F", (3.6, -4.6)),            # next to pins 13 and 14
+    "C5": (2.8, -6.3, 0, "F", (5.1, -6.3)),
+    "C6": (1.25, 1.0, 90, "F", (1.25, 3.1)),
     # front: power path runs right to left: Q1, JR1, C1, then the module
     "Q1": (10.0, 9.0, 180, "F", (13.2, 8.6)),
     "JR1": (6.0, 9.0, 180, "F", (6.0, 10.7)),
@@ -60,9 +63,9 @@ PLACE = {
     "SW1": (-8.4, 7.6, 0, "B", (-8.0, 4.5)),              # side push: the plunger faces the board edge
     # back: test points clear of the cell's exit path (x > -7)
     "TP1": (-11.0, 3.40, 0, "B", (-14.1, 3.4)), "TP2": (-11.0, 0.86, 0, "B", (-13.8, 0.86)),
-    "TP3": (-11.0, -1.68, 0, "B", (-13.8, -1.68)), "TP4": (-11.0, -4.22, 0, "B", (-13.8, -4.22)),
-    "TP5": (-11.0, -6.76, 0, "B", (-13.8, -6.76)), "TP6": (-11.0, -9.30, 0, "B", (-8.7, -11.0)),
-    "TP7": (8.0, 10.2, 0, "B", (8.0, 8.4)), "TP8": (11.2, 8.2, 0, "B", (11.5, 6.4)),    # UART, beside the header
+    "TP7": (-11.0, -1.68, 0, "B", (-13.8, -1.68)), "TP8": (-11.0, -4.22, 0, "B", (-13.8, -4.22)),
+    "TP3": (-11.0, -6.76, 0, "B", (-13.8, -6.76)), "TP6": (-11.0, -9.30, 0, "B", (-8.7, -11.0)),
+    "TP4": (8.0, 10.2, 0, "B", (8.0, 8.4)), "TP5": (11.2, 8.2, 0, "B", (11.5, 6.4)),    # bus, on its way from the module to the neck
 }
 
 TEXT = 0.8                    # label height, mm (exception to the 1.0 mm house rule: see puck.kicad_dru)
@@ -251,9 +254,9 @@ def mark(cx, cy, width):
         s.SetFilled(fill)
 
 
-mark(-5.6, -10.3, 7.2)
-silk("KartiLabs", -1.0, -9.4, 1.5, 0.22, left=True)
-silk("Puck rev A", -1.0, -11.7, 1.1, 0.17, left=True)
+mark(-5.2, -11.8, 6.0)
+silk("KartiLabs", -1.0, -11.0, 1.5, 0.22, left=True)
+silk("Puck rev A", -1.0, -12.9, 1.0, 0.16, left=True)
 
 # ---------------------------------------------------------------- parts
 comps, nets = netlist()
@@ -267,7 +270,7 @@ for name in sorted(set(nets.values())):
 for ref, (x, y, rot, side, text) in PLACE.items():
     c = comps[ref]
     lib, name = c["fp"].split(":")
-    f = pcbnew.FootprintLoad(str(LIB / f"{lib}.pretty"), name)
+    f = pcbnew.FootprintLoad(str(HW / "puck.pretty" if lib == "Puck" else LIB / f"{lib}.pretty"), name)
     f.SetFPID(pcbnew.LIB_ID(lib, name))
     f.SetReference(ref)
     f.SetValue(c["value"])

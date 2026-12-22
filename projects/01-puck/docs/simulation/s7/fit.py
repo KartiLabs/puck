@@ -2,7 +2,7 @@
 """S7: smallest board and body that hold Puck's real parts, for the industrial design concept.
 
 Standard library only. Sizes are KiCad 10 courtyards (mm) and 3D-model heights; the antenna strip is
-Raytac's MDBT50Q spec Ver. K section 2.3 (3.8 mm, no metal, full board width, every layer).
+Raytac's MDBT42Q spec Ver. I section 2.3 (3.8 mm, no metal, full board width, every layer).
 x runs from the antenna end (-) to the sensor neck (+). This is a packing check, not a placement.
 """
 import math
@@ -11,10 +11,10 @@ HOLDER = (23.74, 21.0)          # Keystone 3034 courtyard, clip to clip x open s
 CELL_R = 10.0
 J1 = (8.58, 7.36)               # 2x5 1.27 mm SMD header
 SW1 = (7.80, 5.50)
-MODULE = (15.5, 10.5)           # length along x, width
+MODULE = (16.0, 10.0)           # length along x, width
 STRIP = 3.8
 EDGE = 0.5                      # courtyard to board edge
-H = dict(holder=4.0, header=4.47, module=2.06, c1206=1.6, pcb=1.6)
+H = dict(holder=4.0, header=4.47, module=2.2, c1206=1.6, pcb=1.6)
 WALL, GAP = 1.5, 0.5            # printed wall, clearance above and below
 SIDE = 1.5 + 0.5                # wall + board-to-wall clearance, each side
 STEP = 0.5

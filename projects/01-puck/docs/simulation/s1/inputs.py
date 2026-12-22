@@ -1,7 +1,8 @@
 """S1 inputs. Every triplet is (best, typ, worst). Sources:
-  [PS]   nRF52840 Product Specification, docs.nordicsemi.com, Current consumption (sleep, CPU, radio)
+  [PS]   nRF52832 Product Specification v1.0, tables 18-22 (sleep, CPU + radio) and radio electrical specification
   [OPP]  Nordic Online Power Profiler for Bluetooth LE: nRF52840, 3.0 V, DC/DC, 0 dBm, non-connectable,
-         LFXO, s140 6.1.0. Nordic states it is typically within 5 % for reference parts.
+         LFXO, s140 6.1.0. Nordic states it is typically within 5 % for reference parts. Scaled to the nRF52832
+         by the CPU + 0 dBm TX current of the two chips, 9.6 / 8.1 mA [EST]: the profiler was not rerun.
   [SHT]  Sensirion SHT4x datasheet v7.3: measurement 320 µA x 6.9 ms (high repeatability), idle 0.08 µA,
          heater 20 mW = 6 mA typ / 10 mA max for 1 s
   [ENR]  Energizer CR2032 datasheets (Ultimate and EBC-4120F): capacity to 2.0 V, ~1 %/yr self-discharge,
@@ -13,13 +14,14 @@
 YEAR_S = 365.25 * 24 * 3600
 
 LOADS = {
-    # Sleep: [OPP] idle 2.7 µA (LFXO); [PS] 3.16 µA with all RAM retained + 0.23 µA LFXO; worst adds
-    # margin for Zephyr's RAM use and module leakage [EST].
-    "sleep": {"kind": "continuous_ua", "value": (2.7, 3.4, 5.0)},
-    # Advertising: [OPP] 9.77 µC (20 B data), 11.54 µC (31 B). Worst +30 % for Zephyr instead of the
-    # SoftDevice the OPP models [EST].
-    "advertising": {"kind": "charge_uc_per_event", "value": (9.77, 11.54, 15.0), "period_key": "adv_s"},
-    # Measurement: [SHT] 2.2 µC sensor + CPU wake and I2C transfer (TWIM current not in [PS]) [EST].
+    # Sleep: [PS] 1.9 µA with RTC and no RAM; + 0.3 µA to keep all 64 KB; worst adds margin for Zephyr and
+    # module leakage [EST].
+    "sleep": {"kind": "continuous_ua", "value": (1.9, 2.2, 4.0)},
+    # Advertising: [OPP] 9.77 µC (20 B data), 11.54 µC (31 B), x 9.6 / 8.1 for the nRF52832. Best is 0 dBm. Typ and
+    # worst are +4 dBm, which adds 2.2 mA [PS] over 3 x 0.376 ms on air = 2.5 µC. Worst +30 % for Zephyr instead
+    # of the SoftDevice the OPP models [EST].
+    "advertising": {"kind": "charge_uc_per_event", "value": (11.6, 16.2, 21.1), "period_key": "adv_s"},
+    # Measurement: [SHT] 2.2 µC sensor + CPU wake and I2C transfer (TWIM current not taken from [PS]) [EST].
     "measurement": {"kind": "charge_uc_per_event", "value": (5.0, 10.0, 25.0), "period_key": "meas_s"},
     "sensor_idle": {"kind": "continuous_ua", "value": (0.08, 0.08, 0.08)},
     # LED: 0.5 / 1 / 2 mA x 5 ms per advertisement, only while enabled (5 min after reset by default).

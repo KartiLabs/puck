@@ -1,10 +1,10 @@
-# S2 · Supply droop: results (2026-12-21)
+# S2 · Supply droop: results (2026-12-21, rerun 2026-12-22 for the nRF52832)
 
 Run: `python3 droop.py` (ngspice 47). Raw output and the full sweep: [results.txt](results.txt).
 The sweep is 5 cell states × 3 protection options × 5 capacitors × 4 load cases, 300 runs in all.
 
 ## Claim
-**P-3 holds** (VDD ≥ 1.8 V during every pulse, with a worn cell at 0 °C) **with two firmware rules and a
+**P-3 holds** (VDD ≥ 1.8 V during every pulse, with a worn cell at 0 °C) **with three firmware rules and a
 47 µF bulk capacitor. A Schottky diode is ruled out.**
 
 ## What the model found
@@ -12,10 +12,11 @@ The worn cell is S1's worst-case usable capacity: 175 mAh, about 70 Ω at 0 °C.
 
 | Case at 0 °C, worn cell, no series part | No capacitor | 47 µF | 220 µF |
 |---|---|---|---|
-| Advertising event (8.1 mA, 3.7 ms) | 2.18 V, passes | passes | passes |
+| Advertising event at +4 dBm (11.8 mA, 3.7 ms) | 1.92 V, passes | 2.05 V, passes | passes |
 | Heater, 10 mA max for 1 s | 2.05 V, passes | 2.05 V (too long for a capacitor to help) | same |
-| **Heater and advertising together** | **1.48 V, fails** | **fails** | passes |
-| Past end of life (240 Ω), advertising | **fails** | **passes** | passes |
+| **Heater and advertising together** | **1.22 V, fails** | **fails** | **1.78 V, fails** |
+| Past end of life (240 Ω), advertising at +4 dBm | **fails** | **1.55 V, fails** | passes |
+| Same, at 0 dBm (9.6 mA), with C1 and C2 (57 µF) | not run | 1.91 V, passes | not run |
 | Past end of life (240 Ω), heater | **fails** | fails | fails |
 
 - **A Schottky diode for reverse protection leaves no margin** on the 10 mA heater pulse at 0 °C: VDD bottoms
@@ -28,14 +29,16 @@ The worn cell is S1's worst-case usable capacity: 175 mAh, about 70 Ω at 0 °C.
 1. **P-7: no radio during a heater pulse.** Firmware schedules the heater between advertising events and
    holds advertising for 1 s. The overlap is the only case that fails with a cell of usable age.
 2. **P-8: the heater is gated on battery health.** Firmware measures VDD at the end of an advertising event
-   (the nRF52840's SAADC reads VDD directly). If it is below 2.3 V, the heater is skipped. That leaves the
+   (the nRF52832's SAADC reads VDD directly). If it is below 2.3 V, the heater is skipped. That leaves the
    reading invalid while condensed, and firmware reports "condensed" rather than a wrong RH value.
 3. **Bulk capacitor: 47 µF ceramic, X5R, rated 10 V, 1206.**
-   - It carries the advertising pulses past the end of the cell's rated life.
+   - With C2 it carries 0 dBm advertising pulses past the end of the cell's rated life.
    - The 10 V rating keeps our own 2× rule for 3.3 V and reduces DC-bias loss. The model already assumes
      only 60 % of nominal capacitance survives.
    - Ceramic means no measurable leakage (S1 rule 4).
-4. **Reverse protection: a P-MOSFET, or a holder that only accepts the cell one way round.** No Schottky.
+4. **P-9: +4 dBm only on a healthy cell.** Below 2.3 V at the end of an advertising event, firmware drops to 0 dBm.
+   At least 29 µF of C1 + C2 must then survive DC bias.
+5. **Reverse protection: a P-MOSFET, or a holder that only accepts the cell one way round.** No Schottky.
    Choosing between them is a gate 01 parts decision.
 
 ## Not covered
@@ -50,7 +53,7 @@ The worn cell is S1's worst-case usable capacity: 175 mAh, about 70 Ω at 0 °C.
 | | Confidence | Why |
 |---|---|---|
 | Before S2 | 50 % | Known coin-cell failure mode, nothing sized |
-| **After S2** | **70 %** | Every case passes with margin under the rules above. The cold resistance is an estimate, and the model is pessimistic on short pulses |
+| **After S2, and after the rerun** | **70 %** | Every case passes with margin under the rules above. The cold resistance is an estimate, and the model is pessimistic on short pulses |
 | After EVT | n/a | Emulate the cell with the bench supply and a series resistor (70 Ω and 240 Ω), then scope VDD through an advertising event and a heater pulse |
 
 ## EVT check

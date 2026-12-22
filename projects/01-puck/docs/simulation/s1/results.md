@@ -1,28 +1,28 @@
-# S1 · Battery life: results (2026-12-21)
+# S1 · Battery life: results (2026-12-21, rerun 2026-12-22 for the nRF52832)
 
 Run: `python3 battery_life.py` (standard library only). Raw output: [results.txt](results.txt).
 Inputs and their sources: [inputs.py](inputs.py).
 
 ## Claim
 **P-2 holds: ≥ 1 year on a CR2032 at 0 °C, with LEDs and heater included.**
-- Typical: **2.4 years**.
-- Worst case: **1.15 years**, with every input at its worst value at once.
+- Typical: **2.3 years** (2.4 with the nRF52840 at 0 dBm).
+- Worst case: **1.07 years** (was 1.15), with every input at its worst value at once.
 
 This holds only with the firmware rule below.
 
 ## What the model found
 | Scenario (0 °C, CR2032 unless noted) | Typical | Worst | Note |
 |---|---|---|---|
-| **Design case: heater at most once per 4 h** | **2.40 y** | **1.15 y** | Passes P-2 |
-| Heater every hour, all year | 2.31 y | **0.99 y** | **Fails P-2 in the worst case**: the heater alone is 2.8 µA |
-| LEDs left on (not the default) | 1.93 y | 0.81 y | Why the LEDs time out after 5 min |
-| Advertise every 1 s instead of 3 s | 1.21 y | 0.59 y | The advertising interval is the biggest lever |
-| Indoor 23 °C | 2.70 y | 1.36 y | |
-| Outdoor −21 °C, CR2032 | 1.73 y | **0.69 y** | Capacity extrapolated with no data (low confidence) |
-| Outdoor −21 °C, lithium AA (L91) | > 20 y | 10.9 y | Capacity unverified. The case for AA outdoors stands either way |
+| **Design case: heater at most once per 4 h** | **2.30 y** | **1.07 y** | Passes P-2 |
+| Heater every hour, all year | 2.22 y | **0.92 y** | **Fails P-2 in the worst case**: the heater alone is 2.8 µA |
+| LEDs left on (not the default) | 1.86 y | 0.76 y | Why the LEDs time out after 5 min |
+| Advertise every 1 s instead of 3 s | 0.99 y | 0.48 y | The advertising interval is the biggest lever |
+| Indoor 23 °C | 2.60 y | 1.27 y | |
+| Outdoor −21 °C, CR2032 | 1.65 y | **0.63 y** | Capacity extrapolated with no data (low confidence) |
+| Outdoor −21 °C, lithium AA (L91) | > 20 y | 10.2 y | Capacity unverified. The case for AA outdoors stands either way |
 
-Average current, typical: **≈ 8 µA**. That is advertising 3.9 µA (Nordic Online Power Profiler, 31 B data
-every 3 s), sleep 3.4 µA, and the rest under 1 µA.
+Average current, typical: **≈ 8 µA**. That is advertising 5.4 µA at +4 dBm (Nordic Online Power Profiler for the nRF52840, 31 B data
+every 3 s, scaled to the nRF52832), sleep 2.2 µA, and the rest under 1 µA.
 
 ## Design rules this sets
 1. **Firmware caps the heater at one 20 mW, 1 s pulse per 4 h** (configurable, never above once an hour).
@@ -36,7 +36,8 @@ every 3 s), sleep 3.4 µA, and the rest under 1 µA.
 
 ## Not covered
 - Radio current with Zephyr instead of the SoftDevice the profiler models (+30 % assumed in the worst case).
-- I²C transfer current (not in the nRF52840 spec): estimated.
+- The profiler was not rerun for the nRF52832: its advertising charge is scaled by the two chips' currents.
+- I²C transfer current: estimated.
 - Coin-cell capacity at 0 °C (interpolated from −10 °C and 20 °C curves) and at −21 °C (no data).
 - Whether the cell can supply the pulses at end of life. That is S2.
 
@@ -44,7 +45,8 @@ every 3 s), sleep 3.4 µA, and the rest under 1 µA.
 | | Confidence | Why |
 |---|---|---|
 | Before S1 (brief, arithmetic) | 55 % | Rough numbers, no heater |
-| **After S1** | **75 %** | Passes with every input at its worst, but sleep, measurement, Zephyr overhead and cold capacity are estimates |
+| After S1, nRF52840 | 75 % | Passes with every input at its worst, but sleep, measurement, Zephyr overhead and cold capacity are estimates |
+| **Rerun, nRF52832** | **70 %** | Still passes at the worst of everything, with less margin and a scaled advertising figure |
 | After EVT | n/a | Measure per-state current with the multimeter and a scope across a shunt, then rerun S1 with the measured values |
 
 ## EVT check

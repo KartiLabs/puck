@@ -2,7 +2,7 @@
 
 Run: `python3 fit.py` (standard library, about 13 s). Raw output: [results.txt](results.txt). It packs the
 real KiCad courtyards onto a board outline and keeps the antenna strip free of metal (3.8 mm, full width,
-every layer: Raytac MDBT50Q spec Ver. K, section 2.3). It is a packing check, not a placement.
+every layer: Raytac MDBT42Q spec Ver. I, section 2.3; rerun 2026-12-22 for that module, same 34 mm board). It is a packing check, not a placement.
 
 ## Claim
 **A 34 mm round board holds the parts, which gives a 53 × 40 × 12 mm body.** The 30 mm in H-5 was an
@@ -13,7 +13,7 @@ assumption, and it is too small once the reset button and debug header share the
 | Smallest round board: cell only / + reset / + reset and header | 28 / 31 / 32 mm |
 | Chosen board | 34 mm, for routing room |
 | Cell to antenna strip | 8.0 mm, with the cell 5.6 mm below the board centre |
-| Thickness with the header on the front / on the back / left off | 14.1 / 12.1 / 11.7 mm |
+| Thickness with the header on the front / on the back / left off | 14.1 / 12.3 / 11.8 mm |
 | 32 mm wall disc centred on the cell | Hidden behind the drop (1.4 mm inset); shows by 0.7 mm beside the round + lobe |
 
 Body width is the board plus 3 mm a side: 0.5 clearance, 1.5 wall and 1.0 for the seal and joint (estimate).

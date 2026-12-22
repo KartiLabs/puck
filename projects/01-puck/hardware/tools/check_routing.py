@@ -60,13 +60,22 @@ grid = [(-12.2 + i * 0.1, -5.2 + j * 0.1) for i in range(116) for j in range(105
 gnd = [p for f in b.GetFootprints() for p in f.Pads() if p.GetNetname() == "GND" and p.IsOnLayer(B)]    # ground pads are ground copper too
 on = lambda x, y: any(p.HitTest(pcbnew.VECTOR2I(pcbnew.FromMM(100 + x), pcbnew.FromMM(100 - y))) for p in gnd)
 v = sum(solid(B, *p) or on(*p) for p in grid) / len(grid)
-check("ground on the back under the module, share of area (limit 0.70)", round(v, 2), v >= 0.70)
-for l in (F, B):
-    a = sorted((fills[l].Outline(i).Area() / 1e12 for i in range(fills[l].OutlineCount())), reverse=True)
-    check(f"{b.GetLayerName(l)} ground: pieces, and share in the largest (limit 0.8)", (len(a), round(a[0] / sum(a), 2)), a[0] / sum(a) >= 0.8)
-for name, x, y in (("1, 2", -11.6, -4.65), ("15", -1.27, -4.8), ("32, 33", -1.27, 4.4), ("55", -12.17, 4.65)):                      # pad 55 has room for one: tracks beside it, antenna strip behind
+check("ground on the back under the module, share of area (limit 0.60)", round(v, 2), v >= 0.60)    # was 0.70 for the MDBT50Q, see stack-up.md
+v = sum(solid(B, *p) or on(*p) or solid(F, *p) for p in grid) / len(grid)
+check("ground on either side under the module, share of area (limit 0.80)", round(v, 2), v >= 0.80)
+a = sorted((fills[B].Outline(i).Area() / 1e12 for i in range(fills[B].OutlineCount())), reverse=True)
+check("B.Cu ground: pieces, and share in the largest (limit 0.8)", (len(a), round(a[0] / sum(a), 2)), a[0] / sum(a) >= 0.8)
+loose = []                                                      # the front is cut up by tracks: each piece must be tied to the back
+for i in range(fills[F].OutlineCount()):
+    o = pcbnew.SHAPE_POLY_SET(fills[F].Outline(i))
+    n = sum(net == "GND" and o.Collide(pcbnew.VECTOR2I(pcbnew.FromMM(100 + x), pcbnew.FromMM(100 - y)), pcbnew.FromMM(0.31)) for net, x, y in vias)
+    area = fills[F].Outline(i).Area() / 1e12
+    if n < (2 if area > 10 else 1):
+        loose.append((round(area, 1), n))
+check("front ground pieces short of vias, (mm2, vias) (limit: 2 vias, or 1 under 10 mm2)", loose, not loose)
+for name, x, y in (("1", -11.97, -4.6), ("12", -0.57, -4.2), ("24", -0.57, 4.2), ("39", -11.97, 4.6)):
     v = sum(n == "GND" and math.dist((x, y), (a, c)) < 2.5 for n, a, c in vias)
-    check(f"ground vias within 2.5 mm of module pad {name} (limit {1 if name == '55' else 2})", v, v >= (1 if name == "55" else 2))
+    check(f"ground vias within 2.5 mm of module pad {name} (limit 2)", v, v >= 2)
 bad = []
 for f in b.GetFootprints():
     for p in f.Pads():
@@ -75,7 +84,9 @@ for f in b.GetFootprints():
             continue
         for n, x, y in vias:
             (l, t), (r, d) = at(q.GetPosition()), at(q.GetEnd())
-            if math.hypot(max(l - x, x - r, 0), max(d - y, y - t, 0)) < 0.15 - 1e-6:   # the drill itself in the pad
+            gap = math.dist((x, y), at(p.GetPosition())) - (r - l) / 2 if p.GetShape() == pcbnew.PAD_SHAPE_CIRCLE else \
+                math.hypot(max(l - x, x - r, 0), max(d - y, y - t, 0))
+            if gap < 0.15 - 1e-6:   # the drill itself in the pad
                 bad.append(f"{f.GetReference()}.{p.GetNumber()}")
 check("via holes in soldered pads (limit 0)", bad, not bad)
 thin = {(t[0], round(t[2], 3)) for t in tracks if t[0] in ("VDD", "+BATT", "Net-(BT1-+)") and t[2] < 0.299 and max(t[3][0], t[4][0]) < 14}

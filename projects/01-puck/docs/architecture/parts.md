@@ -34,7 +34,7 @@ The heater is the largest single power risk, larger than the sensor itself.
 - A 200 mW, 1 s pulse draws about **60 mA**. Once an hour, that averages **≈ 17 µA**, close to the whole
   20 µA budget. At that peak, the cell's internal resistance makes a reset likely.
 - **Set by S1:** the 20 mW setting (6 mA), only when dew-point logic says condensation is likely, and at most
-  **once per 4 h** (P-6). At once an hour all year, the worst case falls to 0.99 years. A bulk capacitor sized by S2 carries the pulse.
+  **once per 4 h** (P-6). At once an hour all year, the worst case falls to 0.92 years. A bulk capacitor sized by S2 carries the pulse.
 - Readings are invalid while heating and until the temperature returns to its pre-heat value: about 1–2 min
   at 25 °C, longer when cold (Sensirion app note). Firmware skips those readings.
 
@@ -65,7 +65,28 @@ Sources:
 
 ## BLE module
 
-**Choice: Raytac MDBT50Q-1MV2 (nRF52840).** Alternate: **Ezurio BL54L15, MPN 453-00001 (nRF54L15).**
+**Choice: Raytac MDBT42Q-512KV2 (nRF52832)** (Ty, 2026-12-22). Alternate: **MDBT50Q-1MV2 (nRF52840)**, the choice until then.
+
+| | MDBT42Q-512KV2 (choice) | MDBT50Q-1MV2 (was the choice) |
+|---|---|---|
+| Hand soldering | Edge pads, 0.7 mm pitch: an iron works | 61 pads underneath: hot air or hot plate only |
+| Flash / RAM | 512 KB / 64 KB. Two OTA images should fit; a week of history (R-7) will be tight | 1 MB / 256 KB |
+| Max transmit power | +4 dBm | +8 dBm |
+| Long-range (coded) mode | No | Yes |
+| CPU + radio at 0 dBm, DC-DC | 9.6 mA | 8.1 mA |
+| Sleep with RTC | 1.9 µA with no RAM kept | see below |
+| Size | 16 × 10 × 2.2 mm | 15.5 × 10.5 × 2.05 mm |
+| FCC ID | SH6MDBT42Q | SH6MDBT50Q |
+
+Ty asked about the smaller MDBT42-P512KV2 (13.8 × 8.8 mm). It solders as easily, but its printed antenna is rated to 60 m in
+open space against over 80 m for the MDBT42Q-512KV2, and KiCad has no footprint for it.
+**If the basement range test at +4 dBm is marginal, go back to the MDBT50Q.** That board is commit 13d52e5.
+
+Sources: [MDBT42Q spec Ver. I](https://atta.szlcsc.com/upload/public/pdf/source/20230606/FB18335B9F71F74F0471C7DAFCFC23A0.pdf),
+[MDBT42 spec Ver. E](https://pdf.direnc.net/upload/nrf52832-bluetooth-modul-datasheet.pdf),
+[nRF52832 PS v1.0](https://cdn.sparkfun.com/datasheets/Wireless/Bluetooth/nRF52832_PS_v1.0.pdf).
+
+### The first comparison (2026-12-04), kept for the record
 The ST option (STM32WBA5MMG) is no longer needed: Ty chose the nRF52840 DK as the probe.
 
 | | MDBT50Q-1MV2 (choice) | BL54L15 (alternate) | STM32WBA5MMG (ST option) | Why it matters |

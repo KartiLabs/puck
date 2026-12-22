@@ -1,6 +1,6 @@
 # Paper checks before the concept gate
 
-*2026-12-22. Datasheets, arithmetic and one small simulation. No hardware yet.*
+*2026-12-22. Datasheets, arithmetic and one small simulation. No hardware yet. Updated the same day for the MDBT42Q-512KV2 (nRF52832).*
 Numbers: [`calc.py`](../simulation/paper-checks/calc.py), [`reversed.py`](../simulation/paper-checks/reversed.py).
 
 | Check | Result | Changed |
@@ -8,12 +8,12 @@ Numbers: [`calc.py`](../simulation/paper-checks/calc.py), [`reversed.py`](../sim
 | Debug cable pinout | Pass: matches the DK's P19 pin for pin | none |
 | Debug cable fit | **Failed, fixed:** the plug sat over the edge of the cell | J1 turned 90° and moved to (1.4, 11.8); 2.4 mm clear |
 | Debug header height | **Failed, fixed:** the usual Samtec FTSH-105-01 is 5.6 mm tall and the case has 4.84 mm | J1 is now a Harwin M50-3600542, about 4 mm |
-| Crystal | Pass: 12 pF is the crystal maker's own value for the nRF52840, with 10× start-up margin | Y1 is a Seiko SC-32S, 9 pF |
+| Crystal | Pass: 12 pF is Raytac's value. The 10× start-up margin was measured on an nRF52840, not the nRF52832 | Y1 is a Seiko SC-32S, 9 pF |
 | Reversed cell | Board safe on paper. The cell may short in the clip | "CR2032 + UP" printed beside it |
 | LEDs | Pass at 1 mA with typical parts; faint on a worn cell | Low-current LEDs chosen |
 | Radio range | Likely through a wood floor, doubtful through concrete | none; measure with the DK |
-| Hand assembly | Pass with hot air. Sensor data was on a hidden pad | SDA moved from pad 19 to edge pad 46 |
-| Parts list | 16 lines on the board plus the cell, 20 parts, all with part numbers | Fields added to the schematic |
+| Hand assembly | Pass. An iron reaches every module pad; only the sensor needs hot air | Module changed to the MDBT42Q-512KV2 |
+| Parts list | 19 lines on the board plus the cell, 23 parts, all with part numbers | Fields added to the schematic |
 
 ## Debug cable
 P19 pins 1 to 6 and 10 match J1. Pin 3 to ground selects the external board, and J1 grounds it
@@ -21,7 +21,7 @@ P19 pins 1 to 6 and 10 match J1. Pin 3 to ground selects the external board, and
 
 **Rules at the bench**
 1. **Leave the DK's solder bridge SB47 open.** Closed, it feeds 3 V into Puck, and into the cell through Q1.
-2. **Debug with at least 2.7 V on Puck.** The DK runs at 3 V, and an nRF52840 pin may not exceed VDD + 0.3 V.
+2. **Debug with at least 2.7 V on Puck.** The DK runs at 3 V, and an nRF52832 pin may not exceed VDD + 0.3 V.
 3. **FTDI: 3.3 V logic, 1 kΩ in series with its TXD lead, connected after Puck has power.** Otherwise it feeds the
    module through the RX pin.
 4. **J1 has no key.** Match the red wire to the "1" on the board. If the cable's pin 7 hole is plugged (Arm calls it
@@ -53,24 +53,24 @@ Vishay TLMO1000 (orange, 605 nm) and TLMS1000 (red), specified at 2 mA. With 1 k
 The glow through 0.6 mm of plastic is still untested. If it is too faint, fit 470 Ω and use the pin's high-drive mode.
 
 ## Bulk capacitor
-S2 needs about 23 µF to remain at 3 V. C1 and C2 total 57 µF, so 40 % must survive DC bias. Murata's
+S2 needs about 29 µF to remain at 3 V at 0 dBm on a worn-out cell. C1 and C2 total 57 µF, so 51 % must survive DC bias.
++4 dBm would need 38 µF, so firmware drops to 0 dBm on a weak cell (P-9). Murata's
 curve for C1 was not readable: check it before ordering.
 
 ## Radio range (R-4)
-An estimate from ITU-R P.1238 with 13 dB of guessed antenna, case and fading loss. Margin above −95 dBm:
+An estimate from ITU-R P.1238 with 13 dB of guessed antenna, case and fading loss. Margin above −96 dBm, at 0 / +4 dBm:
 
 | Distance, one floor | Wood | Concrete |
 |---|---|---|
-| 5 m | +19 dB | +3 dB |
-| 10 m | +10 dB | −6 dB |
-| 15 m | +5 dB | −11 dB |
+| 5 m | +20 / +24 dB | +4 / +8 dB |
+| 10 m | +11 / +15 dB | −5 / −1 dB |
+| 15 m | +6 / +10 dB | −10 / −6 dB |
 
-This does not pass R-4: only the DK test can. +8 dBm adds 8 dB but raises the radio current from 4.8 to 14.8 mA, so S2 would
-need a rerun. A Bluetooth proxy in the basement also solves it.
+This does not pass R-4: only the DK test can. +4 dBm is this module's maximum, and it has no
+long-range mode. The nRF52840 module could send at +8 dBm. A Bluetooth proxy in the basement also solves it.
 
 ## Hand assembly (H-2)
-- **Module:** 18 of the 20 pads in use are at the edge. The other two are nRESET and SWO. If they fail, programming still works, but the
-  reset button may not. It needs hot air with flux, or a hot plate.
+- **Module:** every pad in use is on the edge, 1.4 mm long at 0.7 mm pitch, and sticks out 0.3 mm. An iron with flux works.
 - **Sensor:** hot air only. Don't wash the board: Sensirion warns about board wash and cleaning for the membrane version. Use no-clean flux.
 - **Order:** front with hot air, then the back with an iron, then the breakaway frame.
 - Everything else is 0603 or larger.
@@ -80,7 +80,8 @@ Checked by web search, not a live quote.
 
 | Part | Status |
 |---|---|
-| Module MDBT50Q-1MV2 | **Listed active, but stock looks thin.** Confirm before layout. The PCB-antenna version, MDBT50Q-P1MV2, is the same size with slightly less range; compare its pads and antenna area first |
+| Module MDBT42Q-512KV2 | Listed active with stock on a parts site, undated. Confirm before ordering. The PCB-antenna version, MDBT42Q-P512KV2, has the same pads and size with less range |
+| L2, L3, C8 (DC-DC) | L2 is rated 50 mA. L3 and C8 not checked against a datasheet |
 | Sensor, crystal, Q1 | Active and in stock at several sellers |
 | Switch, header, LEDs, clip, C1, C5/C6 | Not checked for stock |
 

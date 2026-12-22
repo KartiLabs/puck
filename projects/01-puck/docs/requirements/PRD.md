@@ -22,7 +22,7 @@ Limits marked † were proposed by the agent, not stated by Ty. Confirm or chang
 | R-3 | Payload documented | Format and GATT service written down for the app project | review |
 | R-4 | Range | Received by a phone one floor up from the basement, RSSI logged | B: dev kit before layout, then Puck |
 | R-5 | Configuration service | GATT service: interval, LED enable, heater policy, history download | B |
-| R-6 *(nice)* | BLE OTA | Dual-image update over BLE; module flash ≥ 1 MB | B |
+| R-6 *(nice)* | BLE OTA | Dual-image update over BLE; both images fit the module's 512 KB (was ≥ 1 MB; eased with the module change, 2026-12-22) | B |
 | R-7 *(Open)* | History on device | 7 days of 60 s readings kept and downloadable | B |
 
 ## Power
@@ -35,6 +35,7 @@ Limits marked † were proposed by the agent, not stated by Ty. Confirm or chang
 | P-6 | Heater duty | Firmware caps the heater at one 20 mW, 1 s pulse per 4 h (configurable, never above 1 per hour) | S1, review |
 | P-7 | No radio during heater | Firmware never advertises during a heater pulse | S2, review, B: forced-overlap test build |
 | P-8 | Heater gated on battery | Heater skipped if VDD at the end of an advertising event is < 2.3 V; RH reported as "condensed" | S2, B |
+| P-9 | Transmit power | +4 dBm while VDD at the end of an advertising event is ≥ 2.3 V, 0 dBm below that | S2, B |
 | P-5 | Measurable | Series jumper in the battery line; test points for supply and ground | review |
 
 ## Hardware, assembly, mechanical

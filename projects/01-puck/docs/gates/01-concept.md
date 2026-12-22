@@ -6,24 +6,25 @@
 - [x] Block diagram: `docs/architecture/block-diagram.md` (2026-12-21)
 - [ ] Key parts with alternates: `docs/architecture/parts.md` (sensor and module drafted; holder, bulk capacitor and reverse protection wait on S2)
 - [ ] Simulations S1–S4 and S6 run, with confidence before and after: `docs/simulation/`
-  - [x] S1 battery life (2026-12-21: typ 2.4 y, worst 1.15 y with the heater capped; confidence 55 → 75 %, [results](../simulation/s1/results.md)): ≥ 1 year on a CR2032 at 0 °C, including LED and heater duty; −21 °C case for the outdoor variant
-  - [x] S2 supply droop (2026-12-21: passes with 47 µF and rules P-7/P-8; no Schottky; confidence 50 → 70 %, [results](../simulation/s2/results.md)): above brown-out during radio and heater pulses, worn cell, 0 °C and −21 °C
+  - [x] S1 battery life (2026-12-21: rerun 2026-12-22 for the nRF52832: typ 2.3 y, worst 1.07 y with the heater capped; confidence 55 → 70 %, [results](../simulation/s1/results.md)): ≥ 1 year on a CR2032 at 0 °C, including LED and heater duty; −21 °C case for the outdoor variant
+  - [x] S2 supply droop (2026-12-21: rerun 2026-12-22 for the nRF52832: passes with 47 µF and rules P-7/P-8/P-9; no Schottky; confidence 50 → 70 %, [results](../simulation/s2/results.md)): above brown-out during radio and heater pulses, worn cell, 0 °C and −21 °C
   - [x] S3 measurement error budget (2026-12-21: passes on standoff mounts; pipe mounts need SHT45; flat back fails; confidence 50 → 65 %, [results](../simulation/s3/results.md))
   - [x] S4 thermal response and self-heating (2026-12-21: self-heat ≤ 0.003 °C; response 2.7 min typ / 24 min worst with a sensor pocket and thin neck, [results](../simulation/s4/results.md))
   - [x] S6 enclosure mechanics (2026-12-21: detent 8 × 1.0 mm arm at 1.41 % strain; bayonet clearance 0.45 mm; foam gasket on prints; screw hole; confidence 50 → 70 %, [results](../simulation/s6/results.md))
-- [x] Schematic: ERC clean (or each item explained), `lint_schematic` all zero, every capacitor rated with margin
+- [ ] Schematic, reopened for rev C (lint not rerun): ERC clean (or each item explained), `lint_schematic` all zero, every capacitor rated with margin
   - 2026-12-21, rev A: ERC 0 (proven to fire). Lint: overlap 9 and signal_flow 2, all false positives (see the scorecard); every other check 0. With the fixed lint in KartiLabs/scott#6 every check reads 0 (rerun 2026-12-21). Ticked 2026-12-22: scott#6 is merged
   - 2026-12-21, rev B: BT1 drawn as the Keystone 3034 retainer (project symbol `Puck:CoinCell_Holder`), crystal block retitled, notes 2 and 9 added. ERC 0; lint (scott#6) 0 on every check; netlist unchanged from rev A
 - [ ] Schematic graded: agent scorecard (FN, RD, with confidence) in `records/`, then Ty's blind grade
   - Agent: `records/schematic-rev-a-agent.yml` (FN 3, RD 4). Ty: `records/schematic-rev-a-ty.yml` (FN 2, RD 4.5), both within one point; FN bias +1 (agent too kind), lessons L-007 and L-008. Not fully blind. Rev B fixes both (2026-12-21); Ty to look again
 - [x] Hand-assembly check: every part placeable with hot air or an iron, passives 0603 (2026-12-22, [paper checks](../architecture/paper-checks.md))
 - [ ] BOM line count and part availability. Cost is private (Karti Ops); none here
-  - 2026-12-22: 16 lines plus the cell, every line has a part number. Module stock looks thin: confirm before ticking
+  - 2026-12-22: 16 lines plus the cell, every line has a part number. With the MDBT42Q: 19 lines plus the cell. Confirm stock before ticking
 - [x] Industrial design concept: `docs/architecture/id-concept.html` (drafted 2026-12-21; second version 2026-12-22: three shapes at real size, drop recommended). **Ty signed off the appearance** (2026-12-22): drop, 53 × 40 × 12 mm, Mist, floating wall disc, hidden glow
 - [ ] Enclosure concept: `docs/architecture/enclosure-concept.md` (drafted 2026-12-22 with a Fusion model, exports and fit check; Ty accepted the back cap 2026-12-22, and the board floorplan fits it. Tick when Ty has looked at both)
-- [ ] Radio range check: the nRF52840 DK advertising from the basement, RSSI logged on a phone (Ty orders the DK). Estimate: likely through a wood floor, doubtful through concrete ([paper checks](../architecture/paper-checks.md))
+- [ ] Radio range check: the nRF52840 DK advertising from the basement at +4 dBm (the new module's maximum), RSSI logged on a phone (Ty orders the DK). Estimate: likely through a wood floor, doubtful through concrete ([paper checks](../architecture/paper-checks.md))
 
 ## Changes
+- 2026-12-22: **Module changed to the MDBT42Q-512KV2 (nRF52832)** at Ty's request, so it can be soldered with an iron ([why](../architecture/parts.md)). Board redone: DRC 0 errors and 0 warnings (was 2), ERC 0, 0 unrouted. S1, S2, S7 and the enclosure fit rerun: P-2 worst case 1.15 → 1.07 y, new rule P-9 (transmit power), 0.36 mm over the module. R-6 flash limit eased from 1 MB to 512 KB. `lint_schematic` not rerun.
 - 2026-12-22: Board routed at Ty's request, ahead of this gate ([layout](../architecture/stack-up.md)). 60 unrouted → 0, DRC 0 errors, ERC 0. LED and UART TX pins moved. Not ordered; the gate stays open.
 - 2026-12-04: gate 00 passed. Concept started: module and sensor research.
 - 2026-12-04: PRD drafted. Sensor: SHT41-AD1F (alt HDC3022). Module: MDBT50Q-1MV2 (alt BL54L15). The ST-Link cannot

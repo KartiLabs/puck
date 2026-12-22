@@ -267,7 +267,7 @@ def board(s):
 
 ext(pc, board, "pcb_back", "pcb_t", NEW, name="pcb")
 TOP = "pcb_back + pcb_t"
-ext(pc, box(xe + 7.75, 0, 15.5, 10.5), TOP, "2.06 mm", NEW, name="module")
+ext(pc, box(xe + 8.0, 0, 16.0, 10.0), TOP, "2.2 mm", NEW, name="module")       # MDBT42Q-512KV2, tallest per its spec
 ext(pc, box(27.65, 0.75, 1.5, 1.5), TOP, "0.55 mm", NEW, name="sensor")
 ext(pc, box(*LED, 1.6, 2.6), TOP, "0.7 mm", NEW, name="led")
 for n, (x, y, dx, dy, h) in (("header", J1), ("reset", SW1)):

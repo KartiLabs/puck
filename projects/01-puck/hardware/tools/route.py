@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Route the Puck floorplan. Run with KiCad's Python after gen_floorplan.py, with KiCad closed. Needs clang++.
 
-The neck, the tongue and the two hidden module pads are drawn by hand below; router.cpp does the rest under these rules.
+The neck, the tongue, the crystal and the DC-DC loop are drawn by hand below; router.cpp does the rest under these rules.
 Then the ground is poured on both sides and stitched. OVERWRITES the tracks in puck.kicad_pcb: once the board has been
 edited by hand in KiCad, do not run it again.
 """
@@ -52,15 +52,24 @@ track("VDD", F, N, (14.2, -3.83), (15.1, -2.93), (15.1, -1.1), (15.27, -0.93), (
 track("VDD", F, N, (27.1, -1.0), (27.6, -0.35), (28.35, -0.35), (28.5, -0.2), (28.5, 0.35))
 track("GND", F, N, (28.5, 1.15), (28.6, 1.15), (28.83, 0.92), (28.83, -0.85), (28.43, -1.25))
 via("GND", 15.0, 1.5)
-# ---- module pads 40 and 47 sit behind the edge row: thin escapes between the edge pads
-track("/nRESET", F, N, (-5.07, 3.75), (-5.07, 5.4))
-track("/SWO", F, N, (-8.27, 3.75), (-8.27, 5.4))
+# ---- the module's supply and its DC-DC loop: DCC, L2, L3, C8 and back into DEC4
+U1 = {p.GetNumber(): p.GetNetname() for p in board.FindFootprintByReference("U1").Pads()}
+MID = next(p.GetNetname() for p in board.FindFootprintByReference("L2").Pads() if p.GetNumber() == "1")
+track("VDD", F, 0.3, (-2.67, -4.6), (-2.67, -5.55), (-1.8, -6.42), (-1.8, -6.62))
+track("VDD", F, 0.4, (-1.8, -6.62), (0.05, -6.65))
+track(U1["10"], F, 0.3, (-3.37, -4.6), (-3.4, -6.61))
+track(MID, F, 0.3, (-3.4, -8.19), (-4.96, -8.19))
+track(U1["9"], F, 0.3, (-4.07, -4.6), (-4.07, -5.72), (-4.96, -6.61), (-6.52, -6.62))
+
+for x, y in ((-9.9, -5.75), (-11.0, 5.75)):                    # second ground via at each antenna-end corner (Raytac 2.3)
+    via("GND", x, y, keep=False)
+    shapes.extend(("reserved", l, x, y, x, y, 0.5) for l in (0, 1))   # 0.5 mm between holes, ground vias too
 
 # ---- the crystal: short, direct, front only
-track("/XL1", F, 0.15, (-1.27, -3.2), (-0.6, -3.2), (0.35, -4.15), (1.25, -4.15))
-track("/XL1", F, 0.15, (0.67, -4.15), (0.67, -5.9))
-track("/XL2", F, 0.15, (-1.27, -2.4), (-0.4, -2.4), (0.35, -1.65), (1.25, -1.65))
-track("/XL2", F, 0.15, (0.67, -1.65), (0.67, 0))
+track("/XL1", F, 0.15, (-0.57, -3.5), (0.35, -3.5), (1.25, -4.4), (1.65, -4.4))
+track("/XL1", F, 0.15, (2.02, -4.4), (2.02, -6.3))
+track("/XL2", F, 0.15, (-0.57, -2.8), (0.35, -2.8), (1.25, -1.9), (1.65, -1.9))
+track("/XL2", F, 0.15, (1.25, -1.9), (1.25, 0.22))
 
 # ---- power crosses SCL behind R1, outside the battery clip; the clip's own net comes up beside it
 via("VDD", 13.9, 3.1)
@@ -73,7 +82,7 @@ track("Net-(BT1-+)", B, 0.4, (13.2, 5.0), (13.2, -0.4), (13.6, -0.8))
 
 # ---- the router's rules
 WIDTH = {"VDD": 0.3, "+BATT": 0.4, "Net-(BT1-+)": 0.4}
-STUB = {"/nRESET": (-5.07, 3.75), "/SWO": (-8.27, 3.75)}
+DRAWN = {("R1", "1"), ("U1", "11"), ("C4", "1")}                  # already joined by hand to a pad the router knows
 lines, padlines, gnd = [], [], 0
 order = ["Net-(D1-A)", "Net-(D2-A)", "Net-(BT1-+)", "+BATT", "VDD", "/LED_TX", "/LED_FAULT", "/SWDIO", "/SWDCLK",
          "/SWO", "/nRESET", "/UART_TX", "/UART_RX", "/SCL", "/SDA"]
@@ -96,17 +105,13 @@ for ref, p in allpads:
         name = f"GND{gnd}"
         lines.append(f"NET {name} 0.125 1")
         padlines.append(f"PAD {name} 0 {r[0] + .1} {r[1] + .1} {r[2] - .1} {r[3] - .1}")
-    elif net in order and c[0] < 15 and (ref, p.GetNumber()) != ("R1", "1"):
-        if net in STUB and ref == "U1":
-            x = STUB[net][0]
-            padlines.append(f"PAD {net} 0 {x - .05} 5.35 {x + .05} 5.45")
-        else:
-            m = 0.15 * (r[2] - r[0]) if p.GetShape() == pcbnew.PAD_SHAPE_CIRCLE else 0.1   # stay on a round pad's copper
-            padlines.append(f"PAD {net} {l} {r[0] + m} {r[1] + m} {r[2] - m} {r[3] - m}")
-            if (ref, p.GetNumber()) == ("R2", "1"):
-                padlines.append("MORE VDD 0 13.8 -4.1 14.6 -3.6")
-            if ref == "BT1" and c[0] > 0:
-                padlines.append(f"MORE {net} 0 13.1 4.9 13.3 5.1")
+    elif net in order and c[0] < 15 and (ref, p.GetNumber()) not in DRAWN:
+        m = 0.15 * (r[2] - r[0]) if p.GetShape() == pcbnew.PAD_SHAPE_CIRCLE else 0.1   # stay on a round pad's copper
+        padlines.append(f"PAD {net} {l} {r[0] + m} {r[1] + m} {r[2] - m} {r[3] - m}")
+        if (ref, p.GetNumber()) == ("R2", "1"):
+            padlines.append("MORE VDD 0 13.8 -4.1 14.6 -3.6")
+        if ref == "BT1" and c[0] > 0:
+            padlines.append(f"MORE {net} 0 13.1 4.9 13.3 5.1")
     if (ref, p.GetNumber()) == ("BT1", "2"):                     # the cell's bare contact: ground vias may land in it
         continue
     if p.GetShape() == pcbnew.PAD_SHAPE_CIRCLE:
@@ -119,15 +124,15 @@ padlines = [x.replace("S GND ", "S GND1 ") for x in padlines]
 rules = [
     "BAN 7 -17.5 -17.5 -12.37 17.5",                            # antenna strip
     "BAN 7 15.5 -17.5 17.5 17.5",                               # neck
-    "BAN 1 -16.2 -4.3 -1.62 3.35",                              # front, under the module: nothing but its pads
-    "BAN 4 -16.2 -5.3 -0.7 3.35",
-    "BAN 1 -0.6 -4.6 2.4 -1.1",                                 # front, under the crystal
-    "BAN 1 -3.4 3.35 -1.62 5.3",
-    "BAN 4 -16.2 3.35 -0.7 5.3",
+    "BAN 1 -16.2 -3.9 -1.3 3.9",                                # front, under the module: nothing but its pads
+    "BAN 4 -16.2 -5.35 0.2 5.35",
+    "BAN 1 0.2 -4.95 2.9 -1.3",                                 # front, under the crystal
+    "BAN 1 -7 -8.4 -2.7 -5.4",                                  # front, inside the DC-DC loop
     "DISC 1 3 -3 10.2",                                         # back, under the cell: ground only
     "BAN 8 -7.9 -14.5 13.9 2.5", "BAN 8 -5.8 2.5 11.8 4.7", "BAN 8 -8.9 -5.6 14.7 -0.2",   # back, under the clip's metal
     "COST 1 -12.4 -5.3 -0.7 5.3",                               # back, under the module: keep the ground whole
     "COST 1 -7 -17 13 -3",
+    "COST 0 -12.4 -17 15 -8.9",                                 # front, below the module: do not ring the ground with the bus
 ]
 for a in (50, 130, 230, 300):
     rules.append(f"DISC 0 {16.2 * math.cos(math.radians(a))} {16.2 * math.sin(math.radians(a))} 1.5")
@@ -190,22 +195,31 @@ contact = lambda l, x, y: l == B and math.dist((x, y), (3, -3)) < 8.4       # th
 solid = lambda x, y: all(contact(l, x, y) or z.GetFilledPolysList(l).Contains(V(x + d * 0.32 * math.cos(k * math.pi / 6), y + d * 0.32 * math.sin(k * math.pi / 6)))
                          for l, z in zones.items() for k in range(12) for d in (0, 1)) and \
     not any(q.Contains(V(x + 0.32 * math.cos(k * math.pi / 6), y + 0.32 * math.sin(k * math.pi / 6))) for q in padboxes for k in range(12))
-for gx, gy in ((-11.6, -4.65), (-1.27, -4.8), (-1.27, 4.4), (-12.17, 4.65)):   # two vias beside each module ground pad group
+for gx, gy in ((-11.97, -4.6), (-0.57, -4.2), (-0.57, 4.2), (-11.97, 4.6)):   # two vias beside each module ground pad group
     spots = sorted((math.dist((gx, gy), (gx + i / 10, gy + j / 10)), gx + i / 10, gy + j / 10) for i in range(-25, 26) for j in range(-25, 26))
     for d, x, y in spots:
         if sum(math.dist((gx, gy), h) < 2.5 for h in gv) >= 2:
             break
-        if d < 2.5 and not (-16.2 < x < -0.7 and abs(y) < 5.35) and all(math.dist((x, y), h) >= 0.8 for h in holes) and solid(x, y):
+        if d < 2.5 and not (-16.2 < x < 0.2 and abs(y) < 5.35) and all(math.dist((x, y), h) >= 0.8 for h in holes) and solid(x, y):
             via("GND", x, y); holes.append((x, y)); gv.append((x, y)); added += 1
 for iy in range(-32, 33):                                       # a via wherever both pours are solid and none is within 2.6 mm
     for ix in range(-25, 31):
         x, y = ix * 0.5, iy * 0.5
-        if -16.2 < x < -0.4 and abs(y) < 5.6 or any(math.dist((x, y), h) < 2.6 for h in holes):
+        if (-16.2 < x < 0.4 and abs(y) < 5.6 and not (-9 < x < -1.8 and abs(y) < 3.3)) or any(math.dist((x, y), h) < 2.6 for h in holes):
             continue
-        ring = [(x + 0.42 * math.cos(k * math.pi / 6), y + 0.42 * math.sin(k * math.pi / 6)) for k in range(12)] + [(x, y)]
-        if all(z.GetFilledPolysList(l).Contains(V(*p)) for l, z in zones.items() for p in ring) and \
-                not any(q.Contains(V(*p)) for q in padboxes for p in ring):
+        if solid(x, y):
             via("GND", x, y); holes.append((x, y)); added += 1
+filler.Fill(board.Zones())
+front = zones[F].GetFilledPolysList(F)
+for i in range(front.OutlineCount()):                           # every front piece over 10 mm2 gets a second way down
+    o = pcbnew.SHAPE_POLY_SET(front.Outline(i))
+    ties = sum(o.Collide(V(*h), mm(0.31)) for h in holes)
+    if front.Outline(i).Area() / 1e12 < 10 or ties >= 2:
+        continue
+    for x, y in ((ix * 0.2, iy * 0.2) for iy in range(-80, 81) for ix in range(-62, 76)):
+        if ties < 2 and o.Contains(V(x, y)) and all(math.dist((x, y), h) >= 0.8 for h in holes) and solid(x, y) \
+                and not (-16.2 < x < 0.4 and abs(y) < 5.6):
+            via("GND", x, y); holes.append((x, y)); added += 1; ties += 1
 board.BuildConnectivity()
 left = lambda: board.GetConnectivity().GetUnconnectedCount(False)
 base = left()

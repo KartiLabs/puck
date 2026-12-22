@@ -7,10 +7,11 @@ Model (deliberately pessimistic):
   bulk      = ceramic capacitor, effective value after DC-bias derating, with ESR.
   load      = rectangular current pulses: one whole advertising event at the compounded CPU + TX peak,
               and the SHT41 heater pulse, alone and overlapping an advertising event.
-Pass limit: VDD never below 1.8 V (nRF52840 minimum 1.7 V + 0.1 V margin; SHT41 runs to 1.08 V).
+Pass limit: VDD never below 1.8 V (nRF52832 minimum 1.7 V + 0.1 V margin; SHT41 runs to 1.08 V).
 
 Sources:
-  [PS]  nRF52840 PS, Compounded current IS0: CPU from flash + TX 0 dBm, DC/DC = 8.1 mA. VDD min 1.7 V.
+  [PS]  nRF52832 PS v1.0, IS0: CPU from flash + TX 0 dBm, DC/DC = 9.6 mA; + 2.2 mA for +4 dBm (7.5 against 5.3 mA).
+        VDD min 1.7 V.
   [OPP] Nordic Online Power Profiler: advertising event 3.71 ms (31 B data).
   [SHT] SHT4x datasheet v7.3: heater 20 mW, 1 s: 6 mA typ, 10 mA max.
   [ENR] Energizer CR2032 pulse-resistance graph at 21 °C (read off a graph): ~13 Ω fresh, ~35 Ω at
@@ -29,7 +30,7 @@ from pathlib import Path
 
 V_LIMIT = 1.8
 VOC = 2.75                        # [EST] near end of life; a fresh cell is ~3.0-3.2 V
-ADV_I, ADV_T = 8.1e-3, 3.71e-3    # [PS] IS0, [OPP] event length (whole event at peak: pessimistic)
+ADV_I, ADV_T = 11.8e-3, 3.71e-3   # [PS] IS0 at +4 dBm, [OPP] event length (whole event at peak: pessimistic)
 HEAT_I = {"typ": 6e-3, "max": 10e-3}   # [SHT]
 HEAT_T = 1.0
 DCBIAS = 0.6                      # [EST] X5R at 3 V keeps ~60 % of nominal; check the vendor curve

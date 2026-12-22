@@ -31,7 +31,7 @@ The cost: two small screws and a screwdriver at each battery change, about every
 | Cap wall | 1.5 |
 | Space behind the board: clip 4.0, header 4.5 | 4.84 |
 | Board | 1.6 |
-| Module 2.06, clearance 0.5 | 2.56 |
+| Module 2.2 at most, clearance 0.36 | 2.56 |
 | Front wall (0.6 over the status light) | 1.5 |
 
 ## Moisture at the sensor
@@ -81,7 +81,7 @@ and extra sleep current, then inspect the joints for corrosion.
 | Cap tilts out on its hook | Clear to 12° |
 | Bayonet | Goes on 60° off, turns home, holds when pulled |
 | Outline | Nothing crosses the signed-off drop |
-| Tightest gaps | Header to cap 0.37 mm, switch to cap 0.36 mm, module to shell 0.5 mm |
+| Tightest gaps | Header to cap 0.37 mm, switch to cap 0.36 mm, module to shell 0.36 mm |
 
 It caught six faults on the way: the switch under the clip's folded corner, a post on the clip's tab, a straight
 hook in a curved wall, the partition poking through the side wall, 0.1 mm at the tongue's corners, and 0.23 mm

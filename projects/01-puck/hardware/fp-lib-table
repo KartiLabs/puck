@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Puck")(type "KiCad")(uri "${KIPRJMOD}/puck.pretty")(options "")(descr "Puck project footprints"))
+)

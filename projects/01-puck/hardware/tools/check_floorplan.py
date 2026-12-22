@@ -38,9 +38,13 @@ def check(name, value, ok, unit="mm"):
         fails.append(name)
 
 
-check("C4 to module VDD pin 28 (limit 2)", gap(pads("C4", "1"), pads("U1", "28")), gap(pads("C4", "1"), pads("U1", "28")) <= 2)
+for name, part, num, pin in (("C4 to module VDD", "C4", "1", "11"), ("C2 to module VDD", "C2", "1", "11"), ("L2 to module DCC", "L2", "2", "10"),
+                             ("L3 to module DEC4", "L3", "1", "9"), ("C8 to module DEC4", "C8", "1", "9")):
+    lim = 3 if part == "C2" else 2                              # 10 uF bulk stands behind the 100 nF
+    v = gap(pads(part, num), pads("U1", pin))
+    check(f"{name} pin {pin} (limit {lim})", v, v <= lim)
 check("C7 to sensor VDD pin 3 (limit 2)", gap(pads("C7", "1"), pads("U2", "3")), gap(pads("C7", "1"), pads("U2", "3")) <= 2)
-for pin, num in (("17", "1"), ("18", "2")):
+for pin, num in (("13", "1"), ("14", "2")):
     v = gap(pads("Y1", num), pads("U1", pin))
     check(f"crystal to pin {pin} (limit 3)", v, v <= 3)
 real = {k: p for k, p in P.items() if not k[0].startswith("MB")}
@@ -79,6 +83,6 @@ v, k = min((math.hypot(max(mm(q.GetLeft()) - 100 - cx - hx, cx - hx - mm(q.GetRi
                        max(100 - mm(q.GetBottom()) - cy - hy, cy - hy - 100 + mm(q.GetTop()), 0)), r) for r, q in others)
 check(f"ribbon plug to {k}'s courtyard (limit 0.1)", v, v >= 0.1)
 under = sorted({k[1] for k, p in P.items() if k[0] == "U1" and p.GetNetname() and not p.GetNetname().startswith("unconnected")
-                and min(-0.67 - (box(p)[0] + box(p)[2]) / 2, 5.25 - abs((box(p)[1] + box(p)[3]) / 2)) > 1})
-check(f"module pads in use that an iron can't reach {under} (limit 2: SWO, nRESET)", len(under), len(under) <= 2, "pads")
+                and max(box(p)[2] + 0.17, max(abs(box(p)[1]), abs(box(p)[3])) - 5) < 0.25})
+check(f"module pads in use that an iron can't reach {under} (limit 0)", len(under), not under, "pads")
 sys.exit(bool(fails))

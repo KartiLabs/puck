@@ -122,11 +122,12 @@ def place(px, py, X, Y, A):
 # ---------------------------------------------------------------- parts list: maker and part number, hidden on the sheet
 # Why each one: docs/architecture/paper-checks.md. No distributor numbers or prices (public repo).
 MPN = {
-    "U1": ("Raytac", "MDBT50Q-1MV2"), "U2": ("Sensirion", "SHT45-AD1F-R2"), "Q1": ("Diodes Inc.", "DMG2301L-7"),
+    "U1": ("Raytac", "MDBT42Q-512KV2"), "U2": ("Sensirion", "SHT45-AD1F-R2"), "Q1": ("Diodes Inc.", "DMG2301L-7"),
     "Y1": ("Seiko Instruments", "SC32S-9PF20PPM"), "BT1": ("Keystone", "3034"), "J1": ("Harwin", "M50-3600542"),
     "SW1": ("Panasonic", "EVQPUL02K"), "D1": ("Vishay", "TLMO1000-GS15"), "D2": ("Vishay", "TLMS1000-GS15"),
     "C1": ("Murata", "GRM31CR61A476KE15L"), "C2": ("Murata", "GRM21BR61A106KE19L"),
     **dict.fromkeys(("C4", "C7"), ("Murata", "GRM188R71C104KA01D")),
+    "C8": ("Murata", "GRM188R61C105KA12D"), "L2": ("Murata", "LQM18FN100M00D"), "L3": ("Murata", "LQG18HN15NJ00D"),
     **dict.fromkeys(("C5", "C6"), ("Murata", "GRM1885C1H120JA01D")),
     **dict.fromkeys(("R1", "R2"), ("Yageo", "RC0603FR-0710KL")),
     **dict.fromkeys(("R3", "R4"), ("Yageo", "RC0603FR-071KL")), "JR1": ("Yageo", "RC0603JR-070RL"),
@@ -263,42 +264,40 @@ def compose() -> Sheet:
     # ---- B4 BLE MODULE
     s.block("BLE MODULE", 96, 16, 174, 150)
     UX, UY = 134.62, 93.98
-    s.sym("U1", "RF_Module:MDBT50Q-1MV2", UX, UY, value="MDBT50Q-1MV2", fp="RF_Module:Raytac_MDBT50Q",
-          fpos=(137.16, 143.51), rating="nRF52840, 1 MB")
-    vdd, vddh = s.P("U1.28"), s.P("U1.30")
-    s.wire(vdd, (vdd[0], 33.02))
-    s.wire(vddh, (vddh[0], 33.02), (vdd[0], 33.02), (119.38, 33.02), (106.68, 33.02))
-    s.wire((119.38, 33.02), (119.38, 30.48))
-    s.power("power:VDD", 119.38, 30.48)
-    s.sym("C4", "Device:C", 106.68, 36.83, value="100nF", fp=C0603, fpos=(109.22, 38.1), rating="16V X7R")
-    s.wire(s.P("C4.2"), (106.68, 43.18))
-    s.power("power:GND", 106.68, 43.18)
-    vbus = s.P("U1.32")
-    s.wire(vbus, (vbus[0], 40.64), (147.32, 40.64))
-    s.power("power:GND", 147.32, 40.64)
-    s.nc("U1.31")
+    s.sym("U1", "Puck:MDBT42Q-512KV2_EdgePads", UX, UY, value="MDBT42Q-512KV2", fp="Puck:Raytac_MDBT42Q_EdgePads",
+          fpos=(137.16, 140.97), rating="nRF52832, 512 KB")
+    # supply, decoupled at the pin
+    vdd = s.P("U1.11")
+    s.wire(vdd, (vdd[0], 33.02), (149.86, 33.02))
+    s.wire((vdd[0], 33.02), (vdd[0], 30.48))
+    s.power("power:VDD", vdd[0], 30.48)
+    s.sym("C4", "Device:C", 149.86, 36.83, value="100nF", fp=C0603, fpos=(152.4, 35.56), rating="16V X7R")
+    s.wire(s.P("C4.2"), (149.86, 43.18))
+    s.power("power:GND", 149.86, 43.18)
+    # DC-DC parts from Raytac's reference circuit: DCC -> 10 uH -> 15 nH -> DEC4
+    dcc, dec4 = s.P("U1.10"), s.P("U1.9")
+    for ref, x, val, rating in (("L2", 125.73, "10µH", "50 mA"), ("L3", 113.03, "15nH", "RF")):
+        s.sym(ref, "Device:L", x, 43.18, rot=90, value=val, fp="Inductor_SMD:L_0603_1608Metric", fpos=(x - 2.54, 34.29), rating=rating)
+    s.wire(dcc, (dcc[0], 43.18), s.P("L2.2"))
+    s.wire(s.P("L2.1"), s.P("L3.2"))
+    s.wire(s.P("L3.1"), (101.6, 43.18), (101.6, 48.26))
+    s.sym("C8", "Device:C", 101.6, 52.07, value="1µF", fp=C0603, fpos=(104.14, 50.8), rating="16V X5R")
+    s.wire(dec4, (dec4[0], 48.26), (101.6, 48.26))
+    s.wire(s.P("C8.2"), (101.6, 58.42))
+    s.power("power:GND", 101.6, 58.42)
     gnd = s.P("U1.1")
     s.wire(gnd, (gnd[0], gnd[1] + 2.54))
     s.power("power:GND", gnd[0], gnd[1] + 2.54)
-    # left side: SWD
-    p = s.P("U1.51")
-    s.wire(p, (106.68, p[1]))
-    s.label("SWDIO", 106.68, p[1], side="left")
-    p = s.P("U1.53")
-    s.wire(p, (p[0] - 2.54, p[1]), (p[0] - 2.54, p[1] + 2.54), (106.68, p[1] + 2.54))
-    s.label("SWDCLK", 106.68, p[1] + 2.54, side="left")
-    # right side
-    p = s.P("U1.17")
-    s.wire(p, (p[0] + 2.54, p[1]), (p[0] + 2.54, p[1] - 2.54), (162.56, p[1] - 2.54))
-    s.label("XL1", 162.56, p[1] - 2.54)
-    for pin, name in (("U1.18", "XL2"), ("U1.24", "LED_FAULT"), ("U1.26", "LED_TX"), ("U1.40", "nRESET"), ("U1.44", "UART_TX"), ("U1.41", "UART_RX"),
-                      ("U1.48", "SCL"), ("U1.46", "SDA"), ("U1.47", "SWO")):
-        p = s.P(pin)
-        s.wire(p, (162.56, p[1]))
-        s.label(name, 162.56, p[1])
-    used = {"1", "2", "15", "33", "55", "28", "30", "31", "32", "51", "53", "17", "18", "24", "26", "40",
-            "48", "46", "47", "44", "41"}
-    for num in lib_pins("RF_Module:MDBT50Q-1MV2"):
+    left = {"13": "XL1", "14": "XL2", "35": "nRESET", "36": "SWDCLK", "37": "SWDIO"}
+    right = {"20": "LED_FAULT", "21": "LED_TX", "25": "SCL", "26": "SDA", "32": "SWO", "30": "UART_RX", "31": "UART_TX"}
+    for pins, x, side in ((left, 106.68, "left"), (right, 162.56, "right")):
+        for pin, name in pins.items():
+            p = s.P(f"U1.{pin}")
+            s.wire(p, (x, p[1]))
+            s.label(name, x, p[1], side=side)
+    # inner pins 40 and 41 are left off the project symbol and footprint: see puck.pretty
+    used = {"1", "12", "24", "39", "9", "10", "11", *left, *right}
+    for num in lib_pins("Puck:MDBT42Q-512KV2_EdgePads"):
         if num not in used:
             s.nc(f"U1.{num}")
 
@@ -375,8 +374,8 @@ def compose() -> Sheet:
     # ---- B9 DESIGN NOTES
     s.block("DESIGN NOTES", 178, 124, 284, 164)
     notes = [
-        "1. Cell < 3.6 V: VDDH tied to VDD, DCCH open (Raytac spec §8.3).",
-        "   USB unused: VBUS to GND, D+/D- open (§8.5).",
+        "1. L2, L3, C8 let the module run in DC-DC mode (Raytac spec §8).",
+        "   It starts in LDO mode: firmware turns DC-DC on.",
         "2. Q1 gate to GND: a reversed cell holds Q1 off. VGS(th) -0.4..-1.2 V.",
         "   Q1 conducts both ways once on: remove the cell before using a bench supply.",
         "3. Lift JR1 and meter across it for the P-2 sleep-current check.",
@@ -435,7 +434,7 @@ def junctions(s: Sheet):
 def render(s: Sheet) -> str:
     out = ["(kicad_sch", "\t(version 20250114)", '\t(generator "karti_gen_schematic")',
            '\t(generator_version "1")', f"\t(uuid {q(ROOT)})", '\t(paper "A4")',
-           "\t(title_block", '\t\t(title "Puck")', '\t\t(rev "B")', '\t\t(company "Karti Labs")',
+           "\t(title_block", '\t\t(title "Puck")', '\t\t(rev "C")', '\t\t(company "Karti Labs")',
            '\t\t(comment 1 "Generated by tools/gen_schematic.py: edit the composition there, not here")',
            '\t\t(comment 2 "CC BY-SA 4.0")', "\t)", "\t(lib_symbols"]
     for lib in s.used_libs:

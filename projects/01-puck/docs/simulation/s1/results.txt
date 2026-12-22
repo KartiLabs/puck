@@ -1,24 +1,24 @@
 scenario                               case    I avg µA  life y   largest loads
-indoor 23 °C, CR2032                   best        6.22    3.96   advertising 3.26, sleep 2.70, leakage 0.10
-indoor 23 °C, CR2032                   typ         8.21    2.70   advertising 3.85, sleep 3.40, heater 0.42
-indoor 23 °C, CR2032                   worst      14.27    1.36   sleep 5.00, advertising 5.00, heater 2.78
-basement 0 °C, CR2032 (P-2: >= 1 y)    best        6.22    3.76   advertising 3.26, sleep 2.70, leakage 0.10
-basement 0 °C, CR2032 (P-2: >= 1 y)    typ         7.90    2.40   advertising 3.85, sleep 3.40, leakage 0.30
-basement 0 °C, CR2032 (P-2: >= 1 y)    worst      12.19    1.15   sleep 5.00, advertising 5.00, leakage 1.00
-basement 0 °C, heater every hour       best        6.22    3.76   advertising 3.26, sleep 2.70, leakage 0.10
-basement 0 °C, heater every hour       typ         8.21    2.31   advertising 3.85, sleep 3.40, heater 0.42
-basement 0 °C, heater every hour       worst      14.27    0.99   sleep 5.00, advertising 5.00, heater 2.78
-basement 0 °C, LEDs left on            best        7.05    3.33   advertising 3.26, sleep 2.70, led 0.83
-basement 0 °C, LEDs left on            typ         9.88    1.93   advertising 3.85, sleep 3.40, led 1.67
-basement 0 °C, LEDs left on            worst      17.61    0.81   sleep 5.00, advertising 5.00, led 3.33
-basement 0 °C, advertise every 1 s     best       12.73    1.86   advertising 9.77, sleep 2.70, leakage 0.10
-basement 0 °C, advertise every 1 s     typ        15.90    1.21   advertising 11.54, sleep 3.40, heater 0.42
-basement 0 °C, advertise every 1 s     worst      24.27    0.59   advertising 15.00, sleep 5.00, heater 2.78
-outdoor -21 °C, CR2032                 best        6.22    3.18   advertising 3.26, sleep 2.70, leakage 0.10
-outdoor -21 °C, CR2032                 typ         7.79    1.73   advertising 3.85, sleep 3.40, leakage 0.30
-outdoor -21 °C, CR2032                 worst      11.50    0.69   sleep 5.00, advertising 5.00, leakage 1.00
-outdoor -21 °C, L91 AA                 best        6.22   20.00   advertising 3.26, sleep 2.70, leakage 0.10
-outdoor -21 °C, L91 AA                 typ         7.79   20.00   advertising 3.85, sleep 3.40, leakage 0.30
-outdoor -21 °C, L91 AA                 worst      11.50   10.87   sleep 5.00, advertising 5.00, leakage 1.00
+indoor 23 °C, CR2032                   best        6.03    4.08   advertising 3.87, sleep 1.90, leakage 0.10
+indoor 23 °C, CR2032                   typ         8.56    2.60   advertising 5.40, sleep 2.20, heater 0.42
+indoor 23 °C, CR2032                   worst      15.31    1.27   advertising 7.03, sleep 4.00, heater 2.78
+basement 0 °C, CR2032 (P-2: >= 1 y)    best        6.03    3.88   advertising 3.87, sleep 1.90, leakage 0.10
+basement 0 °C, CR2032 (P-2: >= 1 y)    typ         8.25    2.30   advertising 5.40, sleep 2.20, leakage 0.30
+basement 0 °C, CR2032 (P-2: >= 1 y)    worst      13.22    1.07   advertising 7.03, sleep 4.00, leakage 1.00
+basement 0 °C, heater every hour       best        6.03    3.88   advertising 3.87, sleep 1.90, leakage 0.10
+basement 0 °C, heater every hour       typ         8.56    2.22   advertising 5.40, sleep 2.20, heater 0.42
+basement 0 °C, heater every hour       worst      15.31    0.92   advertising 7.03, sleep 4.00, heater 2.78
+basement 0 °C, LEDs left on            best        6.86    3.42   advertising 3.87, sleep 1.90, led 0.83
+basement 0 °C, LEDs left on            typ        10.23    1.86   advertising 5.40, sleep 2.20, led 1.67
+basement 0 °C, LEDs left on            worst      18.64    0.76   advertising 7.03, sleep 4.00, led 3.33
+basement 0 °C, advertise every 1 s     best       13.76    1.72   advertising 11.60, sleep 1.90, leakage 0.10
+basement 0 °C, advertise every 1 s     typ        19.36    0.99   advertising 16.20, sleep 2.20, heater 0.42
+basement 0 °C, advertise every 1 s     worst      29.37    0.48   advertising 21.10, sleep 4.00, heater 2.78
+outdoor -21 °C, CR2032                 best        6.03    3.28   advertising 3.87, sleep 1.90, leakage 0.10
+outdoor -21 °C, CR2032                 typ         8.15    1.65   advertising 5.40, sleep 2.20, leakage 0.30
+outdoor -21 °C, CR2032                 worst      12.53    0.63   advertising 7.03, sleep 4.00, leakage 1.00
+outdoor -21 °C, L91 AA                 best        6.03   20.00   advertising 3.87, sleep 1.90, leakage 0.10
+outdoor -21 °C, L91 AA                 typ         8.15   20.00   advertising 5.40, sleep 2.20, leakage 0.30
+outdoor -21 °C, L91 AA                 worst      12.53   10.16   advertising 7.03, sleep 4.00, leakage 1.00
 
 PASS
