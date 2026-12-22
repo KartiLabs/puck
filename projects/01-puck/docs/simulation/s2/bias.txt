@@ -1,0 +1,13 @@
+Left at 3 V, 0 °C: as the graphs show 37 µF, both 10 % below nominal 31 µF, the same, and 10 % aged [EST] 28 µF
+worn, 70 ohm               +0 dBm  as the graphs show               2.27 V  pass (limit 1.8)
+worn, 70 ohm               +0 dBm  both 10 % below nominal          2.23 V  pass (limit 1.8)
+worn, 70 ohm               +0 dBm  the same, and 10 % aged [EST]    2.21 V  pass (limit 1.8)
+worn, 70 ohm               +4 dBm  as the graphs show               2.17 V  pass (limit 1.8)
+worn, 70 ohm               +4 dBm  both 10 % below nominal          2.12 V  pass (limit 1.8)
+worn, 70 ohm               +4 dBm  the same, and 10 % aged [EST]    2.09 V  pass (limit 1.8)
+past end of life, 240 ohm  +0 dBm  as the graphs show               2.06 V  pass (limit 1.8)
+past end of life, 240 ohm  +0 dBm  both 10 % below nominal          1.96 V  pass (limit 1.8)
+past end of life, 240 ohm  +0 dBm  the same, and 10 % aged [EST]    1.89 V  pass (limit 1.8)
+past end of life, 240 ohm  +4 dBm  as the graphs show               1.91 V  pass (limit 1.8)
+past end of life, 240 ohm  +4 dBm  both 10 % below nominal          1.79 V  FAIL (limit 1.8)
+past end of life, 240 ohm  +4 dBm  the same, and 10 % aged [EST]    1.72 V  FAIL (limit 1.8)

@@ -47,7 +47,9 @@ The worn cell is S1's worst-case usable capacity: 175 mAh, about 70 Ω at 0 °C.
 - Internal resistance at 0 °C (×2) and −21 °C (×3) is an estimate. No CR2032 datasheet gives it.
 - A Zephyr advertising event may be longer than the profiler's 3.7 ms. The capacitor results are
   insensitive to this up to about 10 ms.
-- The DC-bias derating is a generic 60 %. Read the chosen capacitor's curve at 3 V.
+- The DC-bias derating in `droop.py` is a generic 60 %. The chosen parts keep 65 % (Murata's curves, read by eye): see [bias.txt](bias.txt),
+  run `python3 bias.py`. At 0 dBm every case passes, lowest 1.89 V. At +4 dBm past end of life the low-tolerance parts fail (1.79 V),
+  so P-9 is needed.
 
 ## Confidence in P-3
 | | Confidence | Why |

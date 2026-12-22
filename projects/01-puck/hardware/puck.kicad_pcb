@@ -396,7 +396,7 @@
 				)
 			)
 		)
-		(property "Rating" "16V X7R"
+		(property "Rating" "50V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -420,7 +420,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71C104KA01D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1281,7 +1281,7 @@
 				)
 			)
 		)
-		(property "Rating" "10V X5R"
+		(property "Rating" "16V X5R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1305,7 +1305,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A106KE19L"
+		(property "MPN" "GRM21BR61C106KE15L"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1936,7 +1936,7 @@
 				)
 			)
 		)
-		(property "Rating" "16V X7R"
+		(property "Rating" "50V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1960,7 +1960,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71C104KA01D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4652,7 +4652,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4664,7 +4664,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1885C1H120JA01D"
+		(property "MPN" "C0603C120J5GACTU"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5193,7 +5193,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5205,7 +5205,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1885C1H120JA01D"
+		(property "MPN" "C0603C120J5GACTU"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

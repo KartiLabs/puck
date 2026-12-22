@@ -125,10 +125,10 @@ MPN = {
     "U1": ("Raytac", "MDBT42Q-512KV2"), "U2": ("Sensirion", "SHT45-AD1F-R2"), "Q1": ("Diodes Inc.", "DMG2301L-7"),
     "Y1": ("Seiko Instruments", "SC32S-9PF20PPM"), "BT1": ("Keystone", "3034"), "J1": ("Harwin", "M50-3600542"),
     "SW1": ("Panasonic", "EVQPUL02K"), "D1": ("Vishay", "TLMO1000-GS15"), "D2": ("Vishay", "TLMS1000-GS15"),
-    "C1": ("Murata", "GRM31CR61A476KE15L"), "C2": ("Murata", "GRM21BR61A106KE19L"),
-    **dict.fromkeys(("C4", "C7"), ("Murata", "GRM188R71C104KA01D")),
+    "C1": ("Murata", "GRM31CR61A476KE15L"), "C2": ("Murata", "GRM21BR61C106KE15L"),
+    **dict.fromkeys(("C4", "C7"), ("Murata", "GCM188R71H104KA57D")),
     "C8": ("Murata", "GRM188R61C105KA12D"), "L2": ("Murata", "LQM18DN100M70L"), "L3": ("Murata", "LQG18HN15NJ00D"),
-    **dict.fromkeys(("C5", "C6"), ("Murata", "GRM1885C1H120JA01D")),
+    **dict.fromkeys(("C5", "C6"), ("KEMET", "C0603C120J5GACTU")),
     **dict.fromkeys(("R1", "R2"), ("Yageo", "RC0603FR-0710KL")),
     **dict.fromkeys(("R3", "R4"), ("Yageo", "RC0603FR-071KL")), "JR1": ("Yageo", "RC0603JR-070RL"),
 }
@@ -224,7 +224,7 @@ def compose() -> Sheet:
     s.wire((22.86, 93.98), s.P("JR1.1"))
     s.wire(s.P("JR1.2"), (43.18, 93.98), (60.96, 93.98), (71.12, 93.98), (81.28, 93.98), (86.36, 93.98))
     s.sym("C1", "Device:C", 43.18, 101.6, value="47µF", fp=C1206, fpos=(45.72, 100.33), rating="10V X5R")
-    s.sym("C2", "Device:C", 60.96, 101.6, value="10µF", fp=C0805, fpos=(63.5, 100.33), rating="10V X5R")
+    s.sym("C2", "Device:C", 60.96, 101.6, value="10µF", fp=C0805, fpos=(63.5, 100.33), rating="16V X5R")
     for c in ("C1", "C2"):
         x = s.P(c + ".1")[0]
         s.wire((x, 93.98), s.P(c + ".1"))
@@ -271,7 +271,7 @@ def compose() -> Sheet:
     s.wire(vdd, (vdd[0], 33.02), (149.86, 33.02))
     s.wire((vdd[0], 33.02), (vdd[0], 30.48))
     s.power("power:VDD", vdd[0], 30.48)
-    s.sym("C4", "Device:C", 149.86, 36.83, value="100nF", fp=C0603, fpos=(152.4, 35.56), rating="16V X7R")
+    s.sym("C4", "Device:C", 149.86, 36.83, value="100nF", fp=C0603, fpos=(152.4, 35.56), rating="50V X7R")
     s.wire(s.P("C4.2"), (149.86, 43.18))
     s.power("power:GND", 149.86, 43.18)
     # DC-DC parts from Raytac's reference circuit: DCC -> 10 uH -> 15 nH -> DEC4
@@ -336,7 +336,7 @@ def compose() -> Sheet:
     s.wire(v, (v[0], 35.56), (266.7, 35.56))
     s.wire((v[0], 35.56), (v[0], 30.48))
     s.power("power:VDD", v[0], 30.48)
-    s.sym("C7", "Device:C", 266.7, 41.91, value="100nF", fp=C0603, fpos=(269.24, 40.64), rating="16V X7R")
+    s.sym("C7", "Device:C", 266.7, 41.91, value="100nF", fp=C0603, fpos=(269.24, 40.64), rating="50V X7R")
     s.wire((266.7, 35.56), s.P("C7.1"))
     s.wire(s.P("C7.2"), (266.7, 50.8))
     s.power("power:GND", 266.7, 50.8)

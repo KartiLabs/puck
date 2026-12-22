@@ -54,8 +54,10 @@ The glow through 0.6 mm of plastic is still untested. If it is too faint, fit 47
 
 ## Bulk capacitor
 S2 needs about 29 µF to remain at 3 V at 0 dBm on a worn-out cell. C1 and C2 total 57 µF, so 51 % must survive DC bias.
-+4 dBm would need 38 µF, so firmware drops to 0 dBm on a weak cell (P-9). Murata's
-curve for C1 was not readable: check it before ordering.
++4 dBm would need 38 µF, so firmware drops to 0 dBm on a weak cell (P-9).
+
+**Pass, without much to spare.** From Murata's curves, about 37 µF is left at 3 V and 0 °C, and 31 µF if both parts are 10 % low.
+With the real curve (`docs/simulation/s2/bias.py`), a worn-out cell stays at or above 1.89 V at 0 dBm even with 10 % ageing added [estimate].
 
 ## Radio range (R-4)
 An estimate from ITU-R P.1238 with 13 dB of guessed antenna, case and fading loss. Margin above −96 dBm, at 0 / +4 dBm:
@@ -83,7 +85,8 @@ Checked by web search, not a live quote.
 | Module MDBT42Q-512KV2 | **Thin.** Undated listings: one seller had it, about two weeks out; several others had none. Buy it before the boards. The PCB-antenna version, MDBT42Q-P512KV2, has the same pads and size with less range |
 | L2, L3, C8 (DC-DC) | All in production on Murata's site. L2 is LQM18DN100M70L (100 mA before the inductance drops, 1.37 Ω at most): my first pick, LQM18FN100M00D, ended production in September 2025. L3: 15 nH, 600 mA. C8: 1 µF, 16 V, X5R |
 | Sensor, crystal, Q1 | Active and in stock at several sellers |
-| Switch, header, LEDs, clip, C1, C5/C6 | Not checked for stock |
+| C2, C4, C5, C6, C7 | Murata is retiring the first picks. Now C2 GRM21BR61C106KE15L (16 V), C4/C7 GCM188R71H104KA57D (50 V), both in production; C5/C6 KEMET C0603C120J5GACTU, same value and rating, listed active and widely stocked |
+| Switch, header, LEDs, clip, C1 | Not checked for stock. C1 is in production |
 
 ## Confidence
 | | Before | After | Why |

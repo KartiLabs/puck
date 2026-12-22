@@ -25,7 +25,7 @@
 
 ## Changes
 - 2026-12-22: **Module changed to the MDBT42Q-512KV2 (nRF52832)** at Ty's request, so it can be soldered with an iron ([why](../architecture/parts.md)). Board redone: DRC 0 errors and 0 warnings (was 2), ERC 0, 0 unrouted. S1, S2, S7 and the enclosure fit rerun: P-2 worst case 1.15 → 1.07 y, new rule P-9 (transmit power), 0.36 mm over the module. R-6 flash limit eased from 1 MB to 512 KB. `lint_schematic` 0.
-- 2026-12-22: Part checks before ordering. L2 was a discontinued part: replaced. The debug header can be 5.13 mm tall in a 4.84 mm space: 0.6 mm pocket added to the cap. Still unread: DC-bias curves of C1 and C2.
+- 2026-12-22: Part checks before ordering. L2 was a discontinued part: replaced. The debug header can be 5.13 mm tall in a 4.84 mm space: 0.6 mm pocket added to the cap. DC-bias curves of C1 and C2 read: pass (S2). C2, C4, C5, C6 and C7 were being retired by Murata: replaced, same values and sizes.
 - 2026-12-22: Board routed at Ty's request, ahead of this gate ([layout](../architecture/stack-up.md)). 60 unrouted → 0, DRC 0 errors, ERC 0. LED and UART TX pins moved. Not ordered; the gate stays open.
 - 2026-12-04: gate 00 passed. Concept started: module and sensor research.
 - 2026-12-04: PRD drafted. Sensor: SHT41-AD1F (alt HDC3022). Module: MDBT50Q-1MV2 (alt BL54L15). The ST-Link cannot
