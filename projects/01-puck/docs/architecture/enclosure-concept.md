@@ -94,7 +94,7 @@ Origin at the centre of the 34 mm board, x towards the sensor, seen from the fro
 |---|---|
 | Module, front side | antenna edge on the flat at x = −16.17 |
 | Coin cell and clip, back side | centre (3, −3), open side towards −y |
-| Debug header J1, back side | centre (0, 11.5) |
+| Debug header J1, back side | centre (1.4, 11.8), long side along x; at most 4.5 mm tall (Harwin M50-3600542) |
 | Reset SW1, back side | centre (−8.4, 8.1), long side along x, plunger towards the edge |
 | Status LEDs, front side | around (7.5, 0), under the light well |
 | Neck and tongue | 3 mm wide; tongue 5 × 3.5 mm, ends at x = 29.4; sensor at (27.65, 0.75) |

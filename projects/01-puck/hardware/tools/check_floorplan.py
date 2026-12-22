@@ -66,4 +66,19 @@ for f in b.GetFootprints():
         if near[0] != want:
             wrong.append(f.GetReference())
 check(f"test points whose nearest label is not their net {wrong} (limit 0)", len(wrong), not wrong, "labels")
+# the 10-pin ribbon plug, Samtec FFSD: 5 x 1.27 + 4.19 long, 3.05 wide, plus 0.9 mm for the key on either side (estimate)
+j = {p.GetNumber(): p for p in b.FindFootprintByReference("J1").Pads()}
+at = lambda n: (mm(j[n].GetPosition().x) - 100, 100 - mm(j[n].GetPosition().y))
+cx, cy = (at("1")[0] + at("10")[0]) / 2, (at("1")[1] + at("10")[1]) / 2
+hx, hy = (5.27, 2.43) if abs(at("1")[0] - at("9")[0]) > 1 else (2.43, 5.27)
+v = math.hypot(max(abs(3 - cx) - hx, 0), max(abs(-3 - cy) - hy, 0)) - 10
+check("ribbon plug to the cell (limit 0.5)", v, v >= 0.5)
+others = [(f.GetReference(), f.GetCourtyard(pcbnew.B_CrtYd).BBox()) for f in b.GetFootprints()
+          if f.GetReference() in ("SW1",)]
+v, k = min((math.hypot(max(mm(q.GetLeft()) - 100 - cx - hx, cx - hx - mm(q.GetRight()) + 100, 0),
+                       max(100 - mm(q.GetBottom()) - cy - hy, cy - hy - 100 + mm(q.GetTop()), 0)), r) for r, q in others)
+check(f"ribbon plug to {k}'s courtyard (limit 0.1)", v, v >= 0.1)
+under = sorted({k[1] for k, p in P.items() if k[0] == "U1" and p.GetNetname() and not p.GetNetname().startswith("unconnected")
+                and min(-0.67 - (box(p)[0] + box(p)[2]) / 2, 5.25 - abs((box(p)[1] + box(p)[3]) / 2)) > 1})
+check(f"module pads in use that an iron can't reach {under} (limit 2: SWO, nRESET)", len(under), len(under) <= 2, "pads")
 sys.exit(bool(fails))

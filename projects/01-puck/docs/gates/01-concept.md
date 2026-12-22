@@ -16,11 +16,12 @@
   - 2026-12-21, rev B: BT1 drawn as the Keystone 3034 retainer (project symbol `Puck:CoinCell_Holder`), crystal block retitled, notes 2 and 9 added. ERC 0; lint (scott#6) 0 on every check; netlist unchanged from rev A
 - [ ] Schematic graded: agent scorecard (FN, RD, with confidence) in `records/`, then Ty's blind grade
   - Agent: `records/schematic-rev-a-agent.yml` (FN 3, RD 4). Ty: `records/schematic-rev-a-ty.yml` (FN 2, RD 4.5), both within one point; FN bias +1 (agent too kind), lessons L-007 and L-008. Not fully blind. Rev B fixes both (2026-12-21); Ty to look again
-- [ ] Hand-assembly check: every part placeable with hot air or an iron, passives 0603
+- [x] Hand-assembly check: every part placeable with hot air or an iron, passives 0603 (2026-12-22, [paper checks](../architecture/paper-checks.md))
 - [ ] BOM line count and part availability. Cost is private (Karti Ops); none here
+  - 2026-12-22: 16 lines plus the cell, every line has a part number. Module stock looks thin: confirm before ticking
 - [x] Industrial design concept: `docs/architecture/id-concept.html` (drafted 2026-12-21; second version 2026-12-22: three shapes at real size, drop recommended). **Ty signed off the appearance** (2026-12-22): drop, 53 × 40 × 12 mm, Mist, floating wall disc, hidden glow
 - [ ] Enclosure concept: `docs/architecture/enclosure-concept.md` (drafted 2026-12-22 with a Fusion model, exports and fit check; Ty accepted the back cap 2026-12-22, and the board floorplan fits it. Tick when Ty has looked at both)
-- [ ] Radio range check: the nRF52840 DK advertising from the basement, RSSI logged on a phone (Ty orders the DK)
+- [ ] Radio range check: the nRF52840 DK advertising from the basement, RSSI logged on a phone (Ty orders the DK). Estimate: likely through a wood floor, doubtful through concrete ([paper checks](../architecture/paper-checks.md))
 
 ## Changes
 - 2026-12-04: gate 00 passed. Concept started: module and sensor research.
@@ -34,6 +35,7 @@
 - 2026-12-21: Ty chose the floating wall disc over feet ("Floating disc"). Still open in the ID concept: silhouette, colourway, status light, size.
 - 2026-12-21: S6 run. All five simulations done. Printed O-ring grooves can't hold squeeze, so the prototype uses a foam gasket. Bayonet clearance widened to 0.45 mm.
 - 2026-12-21: Schematic rev A generated (`hardware/tools/gen_schematic.py`), with the block diagram. UART pads added for H-3.
+- 2026-12-22: [Paper checks](../architecture/paper-checks.md) done. Two faults found and fixed: the debug plug hit the cell, and the usual header is too tall for the case. SDA moved to an edge pad. Part numbers added.
 - 2026-12-22: Silkscreen revised after Ty's review: brand and board name on the front, function names on the test points and switch, 0.8 mm labels.
 - 2026-12-22: Board floorplan placed in KiCad, not routed ([decisions](../architecture/stack-up.md)). DRC clean apart from unrouted nets; the real board model fits the enclosure. LEDs and light well moved 1.5 mm, tongue 0.6 mm longer. Test points taken off the BOM in the schematic (netlist unchanged).
 - 2026-12-22: Ty accepted the two-screw back cap and asked about moisture at the vents. Added a membrane behind the front vents; the tip stays open as a drain, so Puck mounts tip down (E-2). Estimated typical settling 11.7 → 13 min.

@@ -164,3 +164,15 @@ Ty: "I love it"; "the layout looks great". No grades given yet, so there is no c
 - **The fix in scott:** make board name, revision and brand a checked item, not a line in a list. Allow 0.8 mm
   text with a 0.15 mm stroke on small boards, confirmed with the fab.
 - **Status:** open, not yet in scott
+
+---
+
+## L-011: Fit-check the mating part, not just the part on the board
+
+- **Seen in:** Puck paper checks, found by the agent before routing.
+- **What happened:** The floorplan passed DRC, nine placement checks and a 3D collision check. The debug header's
+  ribbon plug still sat over the coin cell, and the header most people would buy was 0.7 mm too tall for the case. The model used KiCad's
+  generic header, and no check knew about the plug.
+- **The fix in scott:** `karti-pcb-dfm` rule: for each connector, model the plug at its real size, and pick the part number
+  before the 3D fit check. A generic library model has nobody's real height.
+- **Status:** open, not yet in scott

@@ -25,6 +25,7 @@ the case. KiCad has no 3D model for the sensor (U2), so only its pads show.
 - **C4** sits 1.3 mm from the module's VDD pin and **C7** 1.0 mm from the sensor's.
 - **The crystal** is 1.3 mm from its two pins, with C5 and C6 on either side.
 - **Both LEDs** are inside the light well, their resistors outside it.
+- **The debug header** lies along x, so the ribbon plug clears the cell by 2.4 mm ([paper checks](paper-checks.md)).
 - **The reset switch is pressed from the side.** Its plunger faces the board edge, so a fingernail or pen reaches it
   with the back off. The KiCad footprint does not say this; Panasonic lists the EVQPU as side push.
 - **Test points** are all on the back, away from the cell's exit path. The cell's underside is bare metal at battery −, so
@@ -56,7 +57,7 @@ The neck's fillets are 1.5 mm at the board and 1.0 mm at the tongue. S7b asked f
 |---|---|
 | DRC, house rules, all severities | 0 errors apart from the 60 unrouted connections. 2 warnings: the module's outline ink runs off the edge, by design |
 | Schematic against board | 0 differences |
-| `check_floorplan.py` (what DRC can't see) | 9 of 9 pass |
+| `check_floorplan.py` (what DRC can't see) | 12 of 12 pass |
 | Real board model in the Fusion enclosure (`check_board.py`) | 0 collisions, cell slides out clear. Proven to fail when the board is shifted 0.6 mm either way |
 
 The sensor is missing from the board model, so the fit check uses a simple block for it.
@@ -70,7 +71,6 @@ The sensor is missing from the board model, so the fit check uses a simple block
 
 ## Open
 - **Ease of routing is a judgement, not a result.** The two LED tracks and the power feed cross near the module's right side.
-- Header plug clearance: the DK's ribbon plug has not been checked against the switch and clip.
 - The module's inner pads can only be soldered with hot air or a hot plate. Do the front first, then the back with an iron.
 - LED brightness through the 0.6 mm wall is still untested.
 

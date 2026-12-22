@@ -56,7 +56,7 @@ PLACE = {
     "C7": (27.65, -1.25, 180, "F", (24.0, -5.75)),
     # back
     "BT1": (3.0, -3.0, 0, "B", (3.0, -14.2)),              # open side towards -y
-    "J1": (0.0, 11.5, 0, "B", (5.4, 13.2)),
+    "J1": (1.4, 11.8, 90, "B", (6.0, 13.4)),              # long side along x: the ribbon plug clears the cell
     "SW1": (-8.4, 7.6, 0, "B", (-8.0, 4.5)),              # side push: the plunger faces the board edge
     # back: test points clear of the cell's exit path (x > -7)
     "TP1": (-11.0, 3.40, 0, "B", (-14.1, 3.4)), "TP2": (-11.0, 0.86, 0, "B", (-13.8, 0.86)),
@@ -66,7 +66,7 @@ PLACE = {
 }
 
 TEXT = 0.8                    # label height, mm (exception to the 1.0 mm house rule: see puck.kicad_dru)
-LABEL = {"SW1": "RESET"}      # what it does, printed instead of the designator; test points take theirs from the net
+LABEL = {"SW1": "RESET", "BT1": "CR2032 + UP"}      # what it does, printed instead of the designator; test points take theirs from the net
 
 mm = pcbnew.FromMM
 V = lambda x, y: pcbnew.VECTOR2I(mm(OX + x), mm(OY - y))
@@ -294,6 +294,10 @@ for ref, (x, y, rot, side, text) in PLACE.items():
         if k not in ("Reference", "Value", "Footprint", "Datasheet", "Description"):
             f.SetField(k, v)
             f.GetField(k).SetVisible(False)
+
+p1 = next(p for p in board.FindFootprintByReference("J1").Pads() if p.GetNumber() == "1")
+px, py = pcbnew.ToMM(p1.GetPosition().x) - OX, OY - pcbnew.ToMM(p1.GetPosition().y)
+silk("1", px + math.copysign(1.4, px - 1.4), py, TEXT, 0.15, back=True)
 
 # drawing aids, on a user layer that is never fabricated
 for r in (3.5, 4.5):

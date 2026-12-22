@@ -128,14 +128,16 @@ Sources:
 - [OpenOCD ticket 275](https://sourceforge.net/p/openocd/tickets/275/)
 - [Zephyr BTHome sample](https://docs.zephyrproject.org/latest/samples/bluetooth/bthome_sensor_template/README.html)
 
-## Still to choose
-- **Coin-cell holder:** Keystone 3034 SMD retainer, drawn as BT1 from rev B (`Puck:CoinCell_Holder`; L-007). Its − contact is a bare PCB pad, footprint pad 2. The CR2032 cell is a BOM line with no board placement, fitted by the user (*reversed-cell behaviour unverified*; Q1
+## Supporting parts
+- **Coin-cell holder:** Keystone 3034 SMD retainer, drawn as BT1 from rev B (`Puck:CoinCell_Holder`; L-007). Its − contact is a bare PCB pad, footprint pad 2. The CR2032 cell is a BOM line with no board placement, fitted by the user (reversed cell: board safe on paper, the cell may short in the clip; Q1
   protects the circuit either way).
-- **Bulk capacitor (sized by S2):** C1 47 µF ceramic, X5R, rated 10 V, 1206, plus C2 10 µF at the module (Raytac C11). MPN chosen with its DC-bias curve.
-- **32.768 kHz crystal:** 3215 package. May be fitted or DNP per build (BOM decides, L-008); firmware falls back to the RC clock. Choose it, then recompute C5/C6 from its CL.
+- **Bulk capacitor (sized by S2):** C1 47 µF ceramic, X5R, rated 10 V, 1206, plus C2 10 µF at the module (Raytac C11). C1 GRM31CR61A476KE15L, C2 GRM21BR61A106KE19L; at least 40 % of the total must survive at 3 V (*curve unverified*).
+- **32.768 kHz crystal:** 3215 package. May be fitted or DNP per build (BOM decides, L-008); firmware falls back to the RC clock. **Seiko SC32S-9PF20PPM**, C5/C6 12 pF from Seiko's nRF52840 report.
 - **Reverse-polarity protection: Q1 DMG2301L P-MOSFET, gate to GND** (schematic rev A). VGS(th) −0.4 to
   −1.2 V, so it is fully on at the 2.0 V end of life. **No Schottky:** its drop fails the 10 mA heater pulse at 0 °C (S2).
-- **Reset button and LEDs:** 0603 LEDs at 1 mA or less.
+- **Reset button and LEDs:** Panasonic EVQPUL02K; Vishay TLMO1000 (orange) and TLMS1000 (red), about 1 mA through 1 kΩ.
+- **Debug header:** Harwin M50-3600542. Not the Samtec FTSH-105-01: too tall for the case.
+- Reasons and open checks: [paper-checks.md](paper-checks.md).
 - **Mechanical (S6):**
   - Ø32 mm VHB-class adhesive pad
   - 1.5 mm closed-cell silicone foam gasket for the battery door (prototype)

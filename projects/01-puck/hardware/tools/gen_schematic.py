@@ -119,6 +119,20 @@ def place(px, py, X, Y, A):
     return (round(X + rx, 2), round(Y - ry, 2))
 
 
+# ---------------------------------------------------------------- parts list: maker and part number, hidden on the sheet
+# Why each one: docs/architecture/paper-checks.md. No distributor numbers or prices (public repo).
+MPN = {
+    "U1": ("Raytac", "MDBT50Q-1MV2"), "U2": ("Sensirion", "SHT45-AD1F-R2"), "Q1": ("Diodes Inc.", "DMG2301L-7"),
+    "Y1": ("Seiko Instruments", "SC32S-9PF20PPM"), "BT1": ("Keystone", "3034"), "J1": ("Harwin", "M50-3600542"),
+    "SW1": ("Panasonic", "EVQPUL02K"), "D1": ("Vishay", "TLMO1000-GS15"), "D2": ("Vishay", "TLMS1000-GS15"),
+    "C1": ("Murata", "GRM31CR61A476KE15L"), "C2": ("Murata", "GRM21BR61A106KE19L"),
+    **dict.fromkeys(("C4", "C7"), ("Murata", "GRM188R71C104KA01D")),
+    **dict.fromkeys(("C5", "C6"), ("Murata", "GRM1885C1H120JA01D")),
+    **dict.fromkeys(("R1", "R2"), ("Yageo", "RC0603FR-0710KL")),
+    **dict.fromkeys(("R3", "R4"), ("Yageo", "RC0603FR-071KL")), "JR1": ("Yageo", "RC0603JR-070RL"),
+}
+
+
 # ---------------------------------------------------------------- sheet model
 class Sheet:
     def __init__(self):
@@ -278,12 +292,12 @@ def compose() -> Sheet:
     s.wire(p, (p[0] + 2.54, p[1]), (p[0] + 2.54, p[1] - 2.54), (162.56, p[1] - 2.54))
     s.label("XL1", 162.56, p[1] - 2.54)
     for pin, name in (("U1.18", "XL2"), ("U1.37", "LED_TX"), ("U1.39", "LED_FAULT"), ("U1.40", "nRESET"), ("U1.22", "UART_TX"), ("U1.41", "UART_RX"),
-                      ("U1.48", "SCL"), ("U1.19", "SDA"), ("U1.47", "SWO")):
+                      ("U1.48", "SCL"), ("U1.46", "SDA"), ("U1.47", "SWO")):
         p = s.P(pin)
         s.wire(p, (162.56, p[1]))
         s.label(name, 162.56, p[1])
     used = {"1", "2", "15", "33", "55", "28", "30", "31", "32", "51", "53", "17", "18", "37", "39", "40",
-            "48", "19", "47", "22", "41"}
+            "48", "46", "47", "22", "41"}
     for num in lib_pins("RF_Module:MDBT50Q-1MV2"):
         if num not in used:
             s.nc(f"U1.{num}")
@@ -291,7 +305,7 @@ def compose() -> Sheet:
     # ---- B5 32.768 kHz CRYSTAL
     s.block("32.768 kHz CRYSTAL", 96, 156, 174, 196)
     s.sym("Y1", "Device:Crystal", 134.62, 172.72, value="32.768kHz", fp="Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
-          fpos=(130.81, 163.83), rating="CL 7-9 pF")
+          fpos=(130.81, 163.83), rating="CL 9 pF")
     s.wire((106.68, 172.72), (127.0, 172.72), s.P("Y1.1"))
     s.wire(s.P("Y1.2"), (142.24, 172.72), (162.56, 172.72))
     s.label("XL1", 106.68, 172.72, side="left")
@@ -370,7 +384,7 @@ def compose() -> Sheet:
         "5. Cell voltage read on VDD by the SAADC: no divider.",
         "6. Y1, C5, C6 may be DNP; firmware then uses the RC clock (Raytac §8).",
         "7. LEDs sink into the GPIO; about 1 mA at 3 V.",
-        "8. UART pads TP7/TP8 for the FTDI cable (H-3), 3 V logic only.",
+        "8. UART pads TP7/TP8 for the FTDI cable (H-3): 1k in its TXD lead.",
         "9. BT1 is the Keystone 3034 retainer; the cell's - contact is PCB pad 2.",
         "   The CR2032 is fitted by the user: a BOM line, not a board part.",
     ]
@@ -489,6 +503,9 @@ def render_symbol(s: Sheet, sym) -> str:
             lines.append(prop(k, v, fx, fy + 2.54 * i, just=just, ang=ang))
         lines.append(prop("Footprint", sym["fp"], x, y, hide=True))
         lines.append(prop("Datasheet", sym["datasheet"], x, y, hide=True))
+        if ref in MPN:
+            lines.append(prop("Manufacturer", MPN[ref][0], x, y, hide=True))
+            lines.append(prop("MPN", MPN[ref][1], x, y, hide=True))
     for num in sym["pins"]:
         lines.append(f"\t\t(pin {q(num)} (uuid {q(uid())}))")
     lines.append(f'\t\t(instances (project {q(PROJECT)} (path {q("/" + ROOT)} (reference {q(ref)}) (unit 1))))')
