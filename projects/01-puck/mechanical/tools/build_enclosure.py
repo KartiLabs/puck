@@ -25,10 +25,10 @@ PARAMS = [  # name, value, comment
     ("gap", "5 mm", "Room air behind the body (E-1)"),
 ]
 CELL = (3.0, -3.0)
-J1, SW1 = (0.0, 11.5, 8.58, 7.36, 4.47), (-8.4, 7.9, 7.8, 5.5, 1.65)     # x, y, dx, dy, height off the back
+J1, SW1 = (0.0, 11.5, 8.58, 7.36, 4.47), (-8.4, 8.1, 7.8, 5.5, 1.65)     # x, y, dx, dy, height off the back
 BOSS = [(19.9, 6.6), (19.9, -6.6)]
 SUPPORT = [(16.2 * math.cos(math.radians(a)), 16.2 * math.sin(math.radians(a))) for a in (50, 130, 230, 300)]   # 300: clear of the clip's tab
-LED = (6.0, 0.0)
+LED = (7.5, 0.0)
 VENTS = [(3.9, 25.35, 21.45), (2.7, 27.15, 24.45), (1.5, 28.95, 27.45)]   # arm height, arm end x, apex x
 VENT_W = 1.2
 
@@ -260,7 +260,7 @@ def board(s):
     up, dn = math.radians(100), math.radians(-100)
     c.sketchArcs.addByThreePoints(P3(xe, 5.25), P3(R * math.cos(up), R * math.sin(up)), P3(xn, yn))
     c.sketchArcs.addByThreePoints(P3(xe, -5.25), P3(R * math.cos(dn), R * math.sin(dn)), P3(xn, -yn))
-    pts = [(xn, yn), (26.5, yn), (26.5, 2.5), (29.4, 2.5), (29.4, -2.5), (26.5, -2.5), (26.5, -yn), (xn, -yn)]
+    pts = [(xn, yn), (25.9, yn), (25.9, 2.5), (29.4, 2.5), (29.4, -2.5), (25.9, -2.5), (25.9, -yn), (xn, -yn)]
     for p, q in zip(pts, pts[1:]):
         c.sketchLines.addByTwoPoints(P3(*p), P3(*q))
 
@@ -268,8 +268,8 @@ def board(s):
 ext(pc, board, "pcb_back", "pcb_t", NEW, name="pcb")
 TOP = "pcb_back + pcb_t"
 ext(pc, box(xe + 7.75, 0, 15.5, 10.5), TOP, "2.06 mm", NEW, name="module")
-ext(pc, box(27.95, 0, 1.5, 1.5), TOP, "0.55 mm", NEW, name="sensor")
-ext(pc, box(*LED, 1.6, 0.8), TOP, "0.7 mm", NEW, name="led")
+ext(pc, box(27.65, 0.75, 1.5, 1.5), TOP, "0.55 mm", NEW, name="sensor")
+ext(pc, box(*LED, 1.6, 2.6), TOP, "0.7 mm", NEW, name="led")
 for n, (x, y, dx, dy, h) in (("header", J1), ("reset", SW1)):
     ext(pc, box(x, y, dx if n == "reset" else 5.7, dy if n == "reset" else 6.4), f"pcb_back - {h} mm", f"{h} mm", NEW, name=n)
 ext(pc, circle(*CELL, 10.0), "pcb_back - 3.4 mm", "3.2 mm", NEW, name="cell")

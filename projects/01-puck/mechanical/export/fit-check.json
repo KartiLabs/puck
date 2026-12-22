@@ -14,15 +14,15 @@
  },
  "gaps": {
   "front_shell - module": 0.5,
-  "front_shell - led": 2.62,
+  "front_shell - led": 2.0,
   "front_shell - sensor": 1.41,
   "front_shell - pcb": 0.0,
   "back_cap - pcb": 0.2,
   "back_cap - holder": 0.84,
   "back_cap - cell": 0.95,
   "back_cap - header": 0.37,
-  "back_cap - reset": 0.56,
-  "back_cap - sensor": 3.0,
+  "back_cap - reset": 0.36,
+  "back_cap - sensor": 3.06,
   "front_shell - back_cap": 0.0,
   "back_cap - wall_disc": 0.3,
   "membrane - sensor": 1.11,
@@ -232,5 +232,9 @@
    true,
    5
   ]
- ]
+ ],
+ "real_board": {
+  "bodies": 23,
+  "hits": {}
+ }
 }

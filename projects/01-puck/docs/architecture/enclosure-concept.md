@@ -81,7 +81,7 @@ and extra sleep current, then inspect the joints for corrosion.
 | Cap tilts out on its hook | Clear to 12° |
 | Bayonet | Goes on 60° off, turns home, holds when pulled |
 | Outline | Nothing crosses the signed-off drop |
-| Tightest gaps | Header to cap 0.37 mm, module to shell 0.5 mm, switch to cap 0.56 mm |
+| Tightest gaps | Header to cap 0.37 mm, switch to cap 0.36 mm, module to shell 0.5 mm |
 
 It caught six faults on the way: the switch under the clip's folded corner, a post on the clip's tab, a straight
 hook in a curved wall, the partition poking through the side wall, 0.1 mm at the tongue's corners, and 0.23 mm
@@ -95,12 +95,12 @@ Origin at the centre of the 34 mm board, x towards the sensor, seen from the fro
 | Module, front side | antenna edge on the flat at x = −16.17 |
 | Coin cell and clip, back side | centre (3, −3), open side towards −y |
 | Debug header J1, back side | centre (0, 11.5) |
-| Reset SW1, back side | centre (−8.4, 7.9), long side along x |
-| Status LED, front side | (6, 0), under the light well |
-| Neck and tongue | 3 mm wide; tongue 5 × 2.9 mm, ends at x = 29.4; sensor at (27.95, 0) |
+| Reset SW1, back side | centre (−8.4, 8.1), long side along x, plunger towards the edge |
+| Status LEDs, front side | around (7.5, 0), under the light well |
+| Neck and tongue | 3 mm wide; tongue 5 × 3.5 mm, ends at x = 29.4; sensor at (27.65, 0.75) |
 | Support posts, keep clear 1.5 mm radius both sides | radius 16.2 at 50°, 130°, 230°, 300° |
 
-These replace the positions in S7. **The cell is now 5.4 mm from the antenna strip instead of 8.0, and the clip's
+These replace the positions in S7, and match the KiCad floorplan ([stack-up.md](stack-up.md)). **The cell is now 5.4 mm from the antenna strip instead of 8.0, and the clip's
 tabs 3.7 mm.** That still meets Raytac's keep-out, but metal this close can cost range, so the range check matters more.
 
 ## Open

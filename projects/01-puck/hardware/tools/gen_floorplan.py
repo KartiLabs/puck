@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Puck floorplan: outline, neck, breakaway rails, keep-outs and every part placed. No routing.
+
+Run with KiCad's own Python, with KiCad closed:
+    /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/gen_floorplan.py
+    ... tools/gen_floorplan.py --no-rails OUT.kicad_pcb     # the board as it goes in the case, for the fit check
+
+This OVERWRITES puck.kicad_pcb. It is for the floorplan only: once routing starts, edit the board in KiCad.
+Coordinates are the enclosure's: mm from the centre of the 34 mm board, x to the sensor, y up, seen from the front.
+"""
+import math
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+import pcbnew
+
+HW = Path(__file__).resolve().parent.parent
+APP = Path("/Applications/KiCad/KiCad.app/Contents")
+LIB = APP / "SharedSupport/footprints"
+RAILS = "--no-rails" not in sys.argv
+OUT = HW / "puck.kicad_pcb" if RAILS else Path(sys.argv[sys.argv.index("--no-rails") + 1])
+OX, OY = 100.0, 100.0
+
+R = 17.0                      # board radius (S7)
+FLAT = -16.17                 # antenna edge
+STRIP = FLAT + 3.8            # Raytac: no metal between the antenna edge and here, full width, every layer
+NECK, TONGUE, X0, X1 = 1.5, 2.5, 25.9, 29.4   # half widths; tongue from X0 to X1
+SLOT, RAIL, BAR = 4.5, 7.0, 31.4              # rail inner and outer y, tip bar inner x
+LED = (7.5, 0.0)              # centre of the light well
+
+# ref: x, y, angle (KiCad, counter-clockwise), side, label position
+PLACE = {
+    # front: module on the flat, antenna out
+    "U1": (FLAT + 7.75, 0, 90, "F", (-11.4, 7.2)),
+    "C4": (0.75, 2.82, 90, "F", (0.6, 5.2)),            # 100 nF, VDD pad level with pins 28 and 30
+    "C2": (2.75, 4.65, 90, "F", (4.95, 3.9)),
+    "Y1": (1.25, -2.9, 270, "F", (3.7, -2.9)),            # next to pins 17 and 18
+    "C5": (1.45, -5.9, 0, "F", (4.2, -5.9)),
+    "C6": (1.45, 0.0, 0, "F", (4.3, 0)),
+    # front: power path runs right to left: Q1, JR1, C1, then the module
+    "Q1": (10.0, 9.0, 180, "F", (13.2, 8.6)),
+    "JR1": (6.0, 9.0, 180, "F", (6.0, 10.7)),
+    "C1": (1.6, 8.9, 180, "F", (1.6, 11.0)),
+    # front: both LEDs inside the light well, resistors outside it
+    "D1": (LED[0], 0.9, 0, "F", (10.3, 1.0)),
+    "D2": (LED[0], -0.9, 0, "F", (10.3, -1.0)),
+    "R3": (6.0, 5.9, 0, "F", (6.0, 7.35)),
+    "R4": (9.2, 5.9, 0, "F", (12.0, 5.9)),
+    # front: pull-ups where the bus enters the neck
+    "R1": (14.2, 3.0, 90, "F", (12.3, 3.0)),
+    "R2": (14.2, -3.0, 90, "F", (12.3, -3.0)),
+    # tongue
+    "U2": (27.65, 0.75, 0, "F", (24.0, 5.75)),
+    "C7": (27.65, -1.25, 180, "F", (24.0, -5.75)),
+    # back
+    "BT1": (3.0, -3.0, 0, "B", (3.0, -14.2)),              # open side towards -y
+    "J1": (0.0, 11.5, 0, "B", (5.4, 13.2)),
+    "SW1": (-8.4, 7.6, 0, "B", (-8.0, 4.5)),              # side push: the plunger faces the board edge
+    # back: test points clear of the cell's exit path (x > -7)
+    "TP1": (-11.0, 3.40, 0, "B", (-13.8, 3.4)), "TP2": (-11.0, 0.86, 0, "B", (-13.8, 0.86)),
+    "TP3": (-11.0, -1.68, 0, "B", (-13.8, -1.68)), "TP4": (-11.0, -4.22, 0, "B", (-13.8, -4.22)),
+    "TP5": (-11.0, -6.76, 0, "B", (-13.8, -6.76)), "TP6": (-11.0, -9.30, 0, "B", (-8.7, -11.0)),
+    "TP7": (8.0, 10.2, 0, "B", (8.0, 8.4)), "TP8": (11.2, 8.2, 0, "B", (11.5, 6.4)),    # UART, beside the header
+}
+
+mm = pcbnew.FromMM
+V = lambda x, y: pcbnew.VECTOR2I(mm(OX + x), mm(OY - y))
+
+
+def netlist():
+    with tempfile.TemporaryDirectory() as t:
+        out = Path(t) / "puck.net"
+        subprocess.run([str(APP / "MacOS/kicad-cli"), "sch", "export", "netlist", "--format", "kicadsexpr", "-o", str(out),
+                        str(HW / "puck.kicad_sch")], check=True, capture_output=True)
+        text = out.read_text()
+    comps, nets = {}, {}
+    for m in re.finditer(r'\(comp\s*\(ref "([^"]+)"\)\s*\(value "([^"]*)"\)(.*?)(?=\(comp\s|\(libparts)', text, re.S):
+        body = m[3]
+        sheet = re.search(r'\(sheetpath\s*\(names "[^"]*"\)\s*\(tstamps "([^"]*)"', body)[1]
+        stamp = re.findall(r'\(tstamps "([^"]*)"', body)[-1]
+        comps[m[1]] = dict(value=m[2], fp=re.search(r'\(footprint "([^"]*)"', body)[1], path=sheet + stamp,
+                           fields=dict(re.findall(r'\(field\s*\(name "([^"]+)"\)\s*"([^"]*)"\)', body)))
+    for m in re.finditer(r'\(net\s*\(code "\d+"\)\s*\(name "([^"]+)"\)(.*?)(?=\(net\s*\(code|\Z)', text, re.S):
+        for ref, pin in re.findall(r'\(ref "([^"]+)"\)\s*\(pin "([^"]+)"', m[2]):
+            nets[ref, pin] = m[1]
+    return comps, nets
+
+
+board = pcbnew.CreateEmptyBoard()
+board.SetCopperLayerCount(2)
+board.GetDesignSettings().SetBoardThickness(mm(1.6))
+tb = board.GetTitleBlock()
+tb.SetTitle("Puck floorplan")
+tb.SetRevision("A (floorplan, not routed)")
+tb.SetCompany("Karti Labs")
+
+
+# ---------------------------------------------------------------- outline
+def shape(kind, layer=pcbnew.Edge_Cuts, w=0.1):
+    s = pcbnew.PCB_SHAPE(board, kind)
+    s.SetLayer(layer)
+    s.SetWidth(mm(w))
+    board.Add(s)
+    return s
+
+
+def line(a, b, layer=pcbnew.Edge_Cuts, w=0.1):
+    s = shape(pcbnew.SHAPE_T_SEGMENT, layer, w)
+    s.SetStart(V(*a)); s.SetEnd(V(*b))
+
+
+def arc(a, m, b, layer=pcbnew.Edge_Cuts, w=0.1):
+    s = shape(pcbnew.SHAPE_T_ARC, layer, w)
+    s.SetArcGeometry(V(*a), V(*m), V(*b))
+
+
+def mid(c, a, b):
+    """Point on the short arc a-b about c."""
+    r = math.dist(c, a)
+    x, y = (a[0] + b[0]) / 2 - c[0], (a[1] + b[1]) / 2 - c[1]
+    L = math.hypot(x, y)
+    return (c[0] + x * r / L, c[1] + y * r / L)
+
+
+def fillet_to_board(y, r, away):
+    """Concave fillet between the board circle and a horizontal edge at y. Returns centre, point on circle, point on edge."""
+    cy = y + away * r
+    c = (math.sqrt((R + r) ** 2 - cy * cy), cy)
+    return c, (c[0] * R / (R + r), c[1] * R / (R + r)), (c[0], y)
+
+
+flat_y = math.sqrt(R * R - FLAT * FLAT)
+line((FLAT, -flat_y), (FLAT, flat_y))
+HOLES = []
+nf = fillet_to_board(NECK, 1.5, 1)
+for s in (1, -1):
+    m = lambda p: (p[0], s * p[1])
+    if RAILS:
+        of = fillet_to_board(RAIL, 1.0, 1)
+        arc(m((FLAT, flat_y)), m((0, R)), m(of[1]))
+        arc(m(of[1]), m(mid(of[0], of[1], of[2])), m(of[2]))
+        line(m(of[2]), m((BAR + 1.5, RAIL)))
+        arc(m((BAR + 1.5, RAIL)), m(mid((BAR + 1.5, RAIL - 1), (BAR + 1.5, RAIL), (BAR + 2.5, RAIL - 1))), m((BAR + 2.5, RAIL - 1)))
+        # slot: board circle, neck, tongue, round the tip tab, rail
+        sf = fillet_to_board(SLOT, 1.0, -1)
+        arc(m(sf[1]), m(mid((0, 0), sf[1], nf[1])), m(nf[1]))
+        arc(m((X1, TONGUE)), m((X1 + 1, TONGUE - 1)), m((BAR, TONGUE)))
+        line(m((BAR, TONGUE)), m((BAR, SLOT - 1)))
+        arc(m((BAR, SLOT - 1)), m(mid((BAR - 1, SLOT - 1), (BAR, SLOT - 1), (BAR - 1, SLOT))), m((BAR - 1, SLOT)))
+        line(m((BAR - 1, SLOT)), m(sf[2]))
+        arc(m(sf[2]), m(mid(sf[0], sf[2], sf[1])), m(sf[1]))
+        a0, a1 = math.atan2(sf[1][1], sf[1][0]), math.atan2(of[1][1], of[1][0])
+        n = 4
+        for i in range(n):
+            a = a0 + (a1 - a0) * (i + 0.5) / n
+            HOLES.append(m((R * math.cos(a), R * math.sin(a))))
+    else:
+        arc(m((FLAT, flat_y)), m((0, R)), m(nf[1]))
+        line(m((X1, TONGUE)), (X1, 0))
+    arc(m(nf[1]), m(mid(nf[0], nf[1], nf[2])), m(nf[2]))
+    line(m(nf[2]), m((X0 - 1, NECK)))
+    arc(m((X0 - 1, NECK)), m(mid((X0 - 1, NECK + 1), (X0 - 1, NECK), (X0, NECK + 1))), m((X0, NECK + 1)))
+    line(m((X0, TONGUE)), m((X1, TONGUE)))
+if RAILS:
+    line((BAR + 2.5, RAIL - 1), (BAR + 2.5, 1 - RAIL))
+    HOLES += [(X1 + 0.25, y) for y in (-1, 0, 1)]
+for i, p in enumerate(HOLES):                               # mouse bites: 0.5 mm unplated
+    f = pcbnew.FOOTPRINT(board)
+    f.SetReference(f"MB{i + 1}")
+    f.Reference().SetVisible(False)
+    f.Value().SetVisible(False)
+    f.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
+    pad = pcbnew.PAD(f)
+    pad.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
+    pad.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
+    pad.SetSize(pcbnew.VECTOR2I(mm(0.5), mm(0.5)))
+    pad.SetDrillSize(pcbnew.VECTOR2I(mm(0.5), mm(0.5)))
+    pad.SetLayerSet(pad.UnplatedHoleMask())
+    f.Add(pad)
+    board.Add(f)
+    f.SetPosition(V(*p))
+
+
+# ---------------------------------------------------------------- keep-outs
+def keepout(name, pts, tracks=True):
+    z = pcbnew.ZONE(board)
+    z.SetIsRuleArea(True)
+    z.SetZoneName(name)
+    ls = pcbnew.LSET()
+    ls.AddLayer(pcbnew.F_Cu); ls.AddLayer(pcbnew.B_Cu)
+    z.SetLayerSet(ls)
+    z.SetDoNotAllowZoneFills(True)
+    z.SetDoNotAllowVias(True)
+    z.SetDoNotAllowTracks(tracks)
+    z.SetDoNotAllowPads(False)
+    z.SetDoNotAllowFootprints(False)
+    o = z.Outline()
+    o.NewOutline()
+    for p in pts:
+        o.Append(V(*p))
+    board.Add(z)
+
+
+rect = lambda a, b, c, d: [(a, b), (c, b), (c, d), (a, d)]
+keepout("ANTENNA: no metal, every layer", rect(-17.5, -13, STRIP, 13))
+keepout("NECK: four thin traces only, no pour, no vias", rect(15.5, -NECK - 1.5, X0, NECK + 1.5), tracks=False)
+if RAILS:
+    for s in (1, -1):
+        keepout("RAIL: breaks off, no copper", rect(17.7, s * SLOT, 34.5, s * 7.5))
+    keepout("TIP BAR: breaks off, no copper", rect(X1, -SLOT, 34.5, SLOT))
+for a in (50, 130, 230, 300):                               # enclosure posts, both sides
+    x, y = 16.2 * math.cos(math.radians(a)), 16.2 * math.sin(math.radians(a))
+    keepout(f"POST {a}", [(x + 1.5 * math.cos(t * math.pi / 8), y + 1.5 * math.sin(t * math.pi / 8)) for t in range(16)])
+
+# ---------------------------------------------------------------- parts
+comps, nets = netlist()
+missing = set(comps) ^ set(PLACE)
+if missing:
+    sys.exit(f"schematic and floorplan disagree: {sorted(missing)}")
+items = {}
+for name in sorted(set(nets.values())):
+    items[name] = pcbnew.NETINFO_ITEM(board, name)
+    board.Add(items[name])
+for ref, (x, y, rot, side, text) in PLACE.items():
+    c = comps[ref]
+    lib, name = c["fp"].split(":")
+    f = pcbnew.FootprintLoad(str(LIB / f"{lib}.pretty"), name)
+    f.SetFPID(pcbnew.LIB_ID(lib, name))
+    f.SetReference(ref)
+    f.SetValue(c["value"])
+    f.SetPath(pcbnew.KIID_PATH(c["path"]))
+    board.Add(f)
+    f.SetPosition(V(x, y))
+    f.SetOrientationDegrees(rot)
+    if side == "B":                                         # after the angle: KiCad stores a left-right flip as 180 degrees
+        f.Flip(V(x, y), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+    for pad in f.Pads():
+        if (ref, pad.GetNumber()) in nets:
+            pad.SetNet(items[nets[ref, pad.GetNumber()]])
+    f.Reference().SetTextSize(pcbnew.VECTOR2I(mm(1), mm(1)))
+    f.Reference().SetTextThickness(mm(0.15))
+    f.Reference().SetPosition(V(*text))
+    f.Reference().SetTextAngleDegrees(0)
+    for k, v in c["fields"].items():
+        if k not in ("Reference", "Value", "Footprint", "Datasheet", "Description"):
+            f.SetField(k, v)
+            f.GetField(k).SetVisible(False)
+
+# drawing aids, on a user layer that is never fabricated
+for r in (3.5, 4.5):
+    s = shape(pcbnew.SHAPE_T_CIRCLE, pcbnew.Cmts_User, 0.1)
+    s.SetCenter(V(*LED)); s.SetEnd(V(LED[0] + r, LED[1]))
+for x in (-7.0, 13.0):                                       # path of the cell as it slides out
+    line((x, -3), (x, -17), pcbnew.Cmts_User, 0.1)
+
+pcbnew.SaveBoard(str(OUT), board)
+print(f"{OUT.name}: {len(PLACE)} parts, {len(HOLES)} mouse bites, {len(items)} nets")

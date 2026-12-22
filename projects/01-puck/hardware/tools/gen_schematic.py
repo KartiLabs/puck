@@ -461,8 +461,8 @@ def prop(key, val, x, y, hide=False, just="left", ang=0):
 def render_symbol(s: Sheet, sym) -> str:
     ref, x, y, rot = sym["ref"], sym["x"], sym["y"], sym["rot"]
     lines = [f"\t(symbol (lib_id {q(sym['lib'])}) (at {fmt(x)} {fmt(y)} {rot}) (unit 1)",
-             "\t\t(exclude_from_sim no) (in_bom {0}) (on_board {0}) (dnp no)".format(
-                 "no" if sym["power"] else "yes"),
+             "\t\t(exclude_from_sim no) (in_bom {}) (on_board {}) (dnp no)".format(
+                 "no" if sym["power"] or ref.startswith("TP") else "yes", "no" if sym["power"] else "yes"),   # test points are copper, not parts
              f"\t\t(uuid {q(uid())})"]
     if sym["power"]:
         flag = ref.startswith("#FLG")
