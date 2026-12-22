@@ -57,7 +57,7 @@ PLACE = {
     # back
     "BT1": (3.0, -3.0, 0, "B", (3.0, -14.2)),              # open side towards -y
     "J1": (0.0, 11.5, 0, "B", (5.4, 13.2)),
-    "SW1": (-8.4, 7.6, 0, "B", (-7.6, 4.5)),              # side push: the plunger faces the board edge
+    "SW1": (-8.4, 7.6, 0, "B", (-8.0, 4.5)),              # side push: the plunger faces the board edge
     # back: test points clear of the cell's exit path (x > -7)
     "TP1": (-11.0, 3.40, 0, "B", (-14.1, 3.4)), "TP2": (-11.0, 0.86, 0, "B", (-13.8, 0.86)),
     "TP3": (-11.0, -1.68, 0, "B", (-13.8, -1.68)), "TP4": (-11.0, -4.22, 0, "B", (-13.8, -4.22)),
