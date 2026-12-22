@@ -21,12 +21,12 @@ def find(name):
 
 base = find("Plastic - Matte (White)")
 look = {}
-for n, v in {"mist": (242, 238, 230), "pcb": (47, 90, 58), "metal": (190, 190, 185), "dark": (40, 42, 46), "ember": (194, 96, 44)}.items():
+for n, v in {"mist": (242, 238, 230), "pcb": (47, 90, 58), "metal": (190, 190, 185), "dark": (40, 42, 46), "ember": (194, 96, 44), "white": (205, 222, 235)}.items():
     look[n] = design.appearances.addByCopy(base, "puck_" + n)
     for p in look[n].appearanceProperties:
         if p.objectType.endswith("ColorProperty") and p.name == "Color":
             p.value = adsk.core.Color.create(*v, 255)
-use = {"front_shell": "mist", "back_cap": "mist", "wall_disc": "mist", "pcb": "pcb", "sensor": "dark", "led": "ember", "header": "dark", "reset": "dark"}
+use = {"front_shell": "mist", "back_cap": "mist", "wall_disc": "mist", "pcb": "pcb", "sensor": "dark", "led": "ember", "header": "dark", "reset": "dark", "membrane": "white"}
 for o in root.allOccurrences:
     for b in o.bRepBodies:
         b.appearance = look[use.get(b.name, "metal")]
@@ -36,7 +36,8 @@ was = grid.isSelected
 grid.isSelected = False
 vp = app.activeViewport
 for name, eye, vis in (("front", (-60, -90, 200), set(occ)), ("back", (-60, -90, -200), set(occ)),
-                       ("open", (-40, -60, -200), {"front_shell", "pcb", "holder"}), ("cap", (-60, -90, 200), {"back_cap"})):
+                       ("open", (-40, -60, -200), {"front_shell", "pcb", "holder", "membrane"}),
+                       ("vents", (-40, -60, -200), {"front_shell", "membrane"}), ("cap", (-60, -90, 200), {"back_cap"})):
     for k, o in occ.items():
         o.isLightBulbOn = k in vis
     c = vp.camera

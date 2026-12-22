@@ -1,8 +1,8 @@
 # Enclosure concept
 
-*2026-12-22. Drafted for Ty's review. Concept model, not yet printed.*
+*2026-12-22. Ty accepted the two-screw back cap. Concept model, not yet printed.*
 
-Three printed parts, two screws, one foam gasket. It holds the signed-off look: the drop, 53 × 40 × 12 mm, Mist,
+Three printed parts, two screws, a foam gasket and a vent membrane. It holds the signed-off look: the drop, 53 × 40 × 12 mm, Mist,
 floating wall disc, hidden glow.
 
 | Front | Back, on its disc |
@@ -33,6 +33,33 @@ The cost: two small screws and a screwdriver at each battery change, about every
 | Board | 1.6 |
 | Module 2.06, clearance 0.5 | 2.56 |
 | Front wall (0.6 over the status light) | 1.5 |
+
+## Moisture at the sensor
+Ty asked on 2026-12-22 whether the openings need protection. They do, in layers:
+
+| Threat | Protection |
+|---|---|
+| Splashes, drips and dust from the front | Hydrophobic membrane glued to a flat pad behind the three front vents |
+| Water or dust on the sensing element | The sensor's own membrane (SHT45-AD1F: IP68, no slower to respond; datasheet v7.3 §6.1) |
+| Condensation on the sensor | The sensor keeps working, and its heater dries it (design guide §2.6, datasheet heater section) |
+| Condensation on the solder joints and tracks | **The weak spot.** A membrane lets vapour through, so water can still form inside. Solder mask covers everything but the pads |
+| Water that gets in | Runs out of the open tip, which points down |
+| Damp reaching the battery and module | Foam seal at the partition and round the cap |
+
+![Membrane behind the vents](../../mechanical/export/img/vents.png)
+
+**Why the tip has no membrane:** it lets water out, and Sensirion prefers more than one opening for airflow.
+Closing it would cut the vent area by about a quarter. If heat exchange fell by the same share, S4 would put typical settling at
+15 min, right on the M-5 limit. As drawn, the area is about 10 % smaller than before: about 13 min (was 11.7). That
+link between area and exchange is an assumption.
+
+**No conformal coat:** it would seal the sensor's opening. Sensirion's coating route uses a peel-off cover (-AD1P),
+which rules out the built-in membrane. If the EVT test shows trouble at the joints, that is the fallback.
+
+**EVT test:** chill Puck in a fridge, move it to a humid room so it fogs, and repeat 10 times. Watch for sensor bus errors
+and extra sleep current, then inspect the joints for corrosion.
+
+**The outdoor version** needs its own answer: a membrane on the tip as well, or a rain shield.
 
 ## Joints
 | Joint | How |
@@ -80,7 +107,8 @@ tabs 3.7 mm.** That still meets Raytac's keep-out, but metal this close can cost
 - **Range** with the cell at 5.4 mm: unknown until measured on a real board. The DK check covers the basement, not this antenna.
 - **Header clearance 0.37 mm** is about one print tolerance. Leave J1 off sealed units, or use pads.
 - Seal around the two screws: they sit on the partition, so they need foam or a washer.
-- Membrane: needs a flat glue ring inside the front vents, and there is a second vent at the tip.
+- Membrane: film not chosen. The narrowest glue margin is 1.1 mm; check it against the supplier's minimum.
+- Tip down is a rule the wall disc doesn't enforce: it locks in three positions, 120° apart.
 - Detent ramps (S6: 30° and 45°) are not modelled; the bump is round for now.
 - Wall tabs went from 1.5 to 1.2 mm to fit the clearance. Scaling S6's stress gives about 14 MPa against 40.
 - S3, S4 and S6 have not been rerun on this geometry. Mold draft and drawings come at EVT.

@@ -46,10 +46,10 @@ Limits marked † were proposed by the agent, not stated by Ty. Confirm or chang
 | H-4 | Controls | Internal reset button; LEDs, seen as a hidden glow through a thinned wall (Ty, 2026-12-22), blink on transmit for 5 min after reset, then off (configurable) | B |
 | H-5 | Board | 2-layer, 34 mm round (S7; was about 30 mm†); sensor on a tongue in its own vented pocket, joined by a neck ≤ 1.2 mW/K, 3 mm wide, with breakaway rails for shipping and soldering (S7b; was ≤ 0.5) | S4, S7b, review |
 | E-1 | Mounting | Body held ≥ 5 mm off the surface with room air behind it, on a floating wall disc (Ty, 2026-12-21). Adhesive and zip-tie groove on the disc. The disc locks to the back cap. Never a flat back, and no sealed air gap (S3) | S3, S4, B |
-| E-2 | Vent | Hydrophobic membrane over the sensor, facing away from the mounting surface | review, B |
-| E-3 | Battery access | Body twists off the wall disc (3 detents, 50–150 mN·m), then the back cap comes off (2 × M2.5 screws and a hook; proposed 2026-12-22, was a coin-slot door) with a foam gasket (O-ring in production); survives 50 openings† | S6, B: 200-cycle coupon |
+| E-2 | Vent | Hydrophobic membrane behind the front vents, plus the sensor's own (-AD1F). The tip opening has no membrane: it is the drain and airflow path, so Puck mounts tip down (2026-12-22) | review, B |
+| E-3 | Battery access | Body twists off the wall disc (3 detents, 50–150 mN·m), then the back cap comes off (2 × M2.5 screws and a hook; Ty, 2026-12-22; was a coin-slot door) with a foam gasket (O-ring in production); survives 50 openings† | S6, B: 200-cycle coupon |
 | E-5 | Wall fixing | Adhesive pad on the disc, plus one M3 / #4 screw hole for masonry; screw head clear of the back cap | S6, B |
-| E-4 | Environment | 0–40 °C operating, to 100 % RH condensing; no conformal coat | B |
+| E-4 | Environment | 0–40 °C operating, to 100 % RH condensing; no conformal coat. No bare copper on the tongue except the sensor's pads | B: condensation test |
 
 ## Later variant (not v1)
 | ID | Requirement | Note |

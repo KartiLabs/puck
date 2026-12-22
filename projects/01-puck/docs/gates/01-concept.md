@@ -19,7 +19,7 @@
 - [ ] Hand-assembly check: every part placeable with hot air or an iron, passives 0603
 - [ ] BOM line count and part availability. Cost is private (Karti Ops); none here
 - [x] Industrial design concept: `docs/architecture/id-concept.html` (drafted 2026-12-21; second version 2026-12-22: three shapes at real size, drop recommended). **Ty signed off the appearance** (2026-12-22): drop, 53 × 40 × 12 mm, Mist, floating wall disc, hidden glow
-- [ ] Enclosure concept: `docs/architecture/enclosure-concept.md` (drafted 2026-12-22 with a Fusion model, exports and fit check; awaiting Ty. The coin-slot door became a removable back cap)
+- [ ] Enclosure concept: `docs/architecture/enclosure-concept.md` (drafted 2026-12-22 with a Fusion model, exports and fit check; Ty accepted the back cap 2026-12-22; board floorplan still to confirm the fit)
 - [ ] Radio range check: the nRF52840 DK advertising from the basement, RSSI logged on a phone (Ty orders the DK)
 
 ## Changes
@@ -34,6 +34,7 @@
 - 2026-12-21: Ty chose the floating wall disc over feet ("Floating disc"). Still open in the ID concept: silhouette, colourway, status light, size.
 - 2026-12-21: S6 run. All five simulations done. Printed O-ring grooves can't hold squeeze, so the prototype uses a foam gasket. Bayonet clearance widened to 0.45 mm.
 - 2026-12-21: Schematic rev A generated (`hardware/tools/gen_schematic.py`), with the block diagram. UART pads added for H-3.
+- 2026-12-22: Ty accepted the two-screw back cap and asked about moisture at the vents. Added a membrane behind the front vents; the tip stays open as a drain, so Puck mounts tip down (E-2). Estimated typical settling 11.7 → 13 min.
 - 2026-12-22: Enclosure concept modelled in Fusion. The cell loads sideways, so the whole back cap comes off instead of a coin-slot door. Cell, header and reset switch moved.
 - 2026-12-22: **Ty signed off the appearance**: the drop, 53 × 40 × 12 mm, Mist, hidden glow.
 - 2026-12-22: Sensor neck checked for shipping and handling after Ty raised it (S7b): 3 mm wide, breakaway rails, soft partition seal. H-5 heat limit moved from 0.5 to 1.2 mW/K.

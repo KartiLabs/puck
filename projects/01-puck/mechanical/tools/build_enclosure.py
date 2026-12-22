@@ -29,6 +29,29 @@ J1, SW1 = (0.0, 11.5, 8.58, 7.36, 4.47), (-8.4, 7.9, 7.8, 5.5, 1.65)     # x, y,
 BOSS = [(19.9, 6.6), (19.9, -6.6)]
 SUPPORT = [(16.2 * math.cos(math.radians(a)), 16.2 * math.sin(math.radians(a))) for a in (50, 130, 230, 300)]   # 300: clear of the clip's tab
 LED = (6.0, 0.0)
+VENTS = [(3.9, 25.35, 21.45), (2.7, 27.15, 24.45), (1.5, 28.95, 27.45)]   # arm height, arm end x, apex x
+VENT_W = 1.2
+
+
+def pocket(x0, d, r_boss=None):
+    """Sensor pocket outline inside the drop, from x0 to the tip, d mm in from the outer face (r_boss: go round the bosses)."""
+    k = 11 / 24
+    n = math.sqrt(1 - k * k)
+    r = 9 - d
+    side = lambda x: (20 - d - x * k) / n
+    arc = [(24 + r * math.cos(a), r * math.sin(a)) for a in (math.radians(62.7 - i * 62.7 / 8) for i in range(9))]
+    up = [(x0, 0.0)]
+    if r_boss:
+        # keep between the bosses, then step out past them
+        xb = 19.9 + r_boss
+        up = [(x0, 6.6 - r_boss)] + [(19.9 + r_boss * math.sin(math.radians(q)), 6.6 - r_boss * math.cos(math.radians(q)))
+                                     for q in (0, 30, 60, 90)] + [(xb, side(xb))]
+    else:
+        up = [(x0, side(x0))]
+    top = up + arc
+    return top + [(x, -y) for x, y in reversed(top[:-1])]
+
+
 MM = 0.1
 
 doc = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
@@ -149,19 +172,39 @@ for b in BOSS:                                              # M2.5 heat-set inse
     ext(fs, circle(*b, 3.0), "3 mm", "body_t - wall - 3 mm", JOIN, front)
 # partition between the sealed cavity and the sensor pocket; the neck passes under the short middle piece
 for y in (1, -1):
-    ext(fs, box(19.9, y * 6.5, 2.0, 9.0), "split_z", "body_t - wall - split_z", JOIN, front)
-ext(fs, box(19.9, 0, 2.0, 4.2), "pcb_back + pcb_t + foam_gap", "body_t - wall - pcb_back - pcb_t - foam_gap", JOIN, front)
+    ext(fs, box(18.7, y * 6.95, 1.4, 9.9), "split_z", "body_t - wall - split_z", JOIN, front)
+ext(fs, box(18.7, 0, 1.4, 4.2), "pcb_back + pcb_t + foam_gap", "body_t - wall - pcb_back - pcb_t - foam_gap", JOIN, front)
 for p in SUPPORT:
     ext(fs, circle(*p, 1.2), "pcb_back + pcb_t", "body_t - wall - pcb_back - pcb_t", JOIN, front)
 ext(fs, circle(*LED, 4.5), "pcb_back + pcb_t + 1 mm", "body_t - wall - pcb_back - pcb_t - 1 mm", JOIN, front)   # light well
 ext(fs, circle(*LED, 3.5), "pcb_back + pcb_t + 1 mm", "body_t - light_skin - pcb_back - pcb_t - 1 mm", CUT, front)
 for b in BOSS:
     ext(fs, circle(*b, 1.8), "3 mm", "6 mm", CUT, front)
-for w, a, c in ((4.2, 23.4, 19.2), (3.1, 25.8, 22.7), (2.0, 28.2, 26.2)):   # ridge vents
+ext(fs, poly(pocket(19.0, 1.3)), "body_t - wall - 0.6 mm", "0.6 mm", JOIN, front)              # flat pad: glue face for the membrane
+for w, a, c in VENTS:                                                                  # ridge vents
     for y in (1, -1):
-        # start 1.9 mm down the axis: keeps the vents in the pocket, clear of the partition
-        ext(fs, slot(a + 1.9, y * w, c + 1.9, 0, 1.2), "body_t - wall - 0.1 mm", "wall + 0.2 mm", CUT, front)
-ext(fs, box(32, 0, 4, 6), "split_z + 2.1 mm", "1.6 mm", CUT, front)                        # tip vent
+        ext(fs, slot(a, y * w, c, 0, VENT_W), "body_t - wall - 0.7 mm", "wall + 0.8 mm", CUT, front)
+ext(fs, box(32, 0, 4, 6), "split_z + 1.5 mm", "1.6 mm", CUT, front)                        # tip opening: drain and airflow, no membrane
+
+mb = component("membrane")
+MEMBRANE = pocket(19.45, 1.9, 3.3)
+ext(mb, poly(MEMBRANE), "body_t - wall - 0.9 mm", "0.3 mm", NEW)
+
+
+def seg(p, a, b):
+    L = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2
+    t = max(0, min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L))
+    return math.hypot(a[0] + t * (b[0] - a[0]) - p[0], a[1] + t * (b[1] - a[1]) - p[1])
+
+
+def slot_corners(x1, y1, x2, y2, w):
+    L = math.hypot(x2 - x1, y2 - y1)
+    u, v = (x2 - x1) / L * w / 2, (y2 - y1) / L * w / 2
+    return [(x1 - v - u, y1 + u - v), (x2 - v + u, y2 + u + v), (x2 + v + u, y2 - u + v), (x1 + v - u, y1 - u - v)]
+
+
+GLUE = min(seg(p, MEMBRANE[i - 1], MEMBRANE[i]) for w, a, c in VENTS for p in slot_corners(a, w, c, 0, VENT_W)
+           for i in range(len(MEMBRANE)))
 
 # ---------------------------------------------------------------- back cap
 bc = component("back_cap")
@@ -171,8 +214,8 @@ ext(bc, drop(2.5), "wall", "split_z - wall", CUT, cap)
 for b in BOSS:
     ext(bc, circle(*b, 3.9), "0.5 mm", "2.5 mm - 0.05 mm", JOIN, cap)
 for y in (1, -1):
-    ext(bc, box(19.9, y * 6.5, 2.0, 9.0), "wall", "split_z - foam_gap - wall", JOIN, cap)
-ext(bc, box(19.9, 0, 2.0, 4.2), "wall", "pcb_back - foam_gap - wall", JOIN, cap)
+    ext(bc, box(18.7, y * 6.95, 1.4, 9.9), "wall", "split_z - foam_gap - wall", JOIN, cap)
+ext(bc, box(18.7, 0, 1.4, 4.2), "wall", "pcb_back - foam_gap - wall", JOIN, cap)
 ext(bc, drop(1.0), "split_z - foam_gap", "foam_gap", CUT, cap)                            # foam seat
 for b in BOSS:
     ext(bc, circle(*b, 3.3), "2.95 mm", "split_z", CUT, cap)                             # room for the front bosses
@@ -244,7 +287,7 @@ hold.transform2 = m
 if design.snapshots.hasPendingSnapshot:
     design.snapshots.add()
 
-result = {"features": design.timeline.count,
+result = {"glue_ring_mm": round(GLUE, 2), "features": design.timeline.count,
           "unhealthy": [design.timeline.item(i).name for i in range(design.timeline.count)
                         if design.timeline.item(i).healthState != 0],
           "bodies": {f"{o.component.name}/{b.name}": [round(v * 10, 2) for v in (*b.boundingBox.minPoint.asArray(), *b.boundingBox.maxPoint.asArray(), b.volume * 100)]

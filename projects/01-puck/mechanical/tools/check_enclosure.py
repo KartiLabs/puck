@@ -67,7 +67,8 @@ for i, a in enumerate(names):
             out["overlaps"][f"{a} x {b}"] = v
 for a, b in (("front_shell", "module"), ("front_shell", "led"), ("front_shell", "sensor"), ("front_shell", "pcb"),
              ("back_cap", "pcb"), ("back_cap", "holder"), ("back_cap", "cell"), ("back_cap", "header"),
-             ("back_cap", "reset"), ("back_cap", "sensor"), ("front_shell", "back_cap"), ("back_cap", "wall_disc")):
+             ("back_cap", "reset"), ("back_cap", "sensor"), ("front_shell", "back_cap"), ("back_cap", "wall_disc"),
+             ("membrane", "sensor"), ("membrane", "pcb"), ("membrane", "front_shell")):
     out["gaps"][f"{a} - {b}"] = gap(B[a], B[b])
 # side play: shift the board 0.4 mm each way; it must stay clear of both shells
 out["motion"]["board shifted 0.4 mm (must be 0)"] = {
