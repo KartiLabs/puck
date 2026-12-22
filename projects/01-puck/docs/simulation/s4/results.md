@@ -39,7 +39,8 @@ coefficients. The model shows which design choices dominate. It does not give th
 ## Design rules this sets
 1. **The sensor sits in its own pocket**, walled off from the battery and board cavity, with two membrane
    vents (in and out) on the side away from the mounting surface.
-2. **Thin neck, ≤ 0.5 mW/K.** One way to meet it:
+2. **Thin neck, ≤ 0.5 mW/K.** *Superseded 2026-12-22 by [S7b](../s7/results.md): 3 mm wide with 1 oz copper, about
+   1.1 mW/K, because 0.5 oz outer copper is not standard. Typical settling becomes 11.7 min.* The original rule:
    - an FR4 neck 2 mm wide and 10 mm long
    - four 0.1 mm traces (VDD, GND, SDA, SCL) in 0.5 oz copper
    - no pour on the neck or tongue

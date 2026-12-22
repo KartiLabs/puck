@@ -1,0 +1,7 @@
+neck                                         push to break   1500 g   5000 g  heat flow settle typ wall pull pipe pull
+S4 rule: 2 mm, 0.1 mm traces, 0.5 oz                  11 N   43 MPa  143 MPa  0.53 mW/K    3.3 min     1.0%     0.5%
+2 mm, 0.127 mm traces, 1 oz                           11 N   43 MPa  143 MPa  0.95 mW/K   10.3 min     1.5%     0.8%
+CHOSEN: 3 mm, 0.127 mm traces, 1 oz                   16 N   33 MPa  109 MPa  1.08 mW/K   11.7 min     1.7%     0.9%
+4 mm, 0.127 mm traces, 1 oz                           22 N   28 MPa   92 MPa  1.21 mW/K   12.7 min     1.8%     1.0%
+3 mm on a 0.8 mm board                                 4 N   76 MPa  254 MPa  0.89 mW/K    9.6 min     1.5%     0.8%
+Strength 300 MPa. A partition holding a 1.6 mm neck 0.3 mm out of line: 288 MPa, constantly.

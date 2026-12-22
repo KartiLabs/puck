@@ -34,5 +34,7 @@
 - 2026-12-21: Ty chose the floating wall disc over feet ("Floating disc"). Still open in the ID concept: silhouette, colourway, status light, size.
 - 2026-12-21: S6 run. All five simulations done. Printed O-ring grooves can't hold squeeze, so the prototype uses a foam gasket. Bayonet clearance widened to 0.45 mm.
 - 2026-12-21: Schematic rev A generated (`hardware/tools/gen_schematic.py`), with the block diagram. UART pads added for H-3.
-- 2026-12-22: ID concept, second version. S7 fits the real parts: 34 mm board, 53 × 40 × 12 mm body, wall disc centred on the cell ([results](../simulation/s7/results.md)). Waiting on Ty: shape, size, colour, status light. New open item for the enclosure concept: how the cell loads into the Keystone 3034.
+- 2026-12-22: **Ty chose the drop and the hidden glow.** Size and colour still to confirm.
+- 2026-12-22: Sensor neck checked for shipping and handling after Ty raised it (S7b): 3 mm wide, breakaway rails, soft partition seal. H-5 heat limit moved from 0.5 to 1.2 mW/K.
+- 2026-12-22: ID concept, second version. S7 fits the real parts: 34 mm board, 53 × 40 × 12 mm body, wall disc centred on the cell ([results](../simulation/s7/results.md)). New open item for the enclosure concept: how the cell loads into the Keystone 3034.
 - 2026-12-21: Schematic rev B after Ty's grade: battery drawn as its holder, no "optional" in block titles (L-007, L-008).

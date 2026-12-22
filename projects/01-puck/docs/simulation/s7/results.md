@@ -36,3 +36,31 @@ The sensor sits about 29 mm from the centre because S4's neck is 10 mm long.
 
 ## Confidence that the 53 × 40 × 12 mm body holds
 70 %. The parts fit with margin, but the cell loading and the seal width are not designed yet.
+
+## S7b · The sensor neck in shipping and handling (Ty's question, 2026-12-22)
+
+Run: `python3 neck.py`. Raw output: [neck-results.txt](neck-results.txt). Hand calculation with typical FR4
+values (300 MPa) and a factor of 2 for the neck roots.
+
+| Neck, 10 mm long, 1.6 mm board | Push at the tip that breaks it | Stress at 1500 g / 5000 g | Heat flow | Typical settling (M-5: ≤ 15 min) |
+|---|---|---|---|---|
+| S4 rule: 2 mm, 0.1 mm traces, 0.5 oz copper | 11 N | 43 / 143 MPa | 0.53 mW/K | 3.3 min |
+| **Chosen: 3 mm, 0.127 mm traces, 1 oz copper** | **16 N** | **33 / 109 MPa** | **1.08 mW/K** | **11.7 min** |
+
+- **Shipping shock is not the problem.** The tongue weighs a fraction of a gram, so even 5000 g stays well under
+  the strength.
+- **Hands and assembly are.** 16 N is a firm thumb push (about 1.6 kg). A partition that holds the neck 0.3 mm
+  out of line would load it to about 290 MPa all the time, which is at the breaking point.
+- **S4's neck rule was not buildable at a standard fab:** 2-layer boards normally finish at 1 oz outer copper.
+  Copper carries most of the heat, so going from 2 to 3 mm costs little.
+- Wall pull rises from 1.0 to 1.7 %, and pipe pull from 0.5 to 0.9 %. At S3's extremes that adds about
+  0.03 °C on a wall and 0.05 °C on a pipe. S3 itself was not rerun.
+
+**Rules for layout and enclosure**
+1. 1.6 mm board, neck 3 mm wide, fillets of at least 1.5 mm at both ends, no vias or holes in the neck.
+2. **Breakaway rails** each side of the neck, joined to the tongue's tip. They stay on through shipping and
+   soldering. Cut them with flush cutters, never snap them, just before the board goes in the case.
+3. The partition seals on the neck with soft foam and never clamps it. Nothing hard touches the tongue.
+
+Settling confidence (M-5) drops from 60 to 50 %: the typical case still passes, with less margin.
+EVT check: break two spare tongues with a luggage scale, and drop the assembled Puck from 1 m on each face.
