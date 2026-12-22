@@ -2,7 +2,7 @@ item: puck-schematic-rev-a
 grader: ty
 saw_agent_grade: yes   # started from a copy of the agent's file; agent grades were also in chat
 date: 2026-12-21
-source: KartiLabs/scott-training, branch puck/concept, projects/01-puck/hardware/puck.kicad_sch rev A
+source: KartiLabs/puck, branch puck/concept, projects/01-puck/hardware/puck.kicad_sch rev A
 
 metrics:
   erc_violations: 0            # kicad-cli 10.0.8, --severity-all; proven to fire on a seeded fault

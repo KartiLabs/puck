@@ -6,7 +6,9 @@
 |---|---|
 | **Board maker** | [puck-rev-a-gerbers.zip](../../hardware/fab/puck-rev-a-gerbers.zip): upload this one file |
 | Board maker, if asked | [drill maps](../../hardware/fab/), [netlist](../../hardware/fab/puck-rev-a-netlist.ipc) for the electrical test |
-| **Your bench** | [assembly drawing](../../hardware/assembly/puck-rev-a-assembly-drawing.pdf): front, back and parts table |
+| **Building it** | [work instructions](../build/puck-rev-a-work-instructions.pdf) |
+| **Size and weight** | [dimensions sheet](../build/puck-rev-a-dimensions.pdf) |
+| Your bench | [assembly drawing](../../hardware/assembly/puck-rev-a-assembly-drawing.pdf): front, back and parts table |
 | An assembly house, if ever used | [board BOM](../../hardware/assembly/puck-rev-a-board-bom.csv), [positions](../../hardware/assembly/puck-rev-a-positions.csv) |
 | **3D printer** | [STL files](../../mechanical/export/stl/), or the 3MF files beside them |
 | CAD or a machine shop | STEP per part: [front shell](../../mechanical/export/front_shell.step), [back cap](../../mechanical/export/back_cap.step), [wall disc](../../mechanical/export/wall_disc.step); [whole assembly](../../mechanical/export/puck-enclosure-concept.step); [board](../../hardware/assembly/puck-rev-a-board.step) |
@@ -24,7 +26,7 @@
 | Setting | Value |
 |---|---|
 | Layers, thickness | 2 layers, FR-4, 1.6 mm |
-| Size | 50.2 × 34.1 mm, breakaway frame included |
+| Size | 50.1 × 34.0 mm, breakaway frame included. KiCad shows 50.2 × 34.1 because it counts the width of the drawn line |
 | Copper | 1 oz (35 µm) both sides |
 | Finish | **ENIG (gold).** The coin cell presses straight onto a bare pad on the back; gold stays flat and doesn't tarnish. Our choice, not read from a Keystone drawing |
 | Solder mask, print | Green, white |
@@ -51,14 +53,11 @@ PETG, because S6 used its strength. 0.4 mm nozzle, 0.2 mm layers or finer: my st
 before supports. The STLs are already turned to lie this way.
 
 ## Assembly
-1. **Front, hot air:** paste, then U2 (sensor), Y1, Q1, LEDs and the small parts. Follow the pin 1 and K marks on the drawing.
-2. **Front, iron and flux:** the module, U1. Tack two corners, check the alignment, then run each side.
-3. **Back, iron:** clip BT1, switch SW1, header J1. **Measure J1 first:** over 4.9 mm from feet to pin tips, stop.
-4. **No washing.** It harms the sensor.
-5. **Cut the frame off with flush cutters, tip first.** File the tip smooth.
-6. **Before fitting a cell:** check for a short between +BATT and GND, then between VDD and GND.
-7. **Case:** press the inserts in flush with the iron. Glue the membrane over the vents and the foam on the cap and shell.
-8. Program it with the cap off, fit the cell + side facing you, hook the cap on, then two screws.
+**[Work instructions](../build/puck-rev-a-work-instructions.pdf)**: 14 steps with a picture each, from the first fit check to hanging it
+up, and a page to write down what you find. Nobody has built one yet, so expect to correct them. There is no firmware yet either.
+
+**[Dimensions and weight](../build/puck-rev-a-dimensions.pdf)**: 53.0 × 40.0 × 12.0 mm, 17.0 mm from the wall, about 23 g on the wall with
+its cell. The weight is worked out from the CAD, not weighed.
 
 ## What was checked
 | Check | Result |
@@ -87,4 +86,6 @@ Position-file angles follow KiCad; an assembly house may need some turned.
 `python3 hardware/tools/export_fab.py`, then `python3 bom/make_bom.py`. For the case: the Fusion steps in
 [enclosure-concept.md](enclosure-concept.md), then `python3 mechanical/tools/print_files.py`.
 
-Injection-mold draft and dimensioned drawings are EVT work and not in this package.
+The two PDFs in `docs/build/`: `python3 mechanical/tools/build_docs.py` (needs numpy, Pillow, reportlab and pymupdf).
+
+Injection-mold draft and toleranced part drawings are EVT work and not in this package.

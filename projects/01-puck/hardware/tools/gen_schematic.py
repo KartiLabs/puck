@@ -21,6 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent          # projects/01-puck/hardware
 PROJECT = "puck"
+# Keeps the repo's old name on purpose: changing it would change every ID in the schematic.
 NS = uuid.uuid5(uuid.NAMESPACE_URL, "kartilabs/scott-training/puck/schematic")
 _n = 0
 

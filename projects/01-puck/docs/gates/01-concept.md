@@ -27,11 +27,13 @@
   - [x] Board assembly files: drawing, board BOM, positions, STEP
   - [x] Mechanical files: STEP and STL per printed part, assembly STEP, cutting templates
   - [x] Full hardware BOM: 19 board lines and 22 others, with quantities for 5 ([list](../../bom/README.md))
+  - [x] Work instructions and a dimensions and weight sheet (2026-12-22, asked for by Ty): `docs/build/`. Not tried on a real build
   - [ ] One printed set checked by hand with `board_dummy`
   - [x] Vent membrane and tape: Pall Emflon PTF045LH0P with 3M 468MP (Ty, 2026-12-22). Grip is untested
   - [ ] Stock checked on the lines marked so in the BOM
 
 ## Changes
+- 2026-12-22: Repo renamed from scott-training to **puck** (Ty). Work instructions and dimensions sheet added. Worked-out weight is about 20 g in the hand; S6 used 17 g, which leaves the wall pad at about 7× instead of 8×.
 - 2026-12-22: **Ty is ordering the rev A boards** before the range test and the printed fit check: "we can always build a gateway for the sensor if it isn't strong connectivity - and additionally we can iterate on the fit up while we wait for the parts". Both checks stay open above; neither holds the order now. The gate itself is still open.
 - 2026-12-22: Release package made at Ty's request. Insert holes in the case 3.6 → 3.7 mm, to suit real M2.5 inserts. Foam gasket drawn. Board title block no longer says "not routed"; ENIG finish set. Copper, parts and nets unchanged.
 - 2026-12-22: **Module changed to the MDBT42Q-512KV2 (nRF52832)** at Ty's request, so it can be soldered with an iron ([why](../architecture/parts.md)). Board redone: DRC 0 errors and 0 warnings (was 2), ERC 0, 0 unrouted. S1, S2, S7 and the enclosure fit rerun: P-2 worst case 1.15 → 1.07 y, new rule P-9 (transmit power), 0.36 mm over the module. R-6 flash limit eased from 1 MB to 512 KB. `lint_schematic` 0.
