@@ -37,6 +37,9 @@ The sensor sits about 29 mm from the centre because S4's neck is 10 mm long.
 ## Confidence that the 53 × 40 × 12 mm body holds
 70 %. The parts fit with margin, but the cell loading and the seal width are not designed yet.
 
+> **2026-12-22:** the enclosure concept moved the cell, header and reset switch so the cell can slide out sideways.
+> Current positions: [enclosure-concept.md](../../architecture/enclosure-concept.md). The 34 mm board is unchanged.
+
 ## S7b · The sensor neck in shipping and handling (Ty's question, 2026-12-22)
 
 Run: `python3 neck.py`. Raw output: [neck-results.txt](neck-results.txt). Hand calculation with typical FR4

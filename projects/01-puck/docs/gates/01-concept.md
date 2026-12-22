@@ -11,15 +11,15 @@
   - [x] S3 measurement error budget (2026-12-21: passes on standoff mounts; pipe mounts need SHT45; flat back fails; confidence 50 → 65 %, [results](../simulation/s3/results.md))
   - [x] S4 thermal response and self-heating (2026-12-21: self-heat ≤ 0.003 °C; response 2.7 min typ / 24 min worst with a sensor pocket and thin neck, [results](../simulation/s4/results.md))
   - [x] S6 enclosure mechanics (2026-12-21: detent 8 × 1.0 mm arm at 1.41 % strain; bayonet clearance 0.45 mm; foam gasket on prints; screw hole; confidence 50 → 70 %, [results](../simulation/s6/results.md))
-- [ ] Schematic: ERC clean (or each item explained), `lint_schematic` all zero, every capacitor rated with margin
-  - 2026-12-21, rev A: ERC 0 (proven to fire). Lint: overlap 9 and signal_flow 2, all false positives (see the scorecard); every other check 0. With the fixed lint in KartiLabs/scott#6 every check reads 0 (rerun 2026-12-21). Tick when Ty merges scott#6
+- [x] Schematic: ERC clean (or each item explained), `lint_schematic` all zero, every capacitor rated with margin
+  - 2026-12-21, rev A: ERC 0 (proven to fire). Lint: overlap 9 and signal_flow 2, all false positives (see the scorecard); every other check 0. With the fixed lint in KartiLabs/scott#6 every check reads 0 (rerun 2026-12-21). Ticked 2026-12-22: scott#6 is merged
   - 2026-12-21, rev B: BT1 drawn as the Keystone 3034 retainer (project symbol `Puck:CoinCell_Holder`), crystal block retitled, notes 2 and 9 added. ERC 0; lint (scott#6) 0 on every check; netlist unchanged from rev A
 - [ ] Schematic graded: agent scorecard (FN, RD, with confidence) in `records/`, then Ty's blind grade
   - Agent: `records/schematic-rev-a-agent.yml` (FN 3, RD 4). Ty: `records/schematic-rev-a-ty.yml` (FN 2, RD 4.5), both within one point; FN bias +1 (agent too kind), lessons L-007 and L-008. Not fully blind. Rev B fixes both (2026-12-21); Ty to look again
 - [ ] Hand-assembly check: every part placeable with hot air or an iron, passives 0603
 - [ ] BOM line count and part availability. Cost is private (Karti Ops); none here
 - [x] Industrial design concept: `docs/architecture/id-concept.html` (drafted 2026-12-21; second version 2026-12-22: three shapes at real size, drop recommended). **Ty signed off the appearance** (2026-12-22): drop, 53 × 40 × 12 mm, Mist, floating wall disc, hidden glow
-- [ ] Enclosure concept: `docs/architecture/enclosure-concept.md` (floating wall disc with zip-tie groove, sensor lobe with two membrane vents, sealed body, coin-slot battery door)
+- [ ] Enclosure concept: `docs/architecture/enclosure-concept.md` (drafted 2026-12-22 with a Fusion model, exports and fit check; awaiting Ty. The coin-slot door became a removable back cap)
 - [ ] Radio range check: the nRF52840 DK advertising from the basement, RSSI logged on a phone (Ty orders the DK)
 
 ## Changes
@@ -34,6 +34,7 @@
 - 2026-12-21: Ty chose the floating wall disc over feet ("Floating disc"). Still open in the ID concept: silhouette, colourway, status light, size.
 - 2026-12-21: S6 run. All five simulations done. Printed O-ring grooves can't hold squeeze, so the prototype uses a foam gasket. Bayonet clearance widened to 0.45 mm.
 - 2026-12-21: Schematic rev A generated (`hardware/tools/gen_schematic.py`), with the block diagram. UART pads added for H-3.
+- 2026-12-22: Enclosure concept modelled in Fusion. The cell loads sideways, so the whole back cap comes off instead of a coin-slot door. Cell, header and reset switch moved.
 - 2026-12-22: **Ty signed off the appearance**: the drop, 53 × 40 × 12 mm, Mist, hidden glow.
 - 2026-12-22: Sensor neck checked for shipping and handling after Ty raised it (S7b): 3 mm wide, breakaway rails, soft partition seal. H-5 heat limit moved from 0.5 to 1.2 mW/K.
 - 2026-12-22: ID concept, second version. S7 fits the real parts: 34 mm board, 53 × 40 × 12 mm body, wall disc centred on the cell ([results](../simulation/s7/results.md)). New open item for the enclosure concept: how the cell loads into the Keystone 3034.
