@@ -32,9 +32,9 @@ directly. The radio's DC/DC (REG1) is inside the module (Raytac spec §8, notes)
 ## Pin map (U1)
 | Function | Pin | nRF52840 | Why this pin |
 |---|---|---|---|
-| SCL / SDA | 48 / 19 | P0.24 / P0.26 | 5 mm apart on the symbol; any pin works for TWIM |
-| LED_TX / LED_FAULT | 37 / 39 | P0.13 / P0.15 | P0.13 is LED1 on the DK, so DK firmware runs unchanged |
-| UART_TX / UART_RX | 22 / 41 | P0.06 / P0.17 | P0.06 is the DK's UART TX |
+| SCL / SDA | 48 / 46 | P0.24 / P0.22 | Outer row, so an iron reaches them; any full-speed pin works for TWIM |
+| LED_TX / LED_FAULT | 26 / 24 | P1.09 / P0.08 | Facing the LEDs, which kept them out of the power feed (moved 2026-12-22 from 37 / 39). DK firmware needs its LED pins remapped |
+| UART_TX / UART_RX | 44 / 41 | P0.20 / P0.17 | Same side as the pads (TX moved 2026-12-22 from 22). None of the pins used for I2C or UART is one of Raytac's "low frequency I/O only" pins |
 | nRESET | 40 | P0.18 | Pin reset, enabled in UICR by firmware |
 | SWDIO / SWDCLK / SWO | 51 / 53 / 47 | — / — / P1.00 | P1.00 is TRACEDATA0 / SWO |
 | XL1 / XL2 | 17 / 18 | P0.00 / P0.01 | Fixed by the silicon |

@@ -24,6 +24,7 @@
 - [ ] Radio range check: the nRF52840 DK advertising from the basement, RSSI logged on a phone (Ty orders the DK). Estimate: likely through a wood floor, doubtful through concrete ([paper checks](../architecture/paper-checks.md))
 
 ## Changes
+- 2026-12-22: Board routed at Ty's request, ahead of this gate ([layout](../architecture/stack-up.md)). 60 unrouted → 0, DRC 0 errors, ERC 0. LED and UART TX pins moved. Not ordered; the gate stays open.
 - 2026-12-04: gate 00 passed. Concept started: module and sensor research.
 - 2026-12-04: PRD drafted. Sensor: SHT41-AD1F (alt HDC3022). Module: MDBT50Q-1MV2 (alt BL54L15). The ST-Link cannot
   recover a protected nRF52, so the probe is a decision for Ty.

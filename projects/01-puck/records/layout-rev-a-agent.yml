@@ -1,0 +1,34 @@
+item: puck-layout-rev-a
+grader: agent
+date: 2026-12-22
+source: KartiLabs/scott-training, branch puck/concept, projects/01-puck/hardware/puck.kicad_pcb (routed)
+model: claude-opus-5-6
+
+metrics:
+  erc: 0
+  drc_errors: 0
+  drc_unrouted: 0              # was 60
+  drc_warnings: 2              # module outline ink at the board edge
+  schematic_parity: 0
+  floorplan_checks_failed: 0   # check_floorplan.py, 12 checks
+  routing_checks_failed: 0     # check_routing.py, 19 checks; a broken board fails 10
+  neck_heat_mw_per_k: 1.08     # limit 1.2
+  back_ground_under_module: 0.78
+  decisions_recorded: yes      # docs/architecture/stack-up.md
+
+grades:
+  LY:
+    cap: 5
+    grade: 3
+    confidence: 60
+    evidence: 'Back ground is one piece, crystal nets are under 5 mm, power is wide and in order, and the neck and cell path rules are checked by script.'
+    worst: 'Routed by a script, so some paths are longer than a person would draw. SCL and SDA are 58 and 68 mm because of the test pads. Module pad 55 has one ground via where the rule asks for two.'
+  PM:
+    cap: 5
+    grade: 3
+    confidence: 50
+    evidence: 'House rules pass with no new exceptions, no via holes in soldered pads, all vias are the standard 0.6/0.3 mm.'
+    worst: 'The breakaway frame is unproven, the header footprint is not checked against its drawing, and there has been no printed fit check.'
+
+notes: >
+  Confidence is uncalibrated. No layout grade from Ty yet.
