@@ -13,5 +13,6 @@ projects/01-puck/
   records/             scorecards per gate (agent and Ty), lessons.md
 ```
 
-Nothing here yet. Puck starts once calibration round 1 is graded. See the ladder in the
-[README](../README.md#the-ladder).
+- [01-puck](01-puck/): battery BLE temperature sensor, **concept**
+
+See the ladder in the [README](../README.md#the-ladder).

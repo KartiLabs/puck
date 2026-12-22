@@ -1,0 +1,15 @@
+# Read by the karti-hw tools and the scott skills. Point the tools at this folder.
+name: Puck
+codename: puck
+kind: training            # practice design in scott-training, built and brought up
+phase: concept            # gate 00 passed by Ty 2026-12-04; ideation | concept | evt | dvt | pvt | mp
+tagline: A battery-powered BLE temperature sensor, small enough to put anywhere.
+tags: [BLE, temperature, battery, low-power]
+
+hardware:
+  project: hardware/puck.kicad_pro      # created at gate 01
+  schematic: hardware/puck.kicad_sch
+  board: hardware/puck.kicad_pcb
+  kicad: "10.0"
+mechanical: mechanical/
+firmware: firmware/

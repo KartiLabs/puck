@@ -35,7 +35,7 @@ agent grading that way will miss the same defect when it is the only one on the 
 - **Why the agent missed it:** It counted overlaps as one total, without breaking them down by class, so it never looked at
   the power and flag symbols on their own. `sch_metrics.py` does not measure overlaps at all.
 - **The fix in scott:** `karti-schematic` rule 1 under "Rules from calibration round 1"; `lint_schematic` check `overlap`, class border/content (Sage today: 20). [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`)
-- **Status:** fixed in review. It closes when scott#4 merges
+- **Status:** closed. scott#4 merged as `3078823` (2026-12-03)
 
 ## L-002: Polarity must be readable at print size
 
@@ -45,7 +45,7 @@ agent grading that way will miss the same defect when it is the only one on the 
 - **Why the agent missed it:** No rule or metric covers polarity. The agent read diodes only for
   connectivity.
 - **The fix in scott:** `karti-schematic` rule 2; checks `polarity` (D5 and the charge LED, drawn right to left) and `overlap`, class symbol/text (56 on Sage today, many caused by KiCad flipping field text on 180-degree symbols). **Ty's "diode orientation on EPD PMIC" note is reproduced** by `overlap` class wire/symbol: the wires enter D1, D2 and LED1 halfway along the body and run over it to the pin, so the direction cannot be read even though the parts point the right way. [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`, `44e278f`)
-- **Status:** fixed in review. It closes when scott#4 merges
+- **Status:** closed. scott#4 merged as `3078823` (2026-12-03)
 
 ## L-003: A part in the wrong block
 
@@ -57,7 +57,7 @@ agent grading that way will miss the same defect when it is the only one on the 
 - **Why the agent missed it:** "Parts not inside a titled block" counts parts outside every block.
   A part inside the *wrong* block passes that check.
 - **The fix in scott:** `karti-schematic` rule 3; check `wrong_block`. It finds R8 in `USB-C INPUT`, plus LED2 in `USB ESD` and C8 in `BULK DECOUPLING`. [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`)
-- **Status:** fixed in review. It closes when scott#4 merges
+- **Status:** closed. scott#4 merged as `3078823` (2026-12-03)
 
 ## L-004: Rotate a part when it reads better horizontally
 
@@ -66,7 +66,7 @@ agent grading that way will miss the same defect when it is the only one on the 
 - **Why the agent missed it:** `karti-schematic` already says "Parts may be rotated", but nothing
   measures it, so the grade ignored it.
 - **The fix in scott:** `karti-schematic` rule 4; check `rotation`. [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`)
-- **Status:** fixed in review. It closes when scott#4 merges
+- **Status:** closed. scott#4 merged as `3078823` (2026-12-03)
 
 ## L-005: Missing ratings count as missing values
 
@@ -75,7 +75,7 @@ agent grading that way will miss the same defect when it is the only one on the 
 - **Why the agent missed it:** The rubric checked "designator or value" only. The house style
   (`C21 / 100V / 100nF`) asks for the rating as well, but nothing measured it.
 - **The fix in scott:** `karti-schematic` rule 5; checks `missing_value` (finds C2 and R18 on the import) and `missing_rating` (judged on what is visible, so a rating in a hidden field does not count). [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`)
-- **Status:** fixed in review. It closes when scott#4 merges
+- **Status:** closed. scott#4 merged as `3078823` (2026-12-03)
 
 ## L-006: Organisation is worth more than the overlap count says
 
