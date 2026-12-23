@@ -92,3 +92,87 @@ agent grading that way will miss the same defect when it is the only one on the 
   they share a grade. Added to `rubric/schematic.md` grading procedure. *Closed in this repo; no scott
   change needed.*
 - **Status:** closed
+
+---
+
+## Puck schematic rev A (2026-12-21): `FN` and `RD`
+
+| Dim | Agent | Ty | Agent confidence |
+|---|---|---|---|
+| `FN` | 3 | 2 | 55 % |
+| `RD` | 4 | 4.5 | 50 % |
+
+Both within one point. `FN` bias **+1**: the first time the agent graded itself kinder than Ty, which
+the bias policy treats as a failure. Records: [projects/01-puck/records](../projects/01-puck/records/).
+
+## L-007: Draw the part that goes on the board, not the thing the user inserts
+
+- **Seen in:** Puck schematic rev A. Ty (FN 2): "There is no connector or electrode for the battery
+  connection to the board." And: "How will a user use this product? What is field replaceable? How
+  will the product be manufactured?"
+- **What happened:** BT1 was drawn as `Device:Battery_Cell` with value `CR2032`. Its footprint was the
+  Keystone 3034 holder, but nothing on the sheet says so. A reader sees a battery soldered to the
+  board; a BOM built from the sheet orders a coin cell and no holder, and the board cannot take a
+  battery.
+- **Why the agent missed it:** It checked the electrical path (cell → Q1 → VDD) net by net and stopped
+  there. It never asked what a person installs, replaces, or assembles. The holder lived only in
+  `parts.md`.
+- **The fix in scott:** `karti-schematic` rule: a field-replaceable item (cell, fuse, SIM, sensor on a
+  cable) is drawn as the board part that receives it (holder, connector, socket), with that part's MPN
+  as the value. The item itself goes in the BOM as a non-board line and in a design note. Before
+  grading `FN`, walk the product's life: what the user touches, replaces, and what the factory loads.
+  Lint candidate: a `Battery*` symbol whose value is a cell type and whose footprint is a holder.
+  Rule 7 in [KartiLabs/scott#7](https://github.com/KartiLabs/scott/pull/7) (`2ba9685`). Applied in Puck
+  schematic rev B (`Puck:CoinCell_Holder`).
+- **Status:** open until scott#7 merges
+
+## L-008: "Optional" belongs in the BOM, not the block title
+
+- **Seen in:** Puck schematic rev A, block `32.768 kHz CRYSTAL (OPTIONAL)`. Ty (RD): leave what is
+  left out to the BOM, or put it in a design note.
+- **What happened:** Fitting is a build decision and changes between builds. A title that says
+  optional is wrong for the build that fits it, and the sheet cannot say which build you are holding.
+- **The fix in scott:** `karti-schematic` rule: block titles name the function only. Parts that may
+  be left off carry KiCad's DNP attribute (or a `Config` field) so the BOM decides, and the reason
+  goes in a design note. Rule 8 in [KartiLabs/scott#7](https://github.com/KartiLabs/scott/pull/7)
+  (`2ba9685`). Applied in Puck schematic rev B.
+- **Status:** open until scott#7 merges
+
+---
+
+## Puck floorplan (2026-12-22): silkscreen review
+
+Ty: "I love it"; "the layout looks great". No grades given yet, so there is no calibration point.
+
+## L-009: Label a test point or control with what it is, not its designator
+
+- **Seen in:** Puck floorplan. Ty: test points and the switch "should have labels as to what they are rather
+  than TPX designators".
+- **What happened:** The silkscreen said TP1 to TP8 and SW1. Someone holding a probe would need the schematic
+  open to find ground.
+- **The fix in scott:** `karti-pcb-dfm` rule: test points, switches and jumpers print their net or function.
+  The designator goes on the Fab layer. Check that the label nearest each test point is its own net
+  (`check_floorplan.py` does this for Puck).
+- **Status:** open, not yet in scott
+
+## L-010: Every board carries its name, revision and brand, and labels are sized to the board
+
+- **Seen in:** Puck floorplan. Ty asked for a board label and a KartiLabs brand label on the same side, and
+  smaller designators, to make it "less overwhelming".
+- **What happened:** `karti-pcb-dfm` already asks for a board name and revision, and the agent missed it. It
+  doesn't mention the brand. The agent used the house 1.0 mm text on a 34 mm board, where it dominated.
+- **The fix in scott:** make board name, revision and brand a checked item, not a line in a list. Allow 0.8 mm
+  text with a 0.15 mm stroke on small boards, confirmed with the fab.
+- **Status:** open, not yet in scott
+
+---
+
+## L-011: Fit-check the mating part, not just the part on the board
+
+- **Seen in:** Puck paper checks, found by the agent before routing.
+- **What happened:** The floorplan passed DRC, nine placement checks and a 3D collision check. The debug header's
+  ribbon plug still sat over the coin cell, and the header most people would buy was 0.7 mm too tall for the case. The model used KiCad's
+  generic header, and no check knew about the plug.
+- **The fix in scott:** `karti-pcb-dfm` rule: for each connector, model the plug at its real size, and pick the part number
+  before the 3D fit check. A generic library model has nobody's real height.
+- **Status:** open, not yet in scott

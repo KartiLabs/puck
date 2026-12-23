@@ -1,0 +1,18 @@
+BOARD (smallest that packs, 0.5 mm grid)
+  30 mm round, cell only: fits
+  round, cell only on the back : 28 mm dia -> body 32 mm   {'holder': (1.223303169377978, -0.5, 1), 'back': []}
+  round, cell + reset          : 31 mm dia -> body 35 mm   {'holder': (1.128599248878789, -3.5, 0), 'back': [(-3.871400751121211, 10.0, 7.8, 5.5)]}
+  round, cell + reset + J1     : 32 mm dia -> body 36 mm   {'holder': (0.6013158464293369, -4.5, 0), 'back': [(-2.898684153570663, 10.0, 8.58, 7.36), (5.601315846429337, 9.0, 7.8, 5.5)]}
+  pill 24 wide, cell only         : 30 mm long -> body 28 mm wide   {'holder': (16.891287885364285, -1.0, 0), 'back': []}
+  pill 24 wide, cell + reset + J1 : 36 mm long -> body 28 mm wide   {'holder': (16.891287885364285, -1.0, 0), 'back': [(30.891287885364285, 7.0, 8.58, 7.36), (30.391287885364285, -8.5, 7.8, 5.5)]}
+  pill 26 wide, cell only         : 27 mm long -> body 30 mm wide   {'holder': (15.3, -0.5, 1), 'back': []}
+  pill 26 wide, cell + reset + J1 : 33 mm long -> body 30 mm wide   {'holder': (15.3, -0.5, 1), 'back': [(28.8, 8.0, 7.36, 8.58), (27.8, -9.5, 7.8, 5.5)]}
+  pill 28 wide, cell only         : 27 mm long -> body 32 mm wide   {'holder': (15.723303169377978, -1.0, 1), 'back': []}
+  pill 28 wide, cell + reset + J1 : 32 mm long -> body 32 mm wide   {'holder': (16.723303169377978, -3.0, 0), 'back': [(26.723303169377978, 9.5, 8.58, 7.36), (15.723303169377978, 10.5, 7.8, 5.5)]}
+CHOSEN 34 mm board, cell at x = 5.63, J1 (-8.37, 6.5), SW1 (-8.37, -8.0): fits; cell to antenna strip 8.0 mm
+  disc behind the drop: hidden, inset 1.4 mm
+  disc behind the round + lobe: SHOWS by 0.7 mm
+THICKNESS (without the 5 mm wall disc)
+  J1 on the front:            14.3 mm
+  J1 on the back, by the cell: 12.5 mm
+  no J1 header (pads):         11.8 mm

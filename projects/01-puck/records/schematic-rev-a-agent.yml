@@ -1,0 +1,42 @@
+item: puck-schematic-rev-a
+grader: agent
+date: 2026-12-21
+source: KartiLabs/puck, branch puck/concept, projects/01-puck/hardware/puck.kicad_sch rev A
+model: claude-opus-5-5
+
+metrics:
+  erc_violations: 0            # kicad-cli 10.0.8, --severity-all; proven to fire on a seeded fault
+  lint_overlap: 9              # all text/text on parts rotated 90 deg; by eye 0 (see notes)
+  lint_overlap_by_eye: 0
+  lint_signal_flow: 2          # both false: J1 VTref read as the rail's entry (see notes)
+  polarity: 0
+  wrong_block: 0
+  rotation: 0
+  frame_coverage: ok
+  missing_value: 0
+  missing_rating: 0
+  rating_margin: 0
+  netlist_checked_against_intent: yes
+
+grades:
+  FN:
+    cap: 5
+    grade: 3
+    confidence: 55
+    evidence: 'Power path, sensor, debug and reset are all checked against Raytac §8.3/§8.5 and the DMG2301L datasheet, and the netlist matches the block diagram net for net.'
+    worst: 'Four parts the bench depends on are unverified: the DK debug-out connector layout, the crystal (and so its load capacitors), the holder''s reversed-cell behaviour and the LED forward voltage. Any one could cost a rework wire.'
+  RD:
+    cap: 5
+    cap_reason: 'by-eye overlap count 0; the tool''s 9 are a rotated-field modelling bug, so no cap applied'
+    grade: 4
+    confidence: 50
+    evidence: 'Nine titled blocks; every decoupling cap sits in the block of the part it serves; values and ratings are printed; design intent is on the sheet.'
+    worst: 'The two power blocks are half empty, and the module symbol is a wall of 42 no-connect crosses that a reader has to scan past.'
+
+notes: >
+  Lint false positives, raised for scott: (1) a field at angle 90 on a part rotated 90 degrees is
+  modelled as vertical text, although KiCad draws it upright. The lint also scored the reverse case clean,
+  where the text really was vertical (seen in the render, before the fix). (2) A connector's power_in pin
+  (J1 VTref) is taken as the rail's entry point, and BT1 + is not seen as a source. A reverse-polarity
+  P-FET's current runs drain to source, the opposite of the assumed direction. (3) A note line drawn through its own box border was not
+  counted. Confidence is uncalibrated (fewer than 10 graded FN/RD items for Puck).

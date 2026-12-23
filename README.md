@@ -1,10 +1,30 @@
-# scott-training
+# Puck
 
-The proving ground for [scott](https://github.com/KartiLabs/scott), the Karti design agent.
+A small battery sensor that sits on a wall and tells you a room's temperature and humidity over
+Bluetooth. One coin cell should last about two years.
 
-Real products are the wrong place for an agent to learn its trade. A mistake on a product costs
-bench time on something that matters. A mistake here is the point: it gets scored, written down, and
-turned into a rule in scott so it does not happen again.
+![Puck, front](projects/01-puck/mechanical/export/img/front.png)
+
+**The point of this project is a useful device.** It was also used to train
+[scott](https://github.com/KartiLabs/scott), the Karti design agent: scott drew it, the work was
+graded, and every mistake that turned up became a rule. The training record is kept here too, because
+it explains why some things are the way they are.
+
+**Status:** design finished on paper, boards being ordered. Nothing has been built yet.
+
+| I want to | Go to |
+|---|---|
+| **Build one** | [Work instructions](projects/01-puck/docs/build/puck-rev-a-work-instructions.pdf) |
+| **See how big it is and what it weighs** | [Dimensions and weight](projects/01-puck/docs/build/puck-rev-a-dimensions.pdf) |
+| Order the parts | [Order, print and build](projects/01-puck/docs/architecture/release-rev-a.md), [parts list](projects/01-puck/bom/README.md) |
+| Look at the design | [Board](projects/01-puck/docs/architecture/stack-up.md), [case](projects/01-puck/docs/architecture/enclosure-concept.md), [simulations](projects/01-puck/docs/simulation/) |
+
+*This repo was called scott-training until 2026-12-22. Old links still work.*
+
+# How it trains scott
+
+Real products are the wrong place for an agent to make its first mistakes. A mistake here gets scored,
+written down, and turned into a rule in scott so it does not happen again.
 
 This repo holds two things:
 

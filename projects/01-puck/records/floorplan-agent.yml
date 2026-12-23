@@ -1,0 +1,32 @@
+item: puck-floorplan
+grader: agent
+date: 2026-12-22
+source: KartiLabs/puck, branch puck/concept, projects/01-puck/hardware/puck.kicad_pcb (floorplan, not routed)
+model: claude-opus-5-6
+
+metrics:
+  drc_errors_except_unrouted: 0
+  drc_unrouted: 60             # expected: placement only
+  drc_warnings: 2              # module outline ink at the board edge
+  schematic_parity: 0
+  floorplan_checks_failed: 0   # check_floorplan.py, 8 checks
+  enclosure_collisions: 0      # check_board.py, proven to fire at +/-0.6 mm
+  decoupling_over_2mm: 0
+  decisions_recorded: yes      # docs/architecture/stack-up.md
+
+grades:                        # placement and decisions only; routing gets its own scorecard
+  LY:
+    cap: 5
+    grade: 3
+    confidence: 50
+    evidence: 'Decoupling, crystal and power path are close and in order; antenna strip is clear; every layout decision is written down with its reason.'
+    worst: 'Nothing proves it routes on two layers. LED tracks and the VDD feed cross beside the module, and the battery clip sits 3.7 mm from the antenna strip.'
+  PM:
+    cap: 5
+    grade: 3
+    confidence: 50
+    evidence: 'House rules pass, passives are 0603, labels are clear of pads, and the frame protects the neck.'
+    worst: 'The breakaway frame is unproven: the fab may query it, and cutting it badly could stress the neck. MPNs are still missing for the capacitors, crystal and LEDs.'
+
+notes: >
+  Confidence is uncalibrated (first LY and PM grades for Puck).

@@ -1,0 +1,318 @@
+Smallest bulk capacitor (nominal µF) that keeps VDD >= 1.8 V; '-' = none of [0, 10, 47, 100, 220]
+  fresh, 21 °C               none (keyed holder)  advertising event: 0 | heater 6 mA: 0 | heater 10 mA max: 0 | heater 10 mA + advertising: 0
+  fresh, 21 °C               P-MOSFET             advertising event: 0 | heater 6 mA: 0 | heater 10 mA max: 0 | heater 10 mA + advertising: 0
+  fresh, 21 °C               Schottky             advertising event: 0 | heater 6 mA: 0 | heater 10 mA max: 0 | heater 10 mA + advertising: 0
+  175 mAh, 21 °C             none (keyed holder)  advertising event: 0 | heater 6 mA: 0 | heater 10 mA max: 0 | heater 10 mA + advertising: 0
+  175 mAh, 21 °C             P-MOSFET             advertising event: 0 | heater 6 mA: 0 | heater 10 mA max: 0 | heater 10 mA + advertising: 0
+  175 mAh, 21 °C             Schottky             advertising event: 0 | heater 6 mA: 0 | heater 10 mA max: 0 | heater 10 mA + advertising: 220
+  175 mAh, 0 °C              none (keyed holder)  advertising event: 0 | heater 6 mA: 0 | heater 10 mA max: 0 | heater 10 mA + advertising: -
+  175 mAh, 0 °C              P-MOSFET             advertising event: 0 | heater 6 mA: 0 | heater 10 mA max: 0 | heater 10 mA + advertising: -
+  175 mAh, 0 °C              Schottky             advertising event: 47 | heater 6 mA: 0 | heater 10 mA max: - | heater 10 mA + advertising: -
+  175 mAh, -21 °C            none (keyed holder)  advertising event: 47 | heater 6 mA: 0 | heater 10 mA max: - | heater 10 mA + advertising: -
+  175 mAh, -21 °C            P-MOSFET             advertising event: 47 | heater 6 mA: 0 | heater 10 mA max: - | heater 10 mA + advertising: -
+  175 mAh, -21 °C            Schottky             advertising event: 100 | heater 6 mA: 0 | heater 10 mA max: - | heater 10 mA + advertising: -
+  225 mAh (past end), 0 °C   none (keyed holder)  advertising event: 100 | heater 6 mA: - | heater 10 mA max: - | heater 10 mA + advertising: -
+  225 mAh (past end), 0 °C   P-MOSFET             advertising event: 100 | heater 6 mA: - | heater 10 mA max: - | heater 10 mA + advertising: -
+  225 mAh (past end), 0 °C   Schottky             advertising event: 100 | heater 6 mA: - | heater 10 mA max: - | heater 10 mA + advertising: -
+
+cell                       protection            C µF load                           Vmin
+fresh, 21 °C               none (keyed holder)      0 advertising event             2.597
+fresh, 21 °C               none (keyed holder)      0 heater 6 mA                   2.672
+fresh, 21 °C               none (keyed holder)      0 heater 10 mA max              2.620
+fresh, 21 °C               none (keyed holder)      0 heater 10 mA + advertising    2.467
+fresh, 21 °C               none (keyed holder)     10 advertising event             2.597
+fresh, 21 °C               none (keyed holder)     10 heater 6 mA                   2.672
+fresh, 21 °C               none (keyed holder)     10 heater 10 mA max              2.620
+fresh, 21 °C               none (keyed holder)     10 heater 10 mA + advertising    2.467
+fresh, 21 °C               none (keyed holder)     47 advertising event             2.597
+fresh, 21 °C               none (keyed holder)     47 heater 6 mA                   2.672
+fresh, 21 °C               none (keyed holder)     47 heater 10 mA max              2.620
+fresh, 21 °C               none (keyed holder)     47 heater 10 mA + advertising    2.467
+fresh, 21 °C               none (keyed holder)    100 advertising event             2.598
+fresh, 21 °C               none (keyed holder)    100 heater 6 mA                   2.672
+fresh, 21 °C               none (keyed holder)    100 heater 10 mA max              2.620
+fresh, 21 °C               none (keyed holder)    100 heater 10 mA + advertising    2.468
+fresh, 21 °C               none (keyed holder)    220 advertising event             2.614
+fresh, 21 °C               none (keyed holder)    220 heater 6 mA                   2.672
+fresh, 21 °C               none (keyed holder)    220 heater 10 mA max              2.620
+fresh, 21 °C               none (keyed holder)    220 heater 10 mA + advertising    2.484
+fresh, 21 °C               P-MOSFET                 0 advertising event             2.595
+fresh, 21 °C               P-MOSFET                 0 heater 6 mA                   2.671
+fresh, 21 °C               P-MOSFET                 0 heater 10 mA max              2.618
+fresh, 21 °C               P-MOSFET                 0 heater 10 mA + advertising    2.463
+fresh, 21 °C               P-MOSFET                10 advertising event             2.595
+fresh, 21 °C               P-MOSFET                10 heater 6 mA                   2.671
+fresh, 21 °C               P-MOSFET                10 heater 10 mA max              2.618
+fresh, 21 °C               P-MOSFET                10 heater 10 mA + advertising    2.463
+fresh, 21 °C               P-MOSFET                47 advertising event             2.595
+fresh, 21 °C               P-MOSFET                47 heater 6 mA                   2.671
+fresh, 21 °C               P-MOSFET                47 heater 10 mA max              2.618
+fresh, 21 °C               P-MOSFET                47 heater 10 mA + advertising    2.463
+fresh, 21 °C               P-MOSFET               100 advertising event             2.596
+fresh, 21 °C               P-MOSFET               100 heater 6 mA                   2.671
+fresh, 21 °C               P-MOSFET               100 heater 10 mA max              2.618
+fresh, 21 °C               P-MOSFET               100 heater 10 mA + advertising    2.465
+fresh, 21 °C               P-MOSFET               220 advertising event             2.613
+fresh, 21 °C               P-MOSFET               220 heater 6 mA                   2.671
+fresh, 21 °C               P-MOSFET               220 heater 10 mA max              2.618
+fresh, 21 °C               P-MOSFET               220 heater 10 mA + advertising    2.482
+fresh, 21 °C               Schottky                 0 advertising event             2.337
+fresh, 21 °C               Schottky                 0 heater 6 mA                   2.440
+fresh, 21 °C               Schottky                 0 heater 10 mA max              2.369
+fresh, 21 °C               Schottky                 0 heater 10 mA + advertising    2.170
+fresh, 21 °C               Schottky                10 advertising event             2.337
+fresh, 21 °C               Schottky                10 heater 6 mA                   2.443
+fresh, 21 °C               Schottky                10 heater 10 mA max              2.369
+fresh, 21 °C               Schottky                10 heater 10 mA + advertising    2.170
+fresh, 21 °C               Schottky                47 advertising event             2.337
+fresh, 21 °C               Schottky                47 heater 6 mA                   2.443
+fresh, 21 °C               Schottky                47 heater 10 mA max              2.369
+fresh, 21 °C               Schottky                47 heater 10 mA + advertising    2.171
+fresh, 21 °C               Schottky               100 advertising event             2.355
+fresh, 21 °C               Schottky               100 heater 6 mA                   2.443
+fresh, 21 °C               Schottky               100 heater 10 mA max              2.369
+fresh, 21 °C               Schottky               100 heater 10 mA + advertising    2.175
+fresh, 21 °C               Schottky               220 advertising event             2.459
+fresh, 21 °C               Schottky               220 heater 6 mA                   2.443
+fresh, 21 °C               Schottky               220 heater 10 mA max              2.369
+fresh, 21 °C               Schottky               220 heater 10 mA + advertising    2.206
+175 mAh, 21 °C             none (keyed holder)      0 advertising event             2.337
+175 mAh, 21 °C             none (keyed holder)      0 heater 6 mA                   2.540
+175 mAh, 21 °C             none (keyed holder)      0 heater 10 mA max              2.400
+175 mAh, 21 °C             none (keyed holder)      0 heater 10 mA + advertising    1.987
+175 mAh, 21 °C             none (keyed holder)     10 advertising event             2.337
+175 mAh, 21 °C             none (keyed holder)     10 heater 6 mA                   2.540
+175 mAh, 21 °C             none (keyed holder)     10 heater 10 mA max              2.400
+175 mAh, 21 °C             none (keyed holder)     10 heater 10 mA + advertising    1.987
+175 mAh, 21 °C             none (keyed holder)     47 advertising event             2.347
+175 mAh, 21 °C             none (keyed holder)     47 heater 6 mA                   2.540
+175 mAh, 21 °C             none (keyed holder)     47 heater 10 mA max              2.400
+175 mAh, 21 °C             none (keyed holder)     47 heater 10 mA + advertising    1.997
+175 mAh, 21 °C             none (keyed holder)    100 advertising event             2.408
+175 mAh, 21 °C             none (keyed holder)    100 heater 6 mA                   2.540
+175 mAh, 21 °C             none (keyed holder)    100 heater 10 mA max              2.400
+175 mAh, 21 °C             none (keyed holder)    100 heater 10 mA + advertising    2.058
+175 mAh, 21 °C             none (keyed holder)    220 advertising event             2.522
+175 mAh, 21 °C             none (keyed holder)    220 heater 6 mA                   2.540
+175 mAh, 21 °C             none (keyed holder)    220 heater 10 mA max              2.400
+175 mAh, 21 °C             none (keyed holder)    220 heater 10 mA + advertising    2.172
+175 mAh, 21 °C             P-MOSFET                 0 advertising event             2.335
+175 mAh, 21 °C             P-MOSFET                 0 heater 6 mA                   2.539
+175 mAh, 21 °C             P-MOSFET                 0 heater 10 mA max              2.398
+175 mAh, 21 °C             P-MOSFET                 0 heater 10 mA + advertising    1.984
+175 mAh, 21 °C             P-MOSFET                10 advertising event             2.335
+175 mAh, 21 °C             P-MOSFET                10 heater 6 mA                   2.539
+175 mAh, 21 °C             P-MOSFET                10 heater 10 mA max              2.398
+175 mAh, 21 °C             P-MOSFET                10 heater 10 mA + advertising    1.984
+175 mAh, 21 °C             P-MOSFET                47 advertising event             2.345
+175 mAh, 21 °C             P-MOSFET                47 heater 6 mA                   2.539
+175 mAh, 21 °C             P-MOSFET                47 heater 10 mA max              2.398
+175 mAh, 21 °C             P-MOSFET                47 heater 10 mA + advertising    1.994
+175 mAh, 21 °C             P-MOSFET               100 advertising event             2.407
+175 mAh, 21 °C             P-MOSFET               100 heater 6 mA                   2.539
+175 mAh, 21 °C             P-MOSFET               100 heater 10 mA max              2.398
+175 mAh, 21 °C             P-MOSFET               100 heater 10 mA + advertising    2.055
+175 mAh, 21 °C             P-MOSFET               220 advertising event             2.522
+175 mAh, 21 °C             P-MOSFET               220 heater 6 mA                   2.539
+175 mAh, 21 °C             P-MOSFET               220 heater 10 mA max              2.398
+175 mAh, 21 °C             P-MOSFET               220 heater 10 mA + advertising    2.170
+175 mAh, 21 °C             Schottky                 0 advertising event             2.077
+175 mAh, 21 °C             Schottky                 0 heater 6 mA                   2.310
+175 mAh, 21 °C             Schottky                 0 heater 10 mA max              2.148
+175 mAh, 21 °C             Schottky                 0 heater 10 mA + advertising    1.691  FAIL
+175 mAh, 21 °C             Schottky                10 advertising event             2.078
+175 mAh, 21 °C             Schottky                10 heater 6 mA                   2.310
+175 mAh, 21 °C             Schottky                10 heater 10 mA max              2.149
+175 mAh, 21 °C             Schottky                10 heater 10 mA + advertising    1.691  FAIL
+175 mAh, 21 °C             Schottky                47 advertising event             2.105
+175 mAh, 21 °C             Schottky                47 heater 6 mA                   2.310
+175 mAh, 21 °C             Schottky                47 heater 10 mA max              2.149
+175 mAh, 21 °C             Schottky                47 heater 10 mA + advertising    1.706  FAIL
+175 mAh, 21 °C             Schottky               100 advertising event             2.235
+175 mAh, 21 °C             Schottky               100 heater 6 mA                   2.310
+175 mAh, 21 °C             Schottky               100 heater 10 mA max              2.149
+175 mAh, 21 °C             Schottky               100 heater 10 mA + advertising    1.783  FAIL
+175 mAh, 21 °C             Schottky               220 advertising event             2.442
+175 mAh, 21 °C             Schottky               220 heater 6 mA                   2.310
+175 mAh, 21 °C             Schottky               220 heater 10 mA max              2.149
+175 mAh, 21 °C             Schottky               220 heater 10 mA + advertising    1.912
+175 mAh, 0 °C              none (keyed holder)      0 advertising event             1.924
+175 mAh, 0 °C              none (keyed holder)      0 heater 6 mA                   2.330
+175 mAh, 0 °C              none (keyed holder)      0 heater 10 mA max              2.050
+175 mAh, 0 °C              none (keyed holder)      0 heater 10 mA + advertising    1.224  FAIL
+175 mAh, 0 °C              none (keyed holder)     10 advertising event             1.924
+175 mAh, 0 °C              none (keyed holder)     10 heater 6 mA                   2.330
+175 mAh, 0 °C              none (keyed holder)     10 heater 10 mA max              2.050
+175 mAh, 0 °C              none (keyed holder)     10 heater 10 mA + advertising    1.224  FAIL
+175 mAh, 0 °C              none (keyed holder)     47 advertising event             2.050
+175 mAh, 0 °C              none (keyed holder)     47 heater 6 mA                   2.330
+175 mAh, 0 °C              none (keyed holder)     47 heater 10 mA max              2.050
+175 mAh, 0 °C              none (keyed holder)     47 heater 10 mA + advertising    1.350  FAIL
+175 mAh, 0 °C              none (keyed holder)    100 advertising event             2.265
+175 mAh, 0 °C              none (keyed holder)    100 heater 6 mA                   2.330
+175 mAh, 0 °C              none (keyed holder)    100 heater 10 mA max              2.050
+175 mAh, 0 °C              none (keyed holder)    100 heater 10 mA + advertising    1.565  FAIL
+175 mAh, 0 °C              none (keyed holder)    220 advertising event             2.477
+175 mAh, 0 °C              none (keyed holder)    220 heater 6 mA                   2.330
+175 mAh, 0 °C              none (keyed holder)    220 heater 10 mA max              2.050
+175 mAh, 0 °C              none (keyed holder)    220 heater 10 mA + advertising    1.777  FAIL
+175 mAh, 0 °C              P-MOSFET                 0 advertising event             1.922
+175 mAh, 0 °C              P-MOSFET                 0 heater 6 mA                   2.329
+175 mAh, 0 °C              P-MOSFET                 0 heater 10 mA max              2.048
+175 mAh, 0 °C              P-MOSFET                 0 heater 10 mA + advertising    1.221  FAIL
+175 mAh, 0 °C              P-MOSFET                10 advertising event             1.922
+175 mAh, 0 °C              P-MOSFET                10 heater 6 mA                   2.329
+175 mAh, 0 °C              P-MOSFET                10 heater 10 mA max              2.048
+175 mAh, 0 °C              P-MOSFET                10 heater 10 mA + advertising    1.221  FAIL
+175 mAh, 0 °C              P-MOSFET                47 advertising event             2.049
+175 mAh, 0 °C              P-MOSFET                47 heater 6 mA                   2.329
+175 mAh, 0 °C              P-MOSFET                47 heater 10 mA max              2.048
+175 mAh, 0 °C              P-MOSFET                47 heater 10 mA + advertising    1.348  FAIL
+175 mAh, 0 °C              P-MOSFET               100 advertising event             2.265
+175 mAh, 0 °C              P-MOSFET               100 heater 6 mA                   2.329
+175 mAh, 0 °C              P-MOSFET               100 heater 10 mA max              2.048
+175 mAh, 0 °C              P-MOSFET               100 heater 10 mA + advertising    1.563  FAIL
+175 mAh, 0 °C              P-MOSFET               220 advertising event             2.477
+175 mAh, 0 °C              P-MOSFET               220 heater 6 mA                   2.329
+175 mAh, 0 °C              P-MOSFET               220 heater 10 mA max              2.048
+175 mAh, 0 °C              P-MOSFET               220 heater 10 mA + advertising    1.775  FAIL
+175 mAh, 0 °C              Schottky                 0 advertising event             1.664  FAIL
+175 mAh, 0 °C              Schottky                 0 heater 6 mA                   2.100
+175 mAh, 0 °C              Schottky                 0 heater 10 mA max              1.798  FAIL
+175 mAh, 0 °C              Schottky                 0 heater 10 mA + advertising    0.928  FAIL
+175 mAh, 0 °C              Schottky                10 advertising event             1.665  FAIL
+175 mAh, 0 °C              Schottky                10 heater 6 mA                   2.100
+175 mAh, 0 °C              Schottky                10 heater 10 mA max              1.799  FAIL
+175 mAh, 0 °C              Schottky                10 heater 10 mA + advertising    0.928  FAIL
+175 mAh, 0 °C              Schottky                47 advertising event             1.859
+175 mAh, 0 °C              Schottky                47 heater 6 mA                   2.100
+175 mAh, 0 °C              Schottky                47 heater 10 mA max              1.799  FAIL
+175 mAh, 0 °C              Schottky                47 heater 10 mA + advertising    1.073  FAIL
+175 mAh, 0 °C              Schottky               100 advertising event             2.158
+175 mAh, 0 °C              Schottky               100 heater 6 mA                   2.100
+175 mAh, 0 °C              Schottky               100 heater 10 mA max              1.799  FAIL
+175 mAh, 0 °C              Schottky               100 heater 10 mA + advertising    1.304  FAIL
+175 mAh, 0 °C              Schottky               220 advertising event             2.434
+175 mAh, 0 °C              Schottky               220 heater 6 mA                   2.100
+175 mAh, 0 °C              Schottky               220 heater 10 mA max              1.799  FAIL
+175 mAh, 0 °C              Schottky               220 heater 10 mA + advertising    1.522  FAIL
+175 mAh, -21 °C            none (keyed holder)      0 advertising event             1.511  FAIL
+175 mAh, -21 °C            none (keyed holder)      0 heater 6 mA                   2.120
+175 mAh, -21 °C            none (keyed holder)      0 heater 10 mA max              1.700  FAIL
+175 mAh, -21 °C            none (keyed holder)      0 heater 10 mA + advertising    0.461  FAIL
+175 mAh, -21 °C            none (keyed holder)     10 advertising event             1.514  FAIL
+175 mAh, -21 °C            none (keyed holder)     10 heater 6 mA                   2.120
+175 mAh, -21 °C            none (keyed holder)     10 heater 10 mA max              1.700  FAIL
+175 mAh, -21 °C            none (keyed holder)     10 heater 10 mA + advertising    0.464  FAIL
+175 mAh, -21 °C            none (keyed holder)     47 advertising event             1.865
+175 mAh, -21 °C            none (keyed holder)     47 heater 6 mA                   2.120
+175 mAh, -21 °C            none (keyed holder)     47 heater 10 mA max              1.700  FAIL
+175 mAh, -21 °C            none (keyed holder)     47 heater 10 mA + advertising    0.815  FAIL
+175 mAh, -21 °C            none (keyed holder)    100 advertising event             2.198
+175 mAh, -21 °C            none (keyed holder)    100 heater 6 mA                   2.120
+175 mAh, -21 °C            none (keyed holder)    100 heater 10 mA max              1.700  FAIL
+175 mAh, -21 °C            none (keyed holder)    100 heater 10 mA + advertising    1.148  FAIL
+175 mAh, -21 °C            none (keyed holder)    220 advertising event             2.459
+175 mAh, -21 °C            none (keyed holder)    220 heater 6 mA                   2.120
+175 mAh, -21 °C            none (keyed holder)    220 heater 10 mA max              1.700  FAIL
+175 mAh, -21 °C            none (keyed holder)    220 heater 10 mA + advertising    1.409  FAIL
+175 mAh, -21 °C            P-MOSFET                 0 advertising event             1.509  FAIL
+175 mAh, -21 °C            P-MOSFET                 0 heater 6 mA                   2.119
+175 mAh, -21 °C            P-MOSFET                 0 heater 10 mA max              1.698  FAIL
+175 mAh, -21 °C            P-MOSFET                 0 heater 10 mA + advertising    0.458  FAIL
+175 mAh, -21 °C            P-MOSFET                10 advertising event             1.513  FAIL
+175 mAh, -21 °C            P-MOSFET                10 heater 6 mA                   2.119
+175 mAh, -21 °C            P-MOSFET                10 heater 10 mA max              1.698  FAIL
+175 mAh, -21 °C            P-MOSFET                10 heater 10 mA + advertising    0.461  FAIL
+175 mAh, -21 °C            P-MOSFET                47 advertising event             1.864
+175 mAh, -21 °C            P-MOSFET                47 heater 6 mA                   2.119
+175 mAh, -21 °C            P-MOSFET                47 heater 10 mA max              1.698  FAIL
+175 mAh, -21 °C            P-MOSFET                47 heater 10 mA + advertising    0.813  FAIL
+175 mAh, -21 °C            P-MOSFET               100 advertising event             2.198
+175 mAh, -21 °C            P-MOSFET               100 heater 6 mA                   2.119
+175 mAh, -21 °C            P-MOSFET               100 heater 10 mA max              1.698  FAIL
+175 mAh, -21 °C            P-MOSFET               100 heater 10 mA + advertising    1.147  FAIL
+175 mAh, -21 °C            P-MOSFET               220 advertising event             2.459
+175 mAh, -21 °C            P-MOSFET               220 heater 6 mA                   2.119
+175 mAh, -21 °C            P-MOSFET               220 heater 10 mA max              1.698  FAIL
+175 mAh, -21 °C            P-MOSFET               220 heater 10 mA + advertising    1.407  FAIL
+175 mAh, -21 °C            Schottky                 0 advertising event             1.251  FAIL
+175 mAh, -21 °C            Schottky                 0 heater 6 mA                   1.890
+175 mAh, -21 °C            Schottky                 0 heater 10 mA max              1.448  FAIL
+175 mAh, -21 °C            Schottky                 0 heater 10 mA + advertising    0.165  FAIL
+175 mAh, -21 °C            Schottky                10 advertising event             1.257  FAIL
+175 mAh, -21 °C            Schottky                10 heater 6 mA                   1.890
+175 mAh, -21 °C            Schottky                10 heater 10 mA max              1.449  FAIL
+175 mAh, -21 °C            Schottky                10 heater 10 mA + advertising    0.169  FAIL
+175 mAh, -21 °C            Schottky                47 advertising event             1.714  FAIL
+175 mAh, -21 °C            Schottky                47 heater 6 mA                   1.890
+175 mAh, -21 °C            Schottky                47 heater 10 mA max              1.449  FAIL
+175 mAh, -21 °C            Schottky                47 heater 10 mA + advertising    0.547  FAIL
+175 mAh, -21 °C            Schottky               100 advertising event             2.122
+175 mAh, -21 °C            Schottky               100 heater 6 mA                   1.890
+175 mAh, -21 °C            Schottky               100 heater 10 mA max              1.449  FAIL
+175 mAh, -21 °C            Schottky               100 heater 10 mA + advertising    0.891  FAIL
+175 mAh, -21 °C            Schottky               220 advertising event             2.430
+175 mAh, -21 °C            Schottky               220 heater 6 mA                   1.890
+175 mAh, -21 °C            Schottky               220 heater 10 mA max              1.449  FAIL
+175 mAh, -21 °C            Schottky               220 heater 10 mA + advertising    1.156  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)      0 advertising event            -0.082  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)      0 heater 6 mA                   1.310  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)      0 heater 10 mA max              0.350  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)      0 heater 10 mA + advertising   -2.481  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)     10 advertising event             0.133  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)     10 heater 6 mA                   1.310  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)     10 heater 10 mA max              0.350  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)     10 heater 10 mA + advertising   -2.266  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)     47 advertising event             1.554  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)     47 heater 6 mA                   1.310  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)     47 heater 10 mA max              0.350  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)     47 heater 10 mA + advertising   -0.845  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)    100 advertising event             2.106
+225 mAh (past end), 0 °C   none (keyed holder)    100 heater 6 mA                   1.310  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)    100 heater 10 mA max              0.350  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)    100 heater 10 mA + advertising   -0.293  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)    220 advertising event             2.437
+225 mAh (past end), 0 °C   none (keyed holder)    220 heater 6 mA                   1.310  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)    220 heater 10 mA max              0.350  FAIL
+225 mAh (past end), 0 °C   none (keyed holder)    220 heater 10 mA + advertising    0.037  FAIL
+225 mAh (past end), 0 °C   P-MOSFET                 0 advertising event            -0.084  FAIL
+225 mAh (past end), 0 °C   P-MOSFET                 0 heater 6 mA                   1.309  FAIL
+225 mAh (past end), 0 °C   P-MOSFET                 0 heater 10 mA max              0.348  FAIL
+225 mAh (past end), 0 °C   P-MOSFET                 0 heater 10 mA + advertising   -2.485  FAIL
+225 mAh (past end), 0 °C   P-MOSFET                10 advertising event             0.132  FAIL
+225 mAh (past end), 0 °C   P-MOSFET                10 heater 6 mA                   1.309  FAIL
+225 mAh (past end), 0 °C   P-MOSFET                10 heater 10 mA max              0.348  FAIL
+225 mAh (past end), 0 °C   P-MOSFET                10 heater 10 mA + advertising   -2.269  FAIL
+225 mAh (past end), 0 °C   P-MOSFET                47 advertising event             1.554  FAIL
+225 mAh (past end), 0 °C   P-MOSFET                47 heater 6 mA                   1.309  FAIL
+225 mAh (past end), 0 °C   P-MOSFET                47 heater 10 mA max              0.348  FAIL
+225 mAh (past end), 0 °C   P-MOSFET                47 heater 10 mA + advertising   -0.847  FAIL
+225 mAh (past end), 0 °C   P-MOSFET               100 advertising event             2.106
+225 mAh (past end), 0 °C   P-MOSFET               100 heater 6 mA                   1.309  FAIL
+225 mAh (past end), 0 °C   P-MOSFET               100 heater 10 mA max              0.348  FAIL
+225 mAh (past end), 0 °C   P-MOSFET               100 heater 10 mA + advertising   -0.295  FAIL
+225 mAh (past end), 0 °C   P-MOSFET               220 advertising event             2.437
+225 mAh (past end), 0 °C   P-MOSFET               220 heater 6 mA                   1.309  FAIL
+225 mAh (past end), 0 °C   P-MOSFET               220 heater 10 mA max              0.348  FAIL
+225 mAh (past end), 0 °C   P-MOSFET               220 heater 10 mA + advertising    0.035  FAIL
+225 mAh (past end), 0 °C   Schottky                 0 advertising event            -0.341  FAIL
+225 mAh (past end), 0 °C   Schottky                 0 heater 6 mA                   1.080  FAIL
+225 mAh (past end), 0 °C   Schottky                 0 heater 10 mA max              0.099  FAIL
+225 mAh (past end), 0 °C   Schottky                 0 heater 10 mA + advertising   -2.777  FAIL
+225 mAh (past end), 0 °C   Schottky                10 advertising event            -0.093  FAIL
+225 mAh (past end), 0 °C   Schottky                10 heater 6 mA                   1.080  FAIL
+225 mAh (past end), 0 °C   Schottky                10 heater 10 mA max              0.099  FAIL
+225 mAh (past end), 0 °C   Schottky                10 heater 10 mA + advertising   -2.551  FAIL
+225 mAh (past end), 0 °C   Schottky                47 advertising event             1.477  FAIL
+225 mAh (past end), 0 °C   Schottky                47 heater 6 mA                   1.080  FAIL
+225 mAh (past end), 0 °C   Schottky                47 heater 10 mA max              0.099  FAIL
+225 mAh (past end), 0 °C   Schottky                47 heater 10 mA + advertising   -1.102  FAIL
+225 mAh (past end), 0 °C   Schottky               100 advertising event             2.072
+225 mAh (past end), 0 °C   Schottky               100 heater 6 mA                   1.080  FAIL
+225 mAh (past end), 0 °C   Schottky               100 heater 10 mA max              0.099  FAIL
+225 mAh (past end), 0 °C   Schottky               100 heater 10 mA + advertising   -0.546  FAIL
+225 mAh (past end), 0 °C   Schottky               220 advertising event             2.425
+225 mAh (past end), 0 °C   Schottky               220 heater 6 mA                   1.080  FAIL
+225 mAh (past end), 0 °C   Schottky               220 heater 10 mA max              0.099  FAIL
+225 mAh (past end), 0 °C   Schottky               220 heater 10 mA + advertising   -0.215  FAIL

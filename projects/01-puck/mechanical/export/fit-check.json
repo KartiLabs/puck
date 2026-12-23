@@ -1,0 +1,262 @@
+{
+ "overlaps": {
+  "back_cap x foam_ring": [
+   0.001,
+   [
+    19.35,
+    -11.4,
+    5.5,
+    19.4,
+    11.4,
+    6.5
+   ]
+  ],
+  "cell x holder": [
+   16.212,
+   [
+    -4.08,
+    -7.27,
+    2.94,
+    10.07,
+    -0.0,
+    4.77
+   ]
+  ]
+ },
+ "gaps": {
+  "front_shell - module": 0.36,
+  "front_shell - led": 2.0,
+  "front_shell - sensor": 1.41,
+  "front_shell - pcb": 0.0,
+  "back_cap - pcb": 0.2,
+  "back_cap - holder": 0.84,
+  "back_cap - cell": 0.95,
+  "back_cap - header": 0.31,
+  "back_cap - reset": 0.36,
+  "back_cap - sensor": 3.06,
+  "front_shell - back_cap": 0.0,
+  "back_cap - wall_disc": 0.3,
+  "membrane - sensor": 1.11,
+  "membrane - pcb": 1.66,
+  "membrane - front_shell": 0.0
+ },
+ "motion": {
+  "board shifted 0.4 mm (must be 0)": {
+   "front_shell": 0.0,
+   "back_cap": 0.0
+  },
+  "cell out": {
+   "front_shell": [
+    0.0,
+    null
+   ],
+   "pcb": [
+    0.0,
+    null
+   ],
+   "header": [
+    0.0,
+    null
+   ],
+   "reset": [
+    0.0,
+    null
+   ]
+  },
+  "disc lifts on, 60 deg off": [
+   0.0,
+   null
+  ],
+  "disc turns -": [
+   0.0,
+   0.175,
+   2.32,
+   2.834,
+   2.834,
+   2.834,
+   2.834,
+   2.834,
+   2.831,
+   0.945,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "disc turns +": [
+   0.0,
+   2.921,
+   2.921,
+   2.921,
+   2.921,
+   2.921,
+   2.921,
+   2.921,
+   0.974,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "disc pulled 0.6 mm while locked (must be > 0)": 4.414,
+  "cap tilts out: deg, least overlap mm3, dx, dz, sensor end z shift": [
+   [
+    0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    2,
+    0.0,
+    0.6,
+    -0.6,
+    -1.1
+   ],
+   [
+    4,
+    0.0,
+    0.6,
+    -0.6,
+    -2.2
+   ],
+   [
+    6,
+    0.0,
+    0.6,
+    -0.6,
+    -3.2
+   ],
+   [
+    8,
+    0.0,
+    0.6,
+    -0.6,
+    -4.3
+   ],
+   [
+    10,
+    0.0,
+    0.6,
+    -0.6,
+    -5.4
+   ],
+   [
+    12,
+    0.0,
+    0.6,
+    -0.6,
+    -7.1
+   ],
+   [
+    14,
+    0.03,
+    0.6,
+    -0.6,
+    -8.7
+   ]
+  ],
+  "cap pulled 1.5 mm straight back": [
+   2.75,
+   [
+    -18.2,
+    -2.5,
+    7.1,
+    -17.65,
+    2.5,
+    8.1
+   ]
+  ]
+ },
+ "groups": {
+  "front_shell": [
+   3.0,
+   12.0
+  ],
+  "membrane": [
+   9.6,
+   9.9
+  ],
+  "back_cap": [
+   -3.05,
+   9.6
+  ],
+  "foam_ring": [
+   5.5,
+   6.5
+  ],
+  "foam_neck_lower": [
+   5.34,
+   6.34
+  ],
+  "foam_neck_upper": [
+   7.94,
+   8.94
+  ],
+  "wall_disc": [
+   -5.0,
+   -0.3
+  ],
+  "pcb": [
+   6.34,
+   7.94
+  ],
+  "module": [
+   7.94,
+   10.14
+  ],
+  "sensor": [
+   7.94,
+   8.49
+  ],
+  "led": [
+   7.94,
+   8.64
+  ],
+  "reset": [
+   4.69,
+   6.34
+  ],
+  "header": [
+   1.21,
+   6.34
+  ],
+  "cell": [
+   2.94,
+   6.14
+  ],
+  "holder": [
+   2.34,
+   6.34
+  ]
+ },
+ "sticks out of the outline (must be <= 0)": {
+  "front_shell": 0.0,
+  "back_cap": 0.0,
+  "wall_disc": -4.0
+ },
+ "lumps": {
+  "front_shell": 1,
+  "membrane": 1,
+  "back_cap": 1,
+  "foam_ring": 1,
+  "foam_neck_lower": 1,
+  "foam_neck_upper": 1,
+  "wall_disc": 1,
+  "pcb": 1,
+  "module": 1,
+  "sensor": 1,
+  "led": 1,
+  "reset": 1,
+  "header": 1,
+  "cell": 1,
+  "holder": 1
+ },
+ "timeline": [
+  [
+   "Group1",
+   true,
+   5
+  ]
+ ]
+}

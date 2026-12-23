@@ -1,0 +1,37 @@
+item: puck-schematic-rev-a
+grader: ty
+saw_agent_grade: yes   # started from a copy of the agent's file; agent grades were also in chat
+date: 2026-12-21
+source: KartiLabs/puck, branch puck/concept, projects/01-puck/hardware/puck.kicad_sch rev A
+
+metrics:
+  erc_violations: 0            # kicad-cli 10.0.8, --severity-all; proven to fire on a seeded fault
+  lint_overlap: 9              # all text/text on parts rotated 90 deg; by eye 0 (see notes)
+  lint_overlap_by_eye: 0
+  lint_signal_flow: 2          # both false: J1 VTref read as the rail's entry (see notes)
+  polarity: 0
+  wrong_block: 0
+  rotation: 0
+  frame_coverage: ok
+  missing_value: 0
+  missing_rating: 0
+  rating_margin: 0
+  netlist_checked_against_intent: yes
+
+grades:
+  FN:
+    cap: 5
+    grade: 2
+    confidence: 55
+    evidence: 'Functionality wise the schematic looks like it will perform correctly - aside from there is no input for the batteey to connect to the PCB'
+    worst: 'There is no connector or electrode for the battery connection to the board'
+  RD: 
+    cap: 5
+    cap_reason: 'by-eye overlap count 0; the tool''s 9 are a rotated-field modelling bug, so no cap applied'
+    grade: 4.5
+    confidence: 50
+    evidence: 'Extremely well organized and easy to follow!'
+    worst: 'Suggest not noting that something isnt optional in a schematic, rather leave that to a BOM to decide what is left out or you can add it to a design note.'
+
+notes: >
+  Overall I am very pleased with the improvements the system has made in order to design readable well designed schematics. The functionality is there, but there are pieces missing to make the board completely functional. This needs to be considered: How will a user use this product? What is field replaceable? How will the product be manufactured?

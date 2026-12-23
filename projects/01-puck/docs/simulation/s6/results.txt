@@ -1,0 +1,31 @@
+1. Detent arm (w = 3 mm, ramp 30° to lock, 45° to unlock)
+    L mm  h mm  y mm  strain   F N  unlock torque mN·m (3 arms)
+       6   1.0   0.5  0.0208  3.12                          244  over strain
+       7   0.8   0.5  0.0122  1.01                           79
+       7   1.0   0.6  0.0184  2.36                          184  over strain
+       8   1.0   0.6  0.0141  1.58                          123  <- chosen
+       9   1.2   0.6  0.0133  1.92                          150
+   limits: strain <= 0.015, unlock torque 50-150 mN·m (firm by hand, needs no tool)
+
+2. Bayonet tabs: a 20 N tug straight off the wall, shared by 3 tabs
+   tab 3.0 x 1.5 mm, lever 1.5 mm: stress 8.9 MPa vs 40.0 MPa -> safety factor 4.5
+
+3. Adhesive pad on the disc back (Ø32 mm, VHB-class foam tape)
+   area 8.0 cm2, weight 0.17 N, static capacity 1.37 N -> factor 8.2
+   twisting the body off (123 mN·m): peak shear 19.2 kPa vs ~500 kPa dynamic shear for VHB-class tape [EST]
+   porous or painted masonry holds tape poorly: the disc also takes one M3 / #4 screw (head clear of the battery door)
+
+4. Tolerance stack: does a 0.6 mm detent engage on printed parts?
+   detent 0.5 mm: engagement worst case 0.10 mm, RSS 0.27 mm  (too little)
+   detent 0.6 mm: engagement worst case 0.20 mm, RSS 0.37 mm
+   bayonet radial clearance 0.3 mm: binds at the worst-case stack (0.40 mm)
+   bayonet radial clearance 0.4 mm: clears at the worst-case stack (0.40 mm)
+
+5. Battery door seal: squeeze across a printed groove depth of ±0.15 mm
+   O-ring, static face seal, target 15-30 % (Parker O-ring handbook)
+   1.0 mm cord, groove 0.78 mm:    7 /   22 /   38 %  outside 15-30 %
+   1.5 mm cord, groove 1.16 mm:   12 /   22 /   32 %  outside 15-30 %
+   2.0 mm cord, groove 1.55 mm:   15 /   22 /   30 %  fits
+   closed-cell silicone foam gasket, target 20-50 % compression [EST: typical vendor range]
+   1.5 mm foam, gap 0.98 mm:   25 /   35 /   45 %  fits
+   3.0 mm foam, gap 1.95 mm:   30 /   35 /   40 %  fits

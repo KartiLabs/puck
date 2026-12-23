@@ -1,0 +1,16 @@
+# Grade before opening floorplan-agent.yml. Scale 1-5, rubric in ../../../rubric/layout.md
+# Grade placement and decisions only: nothing is routed yet.
+item: puck-floorplan
+grader: ty
+date:
+saw_agent_grade:               # yes / no
+
+grades:
+  LY:                          # are the placement decisions what an experienced layout engineer would make?
+    grade:
+    worst:
+  PM:                          # would a fab and assembler build it without questions?
+    grade:
+    worst:
+
+notes: >
