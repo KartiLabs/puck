@@ -65,7 +65,7 @@ and extra sleep current, then inspect the joints for corrosion.
 | Joint | How |
 |---|---|
 | Body to disc | 3-lug bayonet, 0.45 mm clearance a side (S6), about a 45° turn, detent arm 1.0 mm thick |
-| Cap to shell | Hook at the antenna end, two M2.5 × 8 countersunk screws into heat-set inserts (4.0 mm wide type, 3.7 mm hole). No metal near the antenna |
+| Cap to shell | Hook at the antenna end, two M2.5 × 8 countersunk screws into heat-set inserts (3.5 mm wide type, 3.2 mm hole). No metal near the antenna |
 | Weather seal | 1.5 mm closed-cell foam, squeezed to 1.0 mm (33 %, S6 asks for 20 to 50 %) |
 | Sensor pocket | Partition with foam above and below the neck. Nothing hard touches the neck or tongue (S7b) |
 | Board | Four pairs of posts, 0.2 mm loose, 0.4 mm side play |

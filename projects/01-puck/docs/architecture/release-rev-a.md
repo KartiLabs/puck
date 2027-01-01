@@ -75,8 +75,9 @@ Position-file angles follow KiCad; an assembly house may need some turned.
 ## Found while preparing this
 - **Insert holes were 3.6 mm: too tight.** M2.5 inserts need 3.7 mm (4.0 mm wide type) or 4.0 mm (4.6 mm wide type:
   [SPIROL 19](https://shop.spirol.com/item/series-19-20-short-heat-ultrasonic-insert-metric/series-19-short-heat-ultrasonic-insert-metric/151054),
-  [PEM IUTB](https://www.pemnet.com/products/product-finder/iutb-m2-5/)). Now 3.7 mm. The 6 mm boss suits the narrow type, whose minimum is 5.5 mm
+  [PEM IUTB](https://www.pemnet.com/products/product-finder/iutb-m2-5/)). Went to 3.7 mm for the narrow type
   ([chart](https://www.albanycountyfasteners.com/media/64/3d/5a/1764619189/heat-set-insert-specs.pdf)).
+  **Changed 2026-12-26 to 3.2 mm**, for the 3.5 mm wide inserts Ty can buy. It keeps the same 0.3 mm squeeze; no maker's figure was found, so try one in a spare print.
 - **The board file still said "floorplan, not routed"** in its title block, and that text goes into the Gerbers. Fixed.
 - **The foam had never been drawn.** It is now in the model. Beside each screw boss the ring narrows to about 0.7 mm: the weakest spot in the seal.
 - **Foam sheet varies more than S6 assumed:** 1.6 ± 0.5 mm ([Rogers](https://www.stockwell.com/data-sheets/ht-800.pdf)). At 1.0 mm squeezed, 1.25 to 2.0 mm

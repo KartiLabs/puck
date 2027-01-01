@@ -211,7 +211,7 @@ d.text(36, H - 58, "Before you start", 20, True)
 y = H - 84
 d.text(36, y, "Parts for one Puck", 12, True)
 KIT = [("Board, with its breakaway frame", "1"), ("Board parts: 23, see steps 2 to 4", "23"), ("Front shell, back cap, wall disc (printed, PETG)", "1 each"),
-       ("Insert, M2.5, 4.0 mm wide, 4 mm long", "2"), ("Flat-head screw, M2.5 x 8", "2"), ("Foam ring, long strip, short strip (cut from 1.6 mm sheet)", "1 each"),
+       ("Insert, M2.5, 3.5 mm wide, 4 mm long", "2"), ("Flat-head screw, M2.5 x 8", "2"), ("Foam ring, long strip, short strip (cut from 1.6 mm sheet)", "1 each"),
        ("Vent membrane, and tape to hold it", "1"), ("CR2032 coin cell", "1"), ("Double-sided foam pad, 32 mm disc", "1")]
 for a, q in KIT:
     y -= 17
@@ -356,7 +356,7 @@ step(8, "Press the two inserts into the front shell",
       "Stop when it is level with the top of the post. Press something flat and cold on it for a few seconds.",
       "Let it cool, then run a screw in and out by hand."],
      "Both inserts are level with the post or just under, straight, and a screw turns freely.",
-     "The insert must be the 4.0 mm wide kind. The common 4.6 mm kind can split the post. The temperature is a starting point: try it on a spare print.")
+     "The insert must be the 3.5 mm wide kind. Wider kinds can split the post. The temperature is a starting point: try it on a spare print.")
 b = figure(v.image, 400)
 d.tag(b, v.at((-6.6, -13.4, -10)), "Inserts", (62, 130))
 d.foot()

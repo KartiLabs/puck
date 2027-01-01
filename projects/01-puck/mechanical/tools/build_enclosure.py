@@ -27,6 +27,7 @@ PARAMS = [  # name, value, comment
 CELL = (3.0, -3.0)
 J1, SW1 = (1.4, 11.8, 7.36, 8.58, 5.13), (-8.4, 8.1, 7.8, 5.5, 1.65)     # x, y, dx, dy, height off the back. J1: Harwin drawing 4.68 +/- 0.45, tallest
 BOSS = [(19.9, 6.6), (19.9, -6.6)]
+INSERT_HOLE = 3.2                        # for an M2.5 heat-set insert 3.5 mm across: 0.3 mm smaller than the knurl
 SUPPORT = [(16.2 * math.cos(math.radians(a)), 16.2 * math.sin(math.radians(a))) for a in (50, 130, 230, 300)]   # 300: clear of the clip's tab
 LED = (7.5, 0.0)
 VENTS = [(3.9, 25.35, 21.45), (2.7, 27.15, 24.45), (1.5, 28.95, 27.45)]   # arm height, arm end x, apex x
@@ -179,7 +180,7 @@ for p in SUPPORT:
 ext(fs, circle(*LED, 4.5), "pcb_back + pcb_t + 1 mm", "body_t - wall - pcb_back - pcb_t - 1 mm", JOIN, front)   # light well
 ext(fs, circle(*LED, 3.5), "pcb_back + pcb_t + 1 mm", "body_t - light_skin - pcb_back - pcb_t - 1 mm", CUT, front)
 for b in BOSS:
-    ext(fs, circle(*b, 1.85), "3 mm", "6 mm", CUT, front)          # 3.7 mm hole for an M2.5 insert, 4.0 mm across, up to 5.5 long
+    ext(fs, circle(*b, INSERT_HOLE / 2), "3 mm", "6 mm", CUT, front)          # insert up to 5.5 long
 ext(fs, poly(pocket(19.0, 1.3)), "body_t - wall - 0.6 mm", "0.6 mm", JOIN, front)              # flat pad: glue face for the membrane
 for w, a, c in VENTS:                                                                  # ridge vents
     for y in (1, -1):
