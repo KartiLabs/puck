@@ -4,7 +4,7 @@ Printed parts,front_shell,"Front shell, PETG, warm white",1,5,print,mechanical/e
 Printed parts,back_cap,"Back cap, PETG, warm white",1,5,print,mechanical/export/stl/back_cap.stl,Print one set first,Needs supports under the outside face
 Printed parts,wall_disc,"Wall disc, PETG, warm white",1,5,print,mechanical/export/stl/wall_disc.stl,Print one set first,Flat side down
 Printed parts,board_dummy,Plastic stand-in for the board,0,1,print,mechanical/export/stl/board_dummy.stl,Print with the first set,For the fit check before ordering boards
-Case hardware,Insert,"Heat-set insert, brass, M2.5 x 0.45, 4.0 mm across the knurl, 4 mm long",2,15,any,M2.5 x 4 x 4.0 mm,Ready to buy,"The case hole is 3.7 mm. Do not buy the 4.6 mm wide type (SPIROL and PEM M2.5, for example): it needs a 4.0 mm hole and could split the boss"
+Case hardware,Insert,"Heat-set insert, brass, M2.5 x 0.45, 3.5 mm across the knurl, 4 mm long",2,15,any,M2.5 x 4 x 3.5 mm,Ready to buy,"The case hole is 3.2 mm. Do not buy the 4.0 or 4.6 mm wide types: they need a bigger hole and could split the boss"
 Case hardware,Screw,"Flat-head machine screw, M2.5 x 8, stainless A2, Phillips no. 1",2,15,any,ISO 7046-1 M2.5 x 8 A2,Ready to buy,90 degree head
 Case hardware,Foam,"Silicone foam sheet, closed cell, 1.6 mm, adhesive on one side, about 200 x 150 mm",1 set,1,Rogers,BISCO HT-800 0.062 in with adhesive,Confirm with seller,Maker allows 1.09 to 2.11 mm. Use pieces that measure 1.25 to 2.0 mm. Cut with cutting-templates.pdf
 Case hardware,Membrane,"PTFE vent membrane on polyester, 0.45 um, 0.20 to 0.27 mm, 8 x 10 in sheet",1,1,Cytiva (Pall),PTF045LH0P-SAMP,Chosen by Ty 2026-12-22. Stock not checked,One sheet makes far more than 5. Has no adhesive of its own
